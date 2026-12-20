@@ -20,7 +20,7 @@
 
 ## What this is
 
-A platform-tooling repository for a local/lab Kubernetes cluster: values, namespaces, certificates, alerting rules and Grafana dashboards for **31 Helm releases** are all version-controlled, and **pushing to `main` runs "validate → deploy"**.
+Platform tooling for a local or lab Kubernetes cluster. The values, namespaces, certificates, alerting rules and Grafana dashboards behind 31 Helm releases are all in version control, and a push to `main` runs validation and deployment.
 
 - **Single source of versions**: every Helm chart version lives in [`.github/chart-versions.json`](./.github/chart-versions.json) and is loaded at workflow runtime.
 - **Private chart cache**: charts are pushed to Harbor OCI (`harbor.hanxux.local/platform-tools-local`) first, so pipelines only pull from the internal registry.
@@ -121,7 +121,7 @@ Versions match `.github/chart-versions.json`. The `Chart` column is the `repo/ch
 | capsule-tenants | in-repo chart | 1.0.0 | capsule-system | CI auto |
 | cert-manager-certificates | in-repo chart | 1.0.0 | cert-manager | CI auto |
 
-`base-ns` creates 26 namespaces in one go (including `argocd` and `cubefs`); `cert-manager-certificates` creates 1 ClusterIssuer (selfsigned) and 7 Certificates (alertmanager, goldilocks, grafana, harbor, kafka-ui, oauth2proxy, policy-reporter) — the letsencrypt ClusterIssuer and the app01 certificate templates are entirely commented out; `capsule-tenants` creates the `hangx` and `hangx-2` tenants.
+`base-ns` creates 26 namespaces in one go, including `argocd` and `cubefs`. `cert-manager-certificates` creates 1 ClusterIssuer (selfsigned) and 7 Certificates: alertmanager, goldilocks, grafana, harbor, kafka-ui, oauth2proxy, policy-reporter. The letsencrypt ClusterIssuer and the app01 certificate templates are commented out in full. `capsule-tenants` creates the `hangx` and `hangx-2` tenants.
 
 ### Ingress & auth
 
@@ -204,7 +204,7 @@ The IngressClass is `nginx-default` (cluster default). oauth2-proxy acts as the 
 
 After `helm upgrade`, the argocd pipeline waits for the `applications` / `applicationsets` / `appprojects` CRDs to be established, then applies `appproject-demo.yaml` and the two guestbook Applications (`guestbook` uses plain manifests, `guestbook-helm` uses the `helm-guestbook` chart). `appset-demo.yaml`, `argo-gateway.yaml` and `argo-vs.yaml` are not wired in: the first targets placeholder dev / staging cluster URLs that `appprj-demo` does not allow, the other two need Istio CRDs.
 
-CubeFS has no Helm repository, so the workflow clones `cubefs/cubefs-helm` and checks out the commit pinned in `chart-versions.json` (master's `statefulset-master.yaml` has a `.Value` typo that breaks rendering, hence the tag pin). The build stage first verifies that nodes carry all of `component.cubefs.io/{master,metanode,datanode,objectnode,csi}=enabled` and fails with a `kubectl label` hint otherwise; datanodes use the `/data0` hostPath, which must exist on the nodes. The upstream csi tolerations template is mis-indented (setting nodeSelector and tolerations together renders invalid YAML), so the workflow re-indents those lines after cloning; `base/external/cubefs/values.yaml` stays untouched.
+CubeFS has no Helm repository, so the workflow clones `cubefs/cubefs-helm` and checks out the commit pinned in `chart-versions.json`. The pin sits on a tag because master's `statefulset-master.yaml` has a `.Value` typo that breaks rendering. The build stage first checks that nodes carry all of `component.cubefs.io/{master,metanode,datanode,objectnode,csi}=enabled` and fails with a `kubectl label` hint if any is missing. Datanodes use the `/data0` hostPath, which has to exist on the nodes beforehand. The upstream csi tolerations template is mis-indented: setting nodeSelector and tolerations together renders invalid YAML, so the workflow re-indents those lines after cloning. `base/external/cubefs/values.yaml` stays untouched.
 
 ### Config only (not wired into any workflow)
 
@@ -308,7 +308,7 @@ local-k8s-platform-tools
 ├── kafka/
 │   ├── external/                         # values for external charts
 │   └── helm-charts/                      # in-repo charts: kafka-config / kafka-ui-config / apicurio
-├── scripts/                              # kubeadm reference config, apiserver health check, k9s install
+├── scripts/                              # kubeadm reference config, apiserver health check, k9s install, 3 Python scripts and the chart list
 ├── .yamllint.yaml
 ├── LICENSE
 └── README.md / README_en.md
@@ -316,12 +316,24 @@ local-k8s-platform-tools
 
 ## Deployment
 
+The cluster, the runner and the NFS server have to be set up by hand. The rest of the prerequisites can be scripted. The scripts use only the Python 3 standard library, except `set-github-secrets.py`, which also needs `pynacl`.
+
+| Script | What it does |
+| --- | --- |
+| `scripts/preflight.py` | Read-only checks: local tools, cluster version, node labels, StorageClass, Harbor, GitHub secrets and runner |
+| `scripts/set-github-secrets.py` | Uploads the 7 secrets from section 2 out of `secrets.env` |
+| `scripts/push-charts-to-harbor.py` | Dispatches the push workflow from section 6 once per chart in `scripts/harbor-charts.json` |
+
+The last two need a token (set `GITHUB_TOKEN` or pass `--token-file`) and both support `--dry-run`.
+
 ### 1. Prerequisites
 
-1. A working Kubernetes cluster. This repo is validated against **v1.33.4** (`scripts/kubeadm-k8s.yaml` is the author's kubeadm reference config: VIP `192.168.40.199:16443`, podSubnet `172.16.0.0/16`, serviceSubnet `10.96.0.0/16`, kube-proxy ipvs, cgroupDriver systemd); kubeconform validates against the `1.33.0` schemas.
+1. A working Kubernetes cluster. This repo is validated against v1.33.4, and kubeconform validates against the `1.33.0` schemas. `scripts/kubeadm-k8s.yaml` is the author's kubeadm reference config: VIP `192.168.40.199:16443`, podSubnet `172.16.0.0/16`, serviceSubnet `10.96.0.0/16`, kube-proxy ipvs, cgroupDriver systemd.
 2. [kubectl](https://kubernetes.io/docs/tasks/tools/) and [helm](https://helm.sh/docs/intro/install/) installed locally.
 3. A Windows self-hosted runner labelled `windows-local` (setup notes [here](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/k8s-CICD/%E4%BD%BF%E7%94%A8github%20action%E9%83%A8%E7%BD%B2helmchart.md#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)).
 4. An NFS server (configured here as `192.168.40.180:/data/nfs_pro/`).
+
+`python scripts/preflight.py` checks all of this together with the secrets from section 2 and the runner dependencies from section 3, and lists whatever is missing. Run it once after the cluster is up and the runner is registered.
 
 ### 2. GitHub secrets
 
@@ -332,9 +344,11 @@ local-k8s-platform-tools
 | `OAUTH2PROXY_CLIENT_ID` / `OAUTH2PROXY_CLIENT_SECRET` / `OAUTH2PROXY_COOKIE_SECRET` | oauth2-proxy GitHub OAuth app and cookie secret | build / deploy base |
 | `GRAFANA_ADMIN_PASSWORD` | Grafana admin password (overrides the empty value in values.yaml) | deploy monitoring |
 
+Write a `secrets.env` in the repo root (it is already in `.gitignore`), one `NAME=value` per line, then run `python scripts/set-github-secrets.py`. For the multi-line kubeconfig use `HP_LOCAL_KUBECONFIG_FILE=<path>` and the script base64-encodes it. Values are never printed.
+
 ### 3. Runner dependencies
 
-The runner needs: `helm` (with OCI registry support), `kubectl`, the `helm-diff` plugin, `kubectl-kyverno` (installed via krew — workflows append `$env:KREW_ROOT\bin` to PATH), `tar` (to extract CRDs from charts) and PowerShell (`shell: pwsh`). Use `diagnose-runner.yml` to self-check.
+The runner needs: `helm` (with OCI registry support), `kubectl`, the `helm-diff` plugin, `kubectl-kyverno` (installed via krew — workflows append `$env:KREW_ROOT\bin` to PATH), `tar` (to extract CRDs from charts) and PowerShell (`shell: pwsh`). `preflight.py` checks each one; on the runner itself you can also use `diagnose-runner.yml`.
 
 ### 4. Install Harbor (manual, one-off)
 
@@ -357,15 +371,15 @@ Install an NFS server and export the directory following the [nfs-subdir-externa
 
 ### 6. Push charts to Harbor
 
-Use [`workflow-pull-push-to-harbor.yml`](https://github.com/hangx969/local-k8s-platform-tools/actions/workflows/workflow-pull-push-to-harbor.yml) to pull each chart in the tables above and push it to Harbor; inputs are `helmRepoName` / `helmRepoURL` / `helmChartName` / `helmChartVersion`. The Harbor path convention is:
+`python scripts/push-charts-to-harbor.py` dispatches [`workflow-pull-push-to-harbor.yml`](https://github.com/hangx969/local-k8s-platform-tools/actions/workflows/workflow-pull-push-to-harbor.yml) once per entry in `scripts/harbor-charts.json`, taking versions from `.github/chart-versions.json`. It pushes one chart at a time and waits for each run to finish; `--no-wait` queues them all, `--only cert-manager,argo-cd` limits the set, `--dry-run` just prints the plan.
+
+The Harbor path convention is:
 
 ```
 oci://harbor.hanxux.local/platform-tools-local/<helmRepoName>/<helmChartName>
 ```
 
-This step is mandatory whenever you add or upgrade a component, otherwise the pipeline cannot pull the chart.
-
-For argocd the inputs are `helmRepoName=argo`, `helmRepoURL=https://argoproj.github.io/argo-helm`, `helmChartName=argo-cd`, `helmChartVersion=8.3.1`. cubefs is the exception: it has no Helm repository, so the pipeline clones the git repo and checks out a commit — nothing to push to Harbor.
+This step is mandatory whenever you add or upgrade a component, otherwise the pipeline cannot pull the chart. When you trigger the workflow by hand the inputs are `helmRepoName` / `helmRepoURL` / `helmChartName` / `helmChartVersion`. cubefs is the exception: it has no Helm repository, so the pipeline clones the git repo and checks out a commit — nothing to push to Harbor.
 
 ### 7. Triggering the pipelines
 
@@ -402,7 +416,7 @@ flowchart LR
 ### Add a component
 
 1. Collect the chart's repo name, repo URL, chart name and version.
-2. Push the chart to Harbor with `workflow-pull-push-to-harbor.yml`.
+2. Add an entry to `scripts/harbor-charts.json` and push the chart to Harbor with `push-charts-to-harbor.py --only <chart name>`.
 3. If a new namespace is needed, add `<ns>_namespace.yaml` under `base/helm-charts/base-ns/templates/`.
 4. Create the component directory and its `values.yaml` (follow the style of sibling components).
 5. Add a version key to `.github/chart-versions.json`.
@@ -411,7 +425,7 @@ flowchart LR
 
 ### Upgrade a component
 
-1. Push the new chart version to Harbor with `workflow-pull-push-to-harbor.yml`.
+1. Push the new chart version to Harbor with `push-charts-to-harbor.py --only <chart name>`.
 2. Change only the version in `.github/chart-versions.json` (the `paths` filters already include that file, so a version bump triggers the matching pipeline).
 3. Merge through a PR into `main`.
 
@@ -445,7 +459,7 @@ Use [`workflow-uninstall.yml`](https://github.com/hangx969/local-k8s-platform-to
 kubectl kyverno test . -f kyverno-test-image.yaml
 ```
 
-> **Note**: these policies are **only unit-tested in the pipeline; they are never applied to the cluster** (no workflow step applies `policies/`). To make them effective, apply the `policies/` directory manually once Kyverno is up.
+> **Note**: these policies are only unit-tested in the pipeline and never applied to the cluster; no workflow step applies `policies/`. To make them effective, apply the `policies/` directory manually once Kyverno is up.
 
 ## Observability
 

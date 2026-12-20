@@ -5,3 +5,9 @@
 /trivy-operator/
 /kube-prometheus-stack/
 /strimzi-kafka-operator/
+
+# Local values for scripts/set-github-secrets.py
+/secrets.env
+
+# Bytecode from running the scripts
+__pycache__/

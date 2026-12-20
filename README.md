@@ -20,7 +20,7 @@
 
 ## 这是什么
 
-一个面向本地/实验集群的 Kubernetes 平台工具集仓库：把 31 个 Helm release 的 values、命名空间、证书、告警规则、Grafana 仪表盘全部纳入版本控制，**push 到 `main` 即完成「校验 → 部署」**。
+面向本地/实验集群的 Kubernetes 平台工具集。31 个 Helm release 的 values、命名空间、证书、告警规则、Grafana 仪表盘都在版本控制里，push 到 `main` 就跑完校验和部署。
 
 - **单一版本来源**：所有 Helm Chart 版本集中在 [`.github/chart-versions.json`](./.github/chart-versions.json)，工作流运行时加载，改一处即可。
 - **私有 chart 缓存**：chart 先推送到 Harbor OCI（`harbor.hanxux.local/platform-tools-local`），流水线只拉内网，不依赖公网仓库可用性。
@@ -121,7 +121,7 @@ flowchart TB
 | capsule-tenants | 本仓库 chart | 1.0.0 | capsule-system | CI 自动 |
 | cert-manager-certificates | 本仓库 chart | 1.0.0 | cert-manager | CI 自动 |
 
-`base-ns` 一次性创建 26 个命名空间（含 `argocd`、`cubefs`）；`cert-manager-certificates` 创建 1 个 ClusterIssuer（selfsigned）和 7 张 Certificate（alertmanager、goldilocks、grafana、harbor、kafka-ui、oauth2proxy、policy-reporter），letsencrypt ClusterIssuer 与 app01 证书模板目前整份被注释；`capsule-tenants` 创建 `hangx`、`hangx-2` 两个租户。
+`base-ns` 一次性创建 26 个命名空间，含 `argocd` 和 `cubefs`。`cert-manager-certificates` 创建 1 个 ClusterIssuer（selfsigned）和 7 张 Certificate：alertmanager、goldilocks、grafana、harbor、kafka-ui、oauth2proxy、policy-reporter。letsencrypt ClusterIssuer 和 app01 证书模板整份被注释掉了。`capsule-tenants` 创建 `hangx`、`hangx-2` 两个租户。
 
 ### 入口与认证
 
@@ -204,7 +204,7 @@ IngressClass 为 `nginx-default`（集群默认）。oauth2-proxy 作为 nginx �
 
 argocd 流水线在 `helm upgrade` 之后等待 `applications` / `applicationsets` / `appprojects` 三个 CRD 就绪，再 apply `appproject-demo.yaml` 与两个 guestbook Application（`guestbook` 走纯清单、`guestbook-helm` 走 `helm-guestbook` chart）。`appset-demo.yaml`、`argo-gateway.yaml`、`argo-vs.yaml` 未接入：前者的 dev / staging 目标集群是占位地址且不在 `appprj-demo` 允许列表内，后两者依赖 Istio CRD。
 
-cubefs 的 chart 没有 Helm 仓库，工作流直接 clone `cubefs/cubefs-helm` 并 checkout 到 `chart-versions.json` 里 pin 的 commit（master 分支的 `statefulset-master.yaml` 有 `.Value` 拼写错误，会渲染失败，所以 pin 在 tag 上）。build 阶段先检查节点是否带齐 `component.cubefs.io/{master,metanode,datanode,objectnode,csi}=enabled` 标签，缺失直接失败并打印 `kubectl label` 命令；datanode 用 hostPath `/data0`，节点上需预先存在该目录。csi 的 tolerations 模板在上游存在缩进缺陷（nodeSelector 与 tolerations 同时设置时会渲染出非法 YAML），工作流在 clone 之后按行修正缩进，`base/external/cubefs/values.yaml` 保持不动。
+cubefs 的 chart 没有 Helm 仓库，工作流直接 clone `cubefs/cubefs-helm`，checkout 到 `chart-versions.json` 里 pin 的 commit。pin 在 tag 上，是因为 master 分支的 `statefulset-master.yaml` 有 `.Value` 拼写错误，渲染会失败。build 阶段先检查节点是否带齐 `component.cubefs.io/{master,metanode,datanode,objectnode,csi}=enabled` 标签，缺了就失败并打印 `kubectl label` 命令。datanode 用 hostPath `/data0`，这个目录要事先在节点上建好。csi 的 tolerations 模板在上游有缩进缺陷，nodeSelector 和 tolerations 同时设置时会渲染出非法 YAML，所以工作流在 clone 之后按行修正缩进，`base/external/cubefs/values.yaml` 不动。
 
 ### 仅保留配置（未接入流水线）
 
@@ -308,7 +308,7 @@ local-k8s-platform-tools
 ├── kafka/
 │   ├── external/                         # 外部 chart 的 values
 │   └── helm-charts/                      # 自研 chart：kafka-config / kafka-ui-config / apicurio
-├── scripts/                              # kubeadm 参考配置、apiserver 探活、k9s 安装
+├── scripts/                              # kubeadm 参考配置、apiserver 探活、k9s 安装、3 个 Python 脚本与 chart 清单
 ├── .yamllint.yaml
 ├── LICENSE
 └── README.md / README_en.md
@@ -316,12 +316,24 @@ local-k8s-platform-tools
 
 ## 部署流程
 
+集群、runner 和 NFS 服务器要手工准备，其余前置条件可以用脚本完成。脚本只用 Python 3 标准库，`set-github-secrets.py` 另需 `pynacl`。
+
+| 脚本 | 作用 |
+| --- | --- |
+| `scripts/preflight.py` | 只读检查：本地工具、集群版本、节点标签、StorageClass、Harbor、GitHub secrets 与 runner |
+| `scripts/set-github-secrets.py` | 从 `secrets.env` 上传第 2 节的 7 个 secret |
+| `scripts/push-charts-to-harbor.py` | 按 `scripts/harbor-charts.json` 逐个触发第 6 节的推送工作流 |
+
+后两个脚本要 token（设 `GITHUB_TOKEN` 或传 `--token-file`），也都支持 `--dry-run`。
+
 ### 1. 前置条件
 
-1. 一个可用的 Kubernetes 集群。仓库当前验证版本为 **v1.33.4**（`scripts/kubeadm-k8s.yaml` 是作者的 kubeadm 参考配置：VIP `192.168.40.199:16443`、podSubnet `172.16.0.0/16`、serviceSubnet `10.96.0.0/16`、kube-proxy ipvs、cgroupDriver systemd）；kubeconform 校验按 `1.33.0` schema 执行。
+1. 一个可用的 Kubernetes 集群，仓库验证版本是 v1.33.4，kubeconform 按 `1.33.0` 的 schema 校验。`scripts/kubeadm-k8s.yaml` 是作者的 kubeadm 参考配置：VIP `192.168.40.199:16443`、podSubnet `172.16.0.0/16`、serviceSubnet `10.96.0.0/16`、kube-proxy ipvs、cgroupDriver systemd。
 2. 本地已安装 [kubectl](https://kubernetes.io/docs/tasks/tools/) 和 [helm](https://helm.sh/docs/intro/install/)。
 3. 一台 Windows self-hosted runner，标签 `windows-local`（安装方式见[笔记](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/k8s-CICD/%E4%BD%BF%E7%94%A8github%20action%E9%83%A8%E7%BD%B2helmchart.md#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)）。
 4. 一台 NFS 服务器（本仓库配置为 `192.168.40.180:/data/nfs_pro/`）。
+
+`python scripts/preflight.py` 会把这些连同第 2、3 节的 secret 与 runner 依赖一起检查，缺什么直接列出来。集群建好、runner 注册完之后先跑一遍。
 
 ### 2. GitHub Secrets
 
@@ -332,9 +344,11 @@ local-k8s-platform-tools
 | `OAUTH2PROXY_CLIENT_ID` / `OAUTH2PROXY_CLIENT_SECRET` / `OAUTH2PROXY_COOKIE_SECRET` | oauth2-proxy 的 GitHub OAuth 应用与 cookie 密钥 | build / deploy base |
 | `GRAFANA_ADMIN_PASSWORD` | Grafana admin 密码（覆盖 values 中的空值） | deploy monitoring |
 
+在仓库根目录写一个 `secrets.env`（已在 `.gitignore` 里），每行一个 `NAME=value`，然后跑 `python scripts/set-github-secrets.py`。多行的 kubeconfig 用 `HP_LOCAL_KUBECONFIG_FILE=<路径>`，脚本会做 base64。值不会打印出来。
+
 ### 3. Runner 依赖
 
-runner 上需要：`helm`（含 OCI registry 支持）、`kubectl`、`helm-diff` 插件、`kubectl-kyverno`（通过 krew 安装，工作流会把 `$env:KREW_ROOT\bin` 加入 PATH）、`tar`（解压 chart 里的 CRD）、PowerShell（`shell: pwsh`）。可用 `diagnose-runner.yml` 自检。
+runner 上需要：`helm`（含 OCI registry 支持）、`kubectl`、`helm-diff` 插件、`kubectl-kyverno`（通过 krew 安装，工作流会把 `$env:KREW_ROOT\bin` 加入 PATH）、`tar`（解压 chart 里的 CRD）、PowerShell（`shell: pwsh`）。`preflight.py` 会逐个检查，runner 上也可以用 `diagnose-runner.yml` 自检。
 
 ### 4. 安装 Harbor（手动，一次性）
 
@@ -357,15 +371,15 @@ Harbor 的 externalURL 为 `https://harbor.hanxux.local`，持久化走 `sc-nfs`
 
 ### 6. 推送 chart 到 Harbor
 
-用 [`workflow-pull-push-to-harbor.yml`](https://github.com/hangx969/local-k8s-platform-tools/actions/workflows/workflow-pull-push-to-harbor.yml) 逐个把上表中的 chart 拉下来并推到 Harbor，入参为 `helmRepoName` / `helmRepoURL` / `helmChartName` / `helmChartVersion`。Harbor 内的路径约定为：
+`python scripts/push-charts-to-harbor.py` 按 `scripts/harbor-charts.json` 逐个触发 [`workflow-pull-push-to-harbor.yml`](https://github.com/hangx969/local-k8s-platform-tools/actions/workflows/workflow-pull-push-to-harbor.yml)，版本号取自 `.github/chart-versions.json`。默认一次推一个，等上一个跑完再发下一个；`--no-wait` 全部排队，`--only cert-manager,argo-cd` 只推指定的，`--dry-run` 只打印计划。
+
+Harbor 内的路径约定：
 
 ```
 oci://harbor.hanxux.local/platform-tools-local/<helmRepoName>/<helmChartName>
 ```
 
-新增或升级组件时都必须先做这一步，否则流水线会拉不到 chart。
-
-argocd 的入参为 `helmRepoName=argo`、`helmRepoURL=https://argoproj.github.io/argo-helm`、`helmChartName=argo-cd`、`helmChartVersion=8.3.1`。cubefs 例外：它没有 Helm 仓库，流水线直接 clone git 仓库并按 commit checkout，不需要推 Harbor。
+新增或升级组件时都要先做这一步，否则流水线拉不到 chart。手工触发工作流时入参是 `helmRepoName` / `helmRepoURL` / `helmChartName` / `helmChartVersion`。cubefs 例外：它没有 Helm 仓库，流水线直接 clone git 仓库并按 commit checkout，不需要推 Harbor。
 
 ### 7. 触发流水线
 
@@ -402,7 +416,7 @@ flowchart LR
 ### 新增组件
 
 1. 确认 chart 的仓库名、仓库 URL、chart 名、版本。
-2. 用 `workflow-pull-push-to-harbor.yml` 把 chart 推到 Harbor。
+2. 在 `scripts/harbor-charts.json` 里加一条，用 `push-charts-to-harbor.py --only <chart 名>` 推到 Harbor。
 3. 如需新命名空间，在 `base/helm-charts/base-ns/templates/` 下加一个 `<ns>_namespace.yaml`。
 4. 新建组件目录与 `values.yaml`（参考同目录其他组件的写法）。
 5. 在 `.github/chart-versions.json` 里加一个版本键。
@@ -411,13 +425,13 @@ flowchart LR
 
 ### 升级组件
 
-1. 用 `workflow-pull-push-to-harbor.yml` 把新版本 chart 推到 Harbor。
+1. 用 `push-charts-to-harbor.py --only <chart 名>` 把新版本 chart 推到 Harbor。
 2. 只改 `.github/chart-versions.json` 里的版本号（`paths` 过滤已包含该文件，改版本会触发对应流水线）。
 3. 通过 PR 合并到 `main`。
 
 ### 手动升级特定组件
 
-`config-syncer`、`harbor`、`kyverno`、`vpa` 走 [`workflow-upgrade-specific-helm-charts.yml`](https://github.com/hangx969/local-k8s-platform-tools/actions/workflows/workflow-upgrade-specific-helm-charts.yml)（`Deploy Specific Helm Charts`），手动触发即可。这几个 release 即使配置没变也会因为 checksum 变化被重新升级，所以不放进自动流水线。
+`config-syncer`、`harbor`、`kyverno`、`vpa` 走 [`workflow-upgrade-specific-helm-charts.yml`](https://github.com/hangx969/local-k8s-platform-tools/actions/workflows/workflow-upgrade-specific-helm-charts.yml)（`Deploy Specific Helm Charts`），手动触发即可。即使配置没变，这几个 release 也会因为 checksum 变化被重新升级，所以不放进自动流水线。
 
 ### 卸载组件
 
@@ -445,7 +459,7 @@ flowchart LR
 kubectl kyverno test . -f kyverno-test-image.yaml
 ```
 
-> **注意**：这些策略目前**只在流水线里做 CLI 单测，没有被应用到集群**（仓库里没有任何 `kubectl apply` 策略的步骤）。要让策略真正生效，需要在 Kyverno 就绪后手动 apply `policies/` 目录。
+> **注意**：这些策略只在流水线里做 CLI 单测，没有应用到集群，仓库里没有任何 `kubectl apply` 策略的步骤。要让策略生效，等 Kyverno 就绪后手动 apply `policies/` 目录。
 
 ## 可观测性
 
