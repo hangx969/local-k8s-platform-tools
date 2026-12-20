@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: guestbook
+  name: guestbook-helm
   # Application 所在的命名空间，通常是 argocd
   namespace: argocd
   labels:
@@ -27,7 +27,7 @@ spec:
   # Git 仓库源配置
   source:
     # Git 仓库路径，指向应用的 manifests 所在目录
-    path: guestbook-helm
+    path: helm-guestbook
     # Git 仓库 URL
     repoURL: "https://github.com/argoproj/argocd-example-apps"
     # 目标版本：可以是分支名、标签或 commit SHA
@@ -38,7 +38,7 @@ spec:
       # values 文件路径
       valueFiles:
         - values.yaml
-        - values-prod.yaml
+        - values-production.yaml
       # 覆盖 values 参数
       parameters:
         - name: image.tag

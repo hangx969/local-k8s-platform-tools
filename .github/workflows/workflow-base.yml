@@ -6,6 +6,7 @@ on:
     branches:
     - main
     paths:
+    - '.github/chart-versions.json'
     - 'base/**'
     - '.github/workflows/build-base-helm-charts.yml'
     - '.github/workflows/deploy-base-helm-charts.yml'
@@ -20,6 +21,10 @@ on:
   #   - '.github/workflows/workflow-base.yml'
 
   workflow_dispatch:
+
+concurrency:
+  group: base-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-base-helm-charts:

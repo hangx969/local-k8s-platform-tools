@@ -1,0 +1,24 @@
+extends: default
+
+# Helm chart templates are Go templates, not valid YAML.
+ignore: |
+  .git/
+  templates/
+
+rules:
+  # Only structural checks are enforced. The repository is not style-normalized,
+  # so the cosmetic rules below would fail on files nobody touched.
+  line-length: disable
+  document-start: disable
+  indentation: disable
+  comments: disable
+  comments-indentation: disable
+  new-line-at-end-of-file: disable
+  empty-lines: disable
+  trailing-spaces: disable
+  brackets: disable
+  braces: disable
+
+  # GitHub Actions uses `on:` as a workflow key, which is not a boolean.
+  truthy:
+    check-keys: false

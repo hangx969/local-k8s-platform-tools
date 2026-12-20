@@ -1,0 +1,7 @@
+# Temporary artifacts produced by workflows inside the runner workspace
+/.kube/
+/*.tgz
+/capsule/
+/trivy-operator/
+/kube-prometheus-stack/
+/strimzi-kafka-operator/

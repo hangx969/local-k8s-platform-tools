@@ -6,6 +6,7 @@ on:
     branches:
     - main
     paths:
+    - '.github/chart-versions.json'
     - 'kafka/**'
     - '.github/workflows/build-kafka-helm-charts.yml'
     - '.github/workflows/deploy-kafka-helm-charts.yml'
@@ -20,6 +21,10 @@ on:
   #   - '.github/workflows/workflow-kafka.yml'
 
   workflow_dispatch:
+
+concurrency:
+  group: kafka-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-kafka-helm-charts:

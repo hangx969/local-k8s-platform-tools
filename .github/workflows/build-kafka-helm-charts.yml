@@ -7,7 +7,9 @@ on:
   pull_request:
     types:
     - opened
+    - synchronize
     paths:
+    - '.github/chart-versions.json'
     - 'kafka/**'
     - '.github/workflows/build-kafka-helm-charts.yml'
     - '.github/workflows/deploy-kafka-helm-charts.yml'
@@ -25,10 +27,7 @@ env:
   harborURL: 'harbor.hanxux.local'
   harborProjectName: 'platform-tools-local'
 
-  # Define helm chart versions
-  strimziVersion: '0.46.1'
-  kafkaUiVersion: '0.7.6'
-  apicurioVersion: '2.6.6.Final'
+  # Helm chart versions are pinned in .github/chart-versions.json and loaded at runtime.
 
 jobs:
   helm-lint-and-diff:
@@ -37,6 +36,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Load chart versions
+        run: |
+          $versions = Get-Content .github/chart-versions.json -Raw | ConvertFrom-Json
+          $versions.PSObject.Properties | ForEach-Object {
+            "$($_.Name)=$($_.Value)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
 
       - name: Generate kubeconfig from repository secret
         run: |
@@ -66,7 +72,7 @@ jobs:
       ###===========helm diff===============###
       # - name: Diff Strimzi Kafka Operator
       #   run: |
-      #     $env:helmChartVersion = '${{env.strimziVersion}}'
+      #     $env:helmChartVersion = "$env:strimziVersion"
       #     $env:helmRepoName = 'strimzi'
       #     $env:helmChartName = 'strimzi-kafka-operator'
 
@@ -74,7 +80,7 @@ jobs:
 
       - name: Diff Kafka UI
         run: |
-          $env:helmChartVersion = '${{env.kafkaUiVersion}}'
+          $env:helmChartVersion = "$env:kafkaUiVersion"
           $env:helmRepoName = 'kafka-ui'
           $env:helmChartName = 'kafka-ui'
 

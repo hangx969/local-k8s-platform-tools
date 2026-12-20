@@ -1,7 +1,7 @@
 controller:
   admin:
     username: "admin"
-    password: "admin"
+    password: "REPLACE_WITH_JENKINS_ADMIN_PASSWORD"
 
   containerSecurityContext:
     runAsUser: 0

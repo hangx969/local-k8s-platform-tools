@@ -1,0 +1,119 @@
+name: Build CubeFS Helm Chart (Windows)
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    paths:
+    - '.github/chart-versions.json'
+    - 'base/external/cubefs/**'
+    - '.github/workflows/build-cubefs-helm-charts.yml'
+    - '.github/workflows/deploy-cubefs-helm-charts.yml'
+    - '.github/workflows/workflow-cubefs.yml'
+
+defaults:
+  run:
+    shell: pwsh
+
+env:
+  # Define kubeconfig file path and name - Windows style path
+  KUBECONFIG: '${{ github.workspace }}\.kube\kubeconfig'
+
+  # CubeFS has no Helm repository, the chart is consumed from its git repository.
+  chartRepoURL: 'https://github.com/cubefs/cubefs-helm'
+
+  # The chart commit is pinned in .github/chart-versions.json and loaded at runtime.
+
+jobs:
+  helm-diff:
+    runs-on: windows-local
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Load chart versions
+        run: |
+          $versions = Get-Content .github/chart-versions.json -Raw | ConvertFrom-Json
+          $versions.PSObject.Properties | ForEach-Object {
+            "$($_.Name)=$($_.Value)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+
+      - name: Generate kubeconfig from repository secret
+        run: |
+          New-Item -ItemType Directory -Path "${{ github.workspace }}\.kube" -Force
+          $base64String = "${{ secrets.HP_LOCAL_KUBECONFIG}}"
+          $bytes = [System.Convert]::FromBase64String($base64String)
+          $decodedString = [System.Text.Encoding]::UTF8.GetString($bytes)
+          $decodedString | Out-File -FilePath $env:KUBECONFIG -Encoding UTF8
+
+      - name: Clone CubeFS chart
+        run: |
+          $chartDir = Join-Path $env:RUNNER_TEMP 'cubefs-helm'
+          if (Test-Path $chartDir) { Remove-Item -Path $chartDir -Recurse -Force }
+
+          git clone '${{ env.chartRepoURL }}' $chartDir
+          git -C $chartDir checkout $env:cubefsChartCommit
+
+          # configmap-csi.yaml renders cubefs/config/kubeconfig into the csi-kube-config ConfigMap.
+          Copy-Item -Path $env:KUBECONFIG -Destination (Join-Path $chartDir 'cubefs/config/kubeconfig') -Force
+
+          # Upstream renders the csi tolerations block one level too deep, so helm fails with a
+          # YAML parse error as soon as csi tolerations are set. Re-indent it here; the values
+          # file stays untouched.
+          foreach ($template in @('csi-controller-deployment.yaml', 'csi-node-daemonset.yaml')) {
+            $path = Join-Path $chartDir "cubefs/templates/$template"
+            $lines = [System.IO.File]::ReadAllLines($path)
+            $patched = 0
+
+            for ($i = 0; $i -lt $lines.Count - 2; $i++) {
+              if ($lines[$i] -like '*with .Values.csi.*.tolerations*' -and $lines[$i + 1].Trim() -eq 'tolerations:') {
+                if ($lines[$i + 2] -notlike '*toYaml*') {
+                  throw "Unexpected csi tolerations layout in $template at line $($i + 3)"
+                }
+                $lines[$i + 1] = '      tolerations:'
+                $lines[$i + 2] = $lines[$i + 2].TrimStart()
+                $patched++
+              }
+            }
+
+            if ($patched -eq 0) {
+              throw "csi tolerations block not found in $template; the pinned chart layout changed"
+            }
+
+            [System.IO.File]::WriteAllText($path, ($lines -join "`n") + "`n")
+          }
+
+      # Every component is pinned to a node label in base/external/cubefs/values.yaml, so an
+      # unlabelled cluster would install fine and then leave every pod Pending.
+      - name: Check required node labels
+        run: |
+          $required = @(
+            'component.cubefs.io/master=enabled',
+            'component.cubefs.io/metanode=enabled',
+            'component.cubefs.io/datanode=enabled',
+            'component.cubefs.io/objectnode=enabled',
+            'component.cubefs.io/csi=enabled'
+          )
+
+          $missing = @()
+          foreach ($label in $required) {
+            $nodes = kubectl get nodes -l $label --kubeconfig $env:KUBECONFIG -o name
+            if (-not $nodes) { $missing += $label }
+          }
+
+          if ($missing.Count -gt 0) {
+            Write-Host "No node carries these labels: $($missing -join ', ')"
+            Write-Host "Label the nodes first, for example: kubectl label node <node> $($missing -join ' ')"
+            exit 1
+          }
+
+      ###===========helm diff===============###
+      - name: Diff CubeFS
+        run: |
+          $chartDir = Join-Path $env:RUNNER_TEMP 'cubefs-helm'
+
+          helm diff upgrade cubefs -n cubefs "$chartDir/cubefs" -f ./base/external/cubefs/values.yaml --allow-unreleased --kubeconfig $env:KUBECONFIG

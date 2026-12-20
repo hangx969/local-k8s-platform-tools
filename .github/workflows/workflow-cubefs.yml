@@ -1,0 +1,28 @@
+name: Workflow CubeFS (Windows)
+
+on:
+  push:
+    branches:
+    - main
+    paths:
+    - '.github/chart-versions.json'
+    - 'base/external/cubefs/**'
+    - '.github/workflows/build-cubefs-helm-charts.yml'
+    - '.github/workflows/deploy-cubefs-helm-charts.yml'
+    - '.github/workflows/workflow-cubefs.yml'
+
+  workflow_dispatch:
+
+concurrency:
+  group: cubefs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-cubefs-helm-charts:
+    uses: ./.github/workflows/build-cubefs-helm-charts.yml
+    secrets: inherit
+
+  deploy-cubefs-helm-charts:
+    needs: build-cubefs-helm-charts
+    uses: ./.github/workflows/deploy-cubefs-helm-charts.yml
+    secrets: inherit

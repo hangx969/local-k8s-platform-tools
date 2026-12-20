@@ -7,7 +7,9 @@ on:
   pull_request:
     types:
     - opened
+    - synchronize
     paths:
+    - '.github/chart-versions.json'
     - 'base/**'
     - '.github/workflows/build-base-helm-charts.yml'
     - '.github/workflows/deploy-base-helm-charts.yml'
@@ -25,25 +27,7 @@ env:
   harborURL: 'harbor.hanxux.local'
   harborProjectName: 'platform-tools-local'
 
-  # Define helm chart versions
-  # Note that the helm chart version of cert-manager and kubed are with 'v' prefix by default
-  capsuleVersion: '0.10.0'
-  certManagerVersion: 'v1.18.2'
-  externalDNSVersion: '1.17.0'
-  externalSecretsVersion: '0.18.2'
-  harborVersion: '1.17.1'
-  nginxVersion: '4.13.0'
-  kyvernoVersion: '3.4.4'
-  nfsSubdirExternalProvisionerVersion: '4.0.18'
-  oauth2proxyVersion: '7.12.19'
-  policyReportVersion: '3.3.1'
-  reloaderVersion: '2.1.5'
-  trivyOperatorVersion: '0.29.3'
-  configSyncerVersion: 'v0.13.2'
-  vpaVersion: '4.7.2'
-  goldilocksVersion: '9.0.2'
-  pactVersion: '3.3.1'
-  jenkinsVersion: '5.8.68'
+  # Helm chart versions are pinned in .github/chart-versions.json and loaded at runtime.
 
 jobs:
   helm-lint-and-diff:
@@ -52,6 +36,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Load chart versions
+        run: |
+          $versions = Get-Content .github/chart-versions.json -Raw | ConvertFrom-Json
+          $versions.PSObject.Properties | ForEach-Object {
+            "$($_.Name)=$($_.Value)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
 
       - name: Generate kubeconfig from repository secret
         run: |
@@ -81,7 +72,7 @@ jobs:
       ###===========helm diff===============###
       - name: Diff Capsule
         run: |
-          $env:helmChartVersion = '${{env.capsuleVersion}}'
+          $env:helmChartVersion = "$env:capsuleVersion"
           $env:helmRepoName = 'projectcapsule'
           $env:helmChartName = 'capsule'
 
@@ -89,7 +80,7 @@ jobs:
 
       - name: Diff Cert-manager
         run: |
-          $env:helmChartVersion = '${{env.certManagerVersion}}'
+          $env:helmChartVersion = "$env:certManagerVersion"
           $env:helmRepoName = 'jetstack'
           $env:helmChartName = 'cert-manager'
 
@@ -97,7 +88,7 @@ jobs:
 
       - name: Diff Config-syncer
         run: |
-          $env:helmChartVersion = '${{env.configSyncerVersion}}'
+          $env:helmChartVersion = "$env:configSyncerVersion"
           $env:helmRepoName = 'appscode'
           $env:helmChartName = 'kubed'
 
@@ -105,7 +96,7 @@ jobs:
 
       - name: Diff Ingress-nginx
         run: |
-          $env:helmChartVersion = '${{env.nginxVersion}}'
+          $env:helmChartVersion = "$env:nginxVersion"
           $env:helmRepoName = 'ingress-nginx'
           $env:helmChartName = 'ingress-nginx'
 
@@ -113,7 +104,7 @@ jobs:
 
       - name: Diff External DNS
         run: |
-          $env:helmChartVersion = '${{env.externalDNSVersion}}'
+          $env:helmChartVersion = "$env:externalDNSVersion"
           $env:helmRepoName = 'external-dns'
           $env:helmChartName = 'external-dns'
 
@@ -121,7 +112,7 @@ jobs:
 
       - name: Diff External Secrets
         run: |
-          $env:helmChartVersion = '${{env.externalSecretsVersion}}'
+          $env:helmChartVersion = "$env:externalSecretsVersion"
           $env:helmRepoName = 'external-secrets'
           $env:helmChartName = 'external-secrets'
 
@@ -129,7 +120,7 @@ jobs:
 
       - name: Diff Oauth2-proxy
         run: |
-          $env:helmChartVersion = '${{env.oauth2proxyVersion}}'
+          $env:helmChartVersion = "$env:oauth2proxyVersion"
           $env:helmRepoName = 'oauth2-proxy'
           $env:helmChartName = 'oauth2-proxy'
           $env:REDIS_PASSWORD = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String((kubectl get secret --namespace "oauth2-proxy" oauth2-proxy-redis --kubeconfig $env:KUBECONFIG -o jsonpath="{.data.redis-password}")))
@@ -138,7 +129,7 @@ jobs:
 
       - name: Diff Trivy Operator
         run: |
-          $env:helmChartVersion = '${{env.trivyOperatorVersion}}'
+          $env:helmChartVersion = "$env:trivyOperatorVersion"
           $env:helmRepoName = 'aqua'
           $env:helmChartName = 'trivy-operator'
 
@@ -146,7 +137,7 @@ jobs:
 
       - name: Diff Kyverno
         run: |
-          $env:helmChartVersion = '${{env.kyvernoVersion}}'
+          $env:helmChartVersion = "$env:kyvernoVersion"
           $env:helmRepoName = 'kyverno'
           $env:helmChartName = 'kyverno'
 
@@ -154,7 +145,7 @@ jobs:
 
       - name: Diff Kyverno Policy Reporter
         run: |
-          $env:helmChartVersion = '${{env.policyReportVersion}}'
+          $env:helmChartVersion = "$env:policyReportVersion"
           $env:helmRepoName = 'policy-reporter'
           $env:helmChartName = 'policy-reporter'
 
@@ -175,7 +166,7 @@ jobs:
 
       - name: Diff Reloader
         run: |
-          $env:helmChartVersion = '${{env.reloaderVersion}}'
+          $env:helmChartVersion = "$env:reloaderVersion"
           $env:helmRepoName = 'stakater'
           $env:helmChartName = 'reloader'
 
@@ -183,7 +174,7 @@ jobs:
 
       - name: Diff Nfs-subdir-external-provisioner
         run: |
-          $env:helmChartVersion = '${{env.nfsSubdirExternalProvisionerVersion}}'
+          $env:helmChartVersion = "$env:nfsSubdirExternalProvisionerVersion"
           $env:helmRepoName = 'nfs-subdir-external-provisioner'
           $env:helmChartName = 'nfs-subdir-external-provisioner'
 
@@ -191,7 +182,7 @@ jobs:
 
       - name: Diff Harbor
         run: |
-          $env:helmChartVersion = '${{env.harborVersion}}'
+          $env:helmChartVersion = "$env:harborVersion"
           $env:helmRepoName = 'harbor'
           $env:helmChartName = 'harbor'
 
@@ -199,7 +190,7 @@ jobs:
 
       - name: Diff VPA
         run: |
-          $env:helmChartVersion = '${{env.vpaVersion}}'
+          $env:helmChartVersion = "$env:vpaVersion"
           $env:helmRepoName = 'fairwinds-stable'
           $env:helmChartName = 'vpa'
 
@@ -207,23 +198,15 @@ jobs:
 
       - name: Diff goldilocks
         run: |
-          $env:helmChartVersion = '${{env.goldilocksVersion}}'
+          $env:helmChartVersion = "$env:goldilocksVersion"
           $env:helmRepoName = 'fairwinds-stable'
           $env:helmChartName = 'goldilocks'
 
           helm diff upgrade goldilocks -n goldilocks oci://${{ env.harborURL }}/${{ env.harborProjectName }}/$env:helmRepoName/$env:helmChartName --version $env:helmChartVersion -f ./base/external/goldilocks/values.yaml --insecure-skip-tls-verify --allow-unreleased --kubeconfig $env:KUBECONFIG
 
-      - name: Diff pact-broker
-        run: |
-          $env:helmChartVersion = '${{env.pactVersion}}'
-          $env:helmRepoName = 'pact-broker'
-          $env:helmChartName = 'pact-broker'
-
-          helm diff upgrade pact-broker -n observability oci://${{ env.harborURL }}/${{ env.harborProjectName }}/$env:helmRepoName/$env:helmChartName --version $env:helmChartVersion -f ./base/external/pact-broker/values.yaml --insecure-skip-tls-verify --allow-unreleased --kubeconfig $env:KUBECONFIG
-
       - name: Diff jenkins
         run: |
-          $env:helmChartVersion = '${{env.jenkinsVersion}}'
+          $env:helmChartVersion = "$env:jenkinsVersion"
           $env:helmRepoName = 'jenkins'
           $env:helmChartName = 'jenkins'
 

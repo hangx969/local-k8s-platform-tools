@@ -1,0 +1,32 @@
+{
+  "argoCdVersion": "8.3.1",
+  "capsuleVersion": "0.10.0",
+  "certManagerVersion": "v1.18.2",
+  "configSyncerVersion": "v0.13.2",
+  "cubefsChartCommit": "6a78f05820b4d051ebf4a90d280383b870672403",
+  "externalDNSVersion": "1.17.0",
+  "externalSecretsVersion": "0.18.2",
+  "goldilocksVersion": "9.0.2",
+  "harborVersion": "1.17.1",
+  "jenkinsVersion": "5.8.68",
+  "kyvernoVersion": "3.4.4",
+  "nfsSubdirExternalProvisionerVersion": "4.0.18",
+  "nginxVersion": "4.13.0",
+  "oauth2proxyVersion": "7.12.19",
+  "policyReportVersion": "3.3.1",
+  "reloaderVersion": "2.1.5",
+  "trivyOperatorVersion": "0.29.3",
+  "vpaVersion": "4.7.2",
+
+  "alloyVersion": "1.17.0",
+  "eckVersion": "3.0.0",
+  "jaegerVersion": "3.4.1",
+  "kafkaVersion": "30.1.8",
+  "kubePrometheusStackVersion": "75.10.0",
+  "lokiVersion": "6.31.0",
+  "promtailVersion": "6.17.0",
+  "tempoVersion": "1.23.2",
+
+  "kafkaUiVersion": "0.7.6",
+  "strimziVersion": "0.46.1"
+}

@@ -6,6 +6,7 @@ on:
     branches:
     - main
     paths:
+    - '.github/chart-versions.json'
     - 'monitoring/**'
     - '.github/workflows/build-monitoring-helm-charts.yml'
     - '.github/workflows/deploy-monitoring-helm-charts.yml'
@@ -20,6 +21,10 @@ on:
   #   - '.github/workflows/workflow-monitoring.yml'
 
   workflow_dispatch:
+
+concurrency:
+  group: monitoring-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-monitoring-helm-charts:

@@ -1,8 +1,6 @@
-_internal_defaults_do_not_set:
-
-  service:
-    type: NodePort
-    ports:
+service:
+  type: NodePort
+  ports:
     - name: status-port
       port: 15020
       protocol: TCP
@@ -19,20 +17,7 @@ _internal_defaults_do_not_set:
       targetPort: 8443
       nodePort: 30443
 
-  resources:
-    requests:
-      cpu: 100m
-      memory: 128Mi
-    limits:
-      cpu: 2000m
-      memory: 1024Mi
+autoscaling:
+  minReplicas: 2
 
-  autoscaling:
-    enabled: true
-    minReplicas: 2
-    maxReplicas: 5
-    targetCPUUtilizationPercentage: 80
-    targetMemoryUtilizationPercentage: {}
-    autoscaleBehavior: {}
-
-  imagePullPolicy: "IfNotPresent"
+imagePullPolicy: IfNotPresent

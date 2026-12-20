@@ -17,12 +17,11 @@ env:
   harborURL: 'harbor.hanxux.local'
   harborProjectName: 'platform-tools-local'
 
-  # Define helm chart versions
-  # Note that the helm chart version of cert-manager and kubed are with 'v' prefix by default
-  harborVersion: '1.17.1'
-  configSyncerVersion: 'v0.13.2'
-  kyvernoVersion: '3.4.4'
-  vpaVersion: '4.7.2'
+  # Helm chart versions are pinned in .github/chart-versions.json and loaded at runtime.
+
+concurrency:
+  group: upgrade-specific-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   helm-upgrade:
@@ -31,6 +30,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Load chart versions
+        run: |
+          $versions = Get-Content .github/chart-versions.json -Raw | ConvertFrom-Json
+          $versions.PSObject.Properties | ForEach-Object {
+            "$($_.Name)=$($_.Value)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
 
       - name: Generate kubeconfig from repository secret
         run: |
@@ -48,7 +54,7 @@ jobs:
     # Because even if there are no updates at all, they will still be upgraded due to some "checksum" changes.
       - name: Upgrade Config-syncer
         run: |
-          $env:helmChartVersion = '${{env.configSyncerVersion}}'
+          $env:helmChartVersion = "$env:configSyncerVersion"
           $env:helmRepoName = 'appscode'
           $env:helmChartName = 'kubed'
 
@@ -56,7 +62,7 @@ jobs:
 
       - name: Upgrade Harbor
         run: |
-          $env:helmChartVersion = '${{env.harborVersion}}'
+          $env:helmChartVersion = "$env:harborVersion"
           $env:helmRepoName = 'harbor'
           $env:helmChartName = 'harbor'
 
@@ -64,7 +70,7 @@ jobs:
 
       - name: Upgrade Kyverno
         run: |
-          $env:helmChartVersion = '${{env.kyvernoVersion}}'
+          $env:helmChartVersion = "$env:kyvernoVersion"
           $env:helmRepoName = 'kyverno'
           $env:helmChartName = 'kyverno'
 
@@ -72,7 +78,7 @@ jobs:
 
       - name: Upgrade VPA
         run: |
-          $env:helmChartVersion = '${{env.vpaVersion}}'
+          $env:helmChartVersion = "$env:vpaVersion"
           $env:helmRepoName = 'fairwinds-stable'
           $env:helmChartName = 'vpa'
 

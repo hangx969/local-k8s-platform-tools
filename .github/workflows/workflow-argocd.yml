@@ -1,0 +1,28 @@
+name: Workflow Argo CD (Windows)
+
+on:
+  push:
+    branches:
+    - main
+    paths:
+    - '.github/chart-versions.json'
+    - 'base/external/argocd/**'
+    - '.github/workflows/build-argocd-helm-charts.yml'
+    - '.github/workflows/deploy-argocd-helm-charts.yml'
+    - '.github/workflows/workflow-argocd.yml'
+
+  workflow_dispatch:
+
+concurrency:
+  group: argocd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-argocd-helm-charts:
+    uses: ./.github/workflows/build-argocd-helm-charts.yml
+    secrets: inherit
+
+  deploy-argocd-helm-charts:
+    needs: build-argocd-helm-charts
+    uses: ./.github/workflows/deploy-argocd-helm-charts.yml
+    secrets: inherit

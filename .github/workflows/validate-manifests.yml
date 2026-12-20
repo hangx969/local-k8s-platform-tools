@@ -1,0 +1,62 @@
+name: Validate YAML and Manifests
+
+on:
+  pull_request:
+  push:
+    branches:
+    - main
+  workflow_dispatch:
+
+jobs:
+  yamllint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install yamllint
+        run: pip install yamllint==1.38.0
+
+      - name: Lint YAML
+        run: yamllint -c .yamllint.yaml .
+
+  kubeconform:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL -o kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          tar xf kubeconform.tar.gz
+          sudo mv kubeconform /usr/local/bin/
+
+      # Helm templates are Go templates and Kyverno test fixtures intentionally
+      # contain schema-invalid pods, so only plain manifests are validated.
+      - name: Validate Kubernetes manifests
+        run: |
+          mapfile -t files < <(git ls-files '*.yaml' '*.yml' \
+            | grep -v '/templates/' \
+            | grep -v '/policy-tests/' \
+            | while read -r f; do
+                if grep -q '^apiVersion:' "$f" && grep -q '^kind:' "$f"; then echo "$f"; fi
+              done)
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No manifests found"
+            exit 0
+          fi
+
+          kubeconform -ignore-missing-schemas -summary \
+            -kubernetes-version 1.33.0 \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            "${files[@]}"

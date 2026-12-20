@@ -17,16 +17,7 @@ env:
   harborURL: 'harbor.hanxux.local'
   harborProjectName: 'platform-tools-local'
 
-  # Define helm chart versions
-  # The syntax of the version is keeping the same as the github release file name
-  lokiVersion: '6.31.0'
-  promtailVersion: '6.17.0'
-  kubePrometheusStackVersion: '75.10.0'
-  tempoVersion: '1.23.2'
-  grafanaAgentVersion: '0.42.0'
-  jaegerVersion: '3.4.1'
-  eckVersion: '3.0.0'
-  kafkaVersion: '30.1.8'
+  # Helm chart versions are pinned in .github/chart-versions.json and loaded at runtime.
 
 jobs:
   helm-upgrade:
@@ -35,6 +26,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Load chart versions
+        run: |
+          $versions = Get-Content .github/chart-versions.json -Raw | ConvertFrom-Json
+          $versions.PSObject.Properties | ForEach-Object {
+            "$($_.Name)=$($_.Value)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
 
       - name: Generate kubeconfig from repository secret
         run: |
@@ -51,7 +49,7 @@ jobs:
       ###===========helm Upgrade External Helm Charts===============###
       - name: Upgrade kube-prometheus-stack
         run: |
-          $env:helmChartVersion = '${{env.kubePrometheusStackVersion}}'
+          $env:helmChartVersion = "$env:kubePrometheusStackVersion"
           $env:helmRepoName = 'prometheus-community'
           $env:helmChartName = 'kube-prometheus-stack'
 
@@ -66,17 +64,17 @@ jobs:
 
           helm upgrade -i kube-prometheus-stack -n monitoring oci://${{ env.harborURL }}/${{ env.harborProjectName }}/$env:helmRepoName/$env:helmChartName -f ./monitoring/external/kube-prometheus-stack/values.yaml --version $env:helmChartVersion --history-max 5 --set grafana.adminPassword='${{ secrets.GRAFANA_ADMIN_PASSWORD}}' --insecure-skip-tls-verify --kubeconfig $env:KUBECONFIG
 
-      - name: Upgrade grafana-agent
+      - name: Upgrade alloy
         run: |
-          $env:helmChartVersion = '${{env.grafanaAgentVersion}}'
+          $env:helmChartVersion = "$env:alloyVersion"
           $env:helmRepoName = 'grafana'
-          $env:helmChartName = 'grafana-agent'
+          $env:helmChartName = 'alloy'
 
-          helm upgrade -i grafana-agent -n monitoring oci://${{ env.harborURL }}/${{ env.harborProjectName }}/$env:helmRepoName/$env:helmChartName -f ./monitoring/external/grafana-agent/values.yaml --version $env:helmChartVersion --history-max 5 --insecure-skip-tls-verify --kubeconfig $env:KUBECONFIG
+          helm upgrade -i alloy -n monitoring oci://${{ env.harborURL }}/${{ env.harborProjectName }}/$env:helmRepoName/$env:helmChartName -f ./monitoring/external/alloy/values.yaml --version $env:helmChartVersion --history-max 5 --insecure-skip-tls-verify --kubeconfig $env:KUBECONFIG
 
       - name: Upgrade loki
         run: |
-          $env:helmChartVersion = '${{env.lokiVersion}}'
+          $env:helmChartVersion = "$env:lokiVersion"
           $env:helmRepoName = 'grafana'
           $env:helmChartName = 'loki'
 
@@ -84,7 +82,7 @@ jobs:
 
       - name: Upgrade promtail
         run: |
-          $env:helmChartVersion = '${{env.promtailVersion}}'
+          $env:helmChartVersion = "$env:promtailVersion"
           $env:helmRepoName = 'grafana'
           $env:helmChartName = 'promtail'
 
@@ -92,7 +90,7 @@ jobs:
 
       - name: Upgrade tempo
         run: |
-          $env:helmChartVersion = '${{env.tempoVersion}}'
+          $env:helmChartVersion = "$env:tempoVersion"
           $env:helmRepoName = 'grafana'
           $env:helmChartName = 'tempo'
 
@@ -100,7 +98,7 @@ jobs:
 
       # - name: Upgrade jaeger
       #   run: |
-      #     $env:helmChartVersion = '${{env.jaegerVersion}}'
+      #     $env:helmChartVersion = "$env:jaegerVersion"
       #     $env:helmRepoName = 'jaegertracing'
       #     $env:helmChartName = 'jaeger'
 
@@ -118,7 +116,7 @@ jobs:
 
       - name: Upgrade eck-operator
         run: |
-          $env:helmChartVersion = '${{env.eckVersion}}'
+          $env:helmChartVersion = "$env:eckVersion"
           $env:helmRepoName = 'elastic'
           $env:helmChartName = 'eck-operator'
 
@@ -126,7 +124,7 @@ jobs:
 
       - name: Upgrade Kafka Helm
         run: |
-          $env:helmChartVersion = '${{env.kafkaVersion}}'
+          $env:helmChartVersion = "$env:kafkaVersion"
           $env:helmRepoName = 'bitnami'
           $env:helmChartName = 'kafka'
 

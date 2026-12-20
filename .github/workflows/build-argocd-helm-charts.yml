@@ -1,0 +1,66 @@
+name: Build Argo CD Helm Chart (Windows)
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    paths:
+    - '.github/chart-versions.json'
+    - 'base/external/argocd/**'
+    - '.github/workflows/build-argocd-helm-charts.yml'
+    - '.github/workflows/deploy-argocd-helm-charts.yml'
+    - '.github/workflows/workflow-argocd.yml'
+
+defaults:
+  run:
+    shell: pwsh
+
+env:
+  # Define kubeconfig file path and name - Windows style path
+  KUBECONFIG: '${{ github.workspace }}\.kube\kubeconfig'
+
+  # Define harbor URL
+  harborURL: 'harbor.hanxux.local'
+  harborProjectName: 'platform-tools-local'
+
+  # Helm chart versions are pinned in .github/chart-versions.json and loaded at runtime.
+
+jobs:
+  helm-diff:
+    runs-on: windows-local
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Load chart versions
+        run: |
+          $versions = Get-Content .github/chart-versions.json -Raw | ConvertFrom-Json
+          $versions.PSObject.Properties | ForEach-Object {
+            "$($_.Name)=$($_.Value)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+
+      - name: Generate kubeconfig from repository secret
+        run: |
+          New-Item -ItemType Directory -Path "${{ github.workspace }}\.kube" -Force
+          $base64String = "${{ secrets.HP_LOCAL_KUBECONFIG}}"
+          $bytes = [System.Convert]::FromBase64String($base64String)
+          $decodedString = [System.Text.Encoding]::UTF8.GetString($bytes)
+          $decodedString | Out-File -FilePath $env:KUBECONFIG -Encoding UTF8
+
+      - name: Login Harbor
+        run: |
+          helm registry login '${{ env.harborURL }}' --username ${{ secrets.HARBOR_USERNAME }} --password ${{ secrets.HARBOR_PASSWORD }} --insecure
+
+      ###===========helm diff===============###
+      # The chart renders its CRDs from templates/crds, so helm diff covers them as well.
+      - name: Diff Argo CD
+        run: |
+          $env:helmChartVersion = "$env:argoCdVersion"
+          $env:helmRepoName = 'argo'
+          $env:helmChartName = 'argo-cd'
+
+          helm diff upgrade argocd -n argocd oci://${{ env.harborURL }}/${{ env.harborProjectName }}/$env:helmRepoName/$env:helmChartName --version $env:helmChartVersion -f ./base/external/argocd/values.yaml --insecure-skip-tls-verify --allow-unreleased --kubeconfig $env:KUBECONFIG
