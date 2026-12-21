@@ -11,3 +11,7 @@
 
 # Bytecode from running the scripts
 __pycache__/
+
+# Local cluster bootstrap inputs and outputs
+/bootstrap/cluster.env
+/bootstrap/out/

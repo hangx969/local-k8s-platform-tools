@@ -309,14 +309,30 @@ local-k8s-platform-tools
 │   ├── external/                         # values for external charts
 │   └── helm-charts/                      # in-repo charts: kafka-config / kafka-ui-config / apicurio
 ├── scripts/                              # kubeadm reference config, apiserver health check, k9s install, 3 Python scripts and the chart list
+├── bootstrap/                            # builds a cluster from three bare VMs: shell + ssh, run stage by stage
+│   ├── bootstrap.sh                      # driver: check / os / runtime / k8s / nfs / init / cni / join / addons / verify
+│   ├── cluster.env.example               # config template for nodes, package sources, networking and addons
+│   └── README.md                         # usage guide
 ├── .yamllint.yaml
 ├── LICENSE
 └── README.md / README_en.md
 ```
 
+## Cluster automation (bootstrap)
+
+`bootstrap/` uses shell and ssh to build a cluster on three VMs that already run Rocky Linux 9 or 10, and takes care of the prerequisites this repo needs: the five `component.cubefs.io/*` node labels, the `/data0` data directory, the NFS export on the master, metrics-server and helm. The VMs themselves are created by hand; the scripts only configure what runs inside them.
+
+```sh
+cd bootstrap
+cp cluster.env.example cluster.env   # set node names, IPs and the NIC
+bash bootstrap.sh all --config cluster.env
+```
+
+This version targets Rocky Linux 9/10, Kubernetes 1.35 and a single master; `--dry-run` only prints the ssh commands it would run. See [bootstrap/README.md](bootstrap/README.md) for the full guide.
+
 ## Deployment
 
-The cluster, the runner and the NFS server have to be set up by hand. The rest of the prerequisites can be scripted. The scripts use only the Python 3 standard library, except `set-github-secrets.py`, which also needs `pynacl`.
+The runner has to be set up by hand, while the cluster and the NFS export can be built with `bootstrap/` from the previous section. The rest of the prerequisites can be scripted. The scripts use only the Python 3 standard library, except `set-github-secrets.py`, which also needs `pynacl`.
 
 | Script | What it does |
 | --- | --- |
@@ -328,10 +344,10 @@ The last two need a token (set `GITHUB_TOKEN` or pass `--token-file`) and both s
 
 ### 1. Prerequisites
 
-1. A working Kubernetes cluster. This repo is validated against v1.33.4, and kubeconform validates against the `1.33.0` schemas. `scripts/kubeadm-k8s.yaml` is the author's kubeadm reference config: VIP `192.168.40.199:16443`, podSubnet `172.16.0.0/16`, serviceSubnet `10.96.0.0/16`, kube-proxy ipvs, cgroupDriver systemd.
+1. A working Kubernetes cluster. This repo is validated against v1.33.4, and kubeconform validates against the `1.33.0` schemas. `scripts/kubeadm-k8s.yaml` is the author's kubeadm reference config: VIP `192.168.40.199:16443`, podSubnet `172.16.0.0/16`, serviceSubnet `10.96.0.0/16`, kube-proxy ipvs, cgroupDriver systemd. Without an existing cluster, build one from three VMs with `bootstrap/`.
 2. [kubectl](https://kubernetes.io/docs/tasks/tools/) and [helm](https://helm.sh/docs/intro/install/) installed locally.
 3. A Windows self-hosted runner labelled `windows-local` (setup notes [here](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/k8s-CICD/%E4%BD%BF%E7%94%A8github%20action%E9%83%A8%E7%BD%B2helmchart.md#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)).
-4. An NFS server (configured here as `192.168.40.180:/data/nfs_pro/`).
+4. An NFS server (configured here as `192.168.40.180:/data/nfs_pro/`). A cluster built with `bootstrap/` exports from the master, so the address is the master IP.
 
 `python scripts/preflight.py` checks all of this together with the secrets from section 2 and the runner dependencies from section 3, and lists whatever is missing. Run it once after the cluster is up and the runner is registered.
 
@@ -367,7 +383,7 @@ Harbor's externalURL is `https://harbor.hanxux.local` and persistence uses `sc-n
 
 ### 5. Prepare NFS
 
-Install an NFS server and export the directory following the [nfs-subdir-external-provisioner notes](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/helm/helm%E9%83%A8%E7%BD%B2nfs-subdir-external-provisioner.md). The provisioner itself is installed by the pipeline and creates the default StorageClass `sc-nfs` (required by Harbor, Grafana, Loki, Tempo and Kafka).
+Install an NFS server and export the directory following the [nfs-subdir-external-provisioner notes](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/helm/helm%E9%83%A8%E7%BD%B2nfs-subdir-external-provisioner.md). A cluster built with `bootstrap/` already has this; only point `server` in `base/external/nfs-subdir-external-provisioner/values.yaml` at the master. The provisioner itself is installed by the pipeline and creates the default StorageClass `sc-nfs` (required by Harbor, Grafana, Loki, Tempo and Kafka).
 
 ### 6. Push charts to Harbor
 

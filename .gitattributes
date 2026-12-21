@@ -1,0 +1,4 @@
+# The bootstrap scripts are copied to Linux nodes and run with bash, and
+# cluster.env is sourced by them, so both have to stay LF on every platform.
+bootstrap/** text eol=lf
+*.sh text eol=lf
