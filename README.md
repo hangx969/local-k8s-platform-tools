@@ -309,14 +309,30 @@ local-k8s-platform-tools
 │   ├── external/                         # 外部 chart 的 values
 │   └── helm-charts/                      # 自研 chart：kafka-config / kafka-ui-config / apicurio
 ├── scripts/                              # kubeadm 参考配置、apiserver 探活、k9s 安装、3 个 Python 脚本与 chart 清单
+├── bootstrap/                            # 从三台裸虚拟机搭集群：shell + ssh，按阶段执行
+│   ├── bootstrap.sh                      # 驱动：check / os / runtime / k8s / nfs / init / cni / join / addons / verify
+│   ├── cluster.env.example               # 节点、软件源、网络、插件的配置模板
+│   └── README.md                         # 使用说明
 ├── .yamllint.yaml
 ├── LICENSE
 └── README.md / README_en.md
 ```
 
+## 集群自动化（bootstrap）
+
+`bootstrap/` 用 shell + ssh 在三台已装好 Rocky Linux 9 或 10 的虚拟机上搭出集群，同时完成本仓库需要的前置配置：五个 `component.cubefs.io/*` 节点标签、`/data0` 数据目录、master 上的 NFS export、metrics-server 和 helm。虚拟机本身要手动创建，脚本只管虚拟机里面的配置。
+
+```sh
+cd bootstrap
+cp cluster.env.example cluster.env   # 改节点名、IP、网卡
+bash bootstrap.sh all --config cluster.env
+```
+
+当前版本支持 Rocky Linux 9/10、Kubernetes 1.35 和单 master；`--dry-run` 只打印将要执行的 ssh 命令。完整说明见 [bootstrap/README.md](bootstrap/README.md)。
+
 ## 部署流程
 
-集群、runner 和 NFS 服务器要手工准备，其余前置条件可以用脚本完成。脚本只用 Python 3 标准库，`set-github-secrets.py` 另需 `pynacl`。
+runner 要手工准备，集群和 NFS export 可以用上一节的 `bootstrap/` 搭出来，其余前置条件用脚本完成。脚本只用 Python 3 标准库，`set-github-secrets.py` 另需 `pynacl`。
 
 | 脚本 | 作用 |
 | --- | --- |
@@ -328,10 +344,10 @@ local-k8s-platform-tools
 
 ### 1. 前置条件
 
-1. 一个可用的 Kubernetes 集群，仓库验证版本是 v1.33.4，kubeconform 按 `1.33.0` 的 schema 校验。`scripts/kubeadm-k8s.yaml` 是作者的 kubeadm 参考配置：VIP `192.168.40.199:16443`、podSubnet `172.16.0.0/16`、serviceSubnet `10.96.0.0/16`、kube-proxy ipvs、cgroupDriver systemd。
+1. 一个可用的 Kubernetes 集群，仓库验证版本是 v1.33.4，kubeconform 按 `1.33.0` 的 schema 校验。`scripts/kubeadm-k8s.yaml` 是作者的 kubeadm 参考配置：VIP `192.168.40.199:16443`、podSubnet `172.16.0.0/16`、serviceSubnet `10.96.0.0/16`、kube-proxy ipvs、cgroupDriver systemd。没有现成集群时用 `bootstrap/` 从三台虚拟机搭一个。
 2. 本地已安装 [kubectl](https://kubernetes.io/docs/tasks/tools/) 和 [helm](https://helm.sh/docs/intro/install/)。
 3. 一台 Windows self-hosted runner，标签 `windows-local`（安装方式见[笔记](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/k8s-CICD/%E4%BD%BF%E7%94%A8github%20action%E9%83%A8%E7%BD%B2helmchart.md#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)）。
-4. 一台 NFS 服务器（本仓库配置为 `192.168.40.180:/data/nfs_pro/`）。
+4. 一台 NFS 服务器（本仓库配置为 `192.168.40.180:/data/nfs_pro/`）。用 `bootstrap/` 搭的集群，export 在 master 上，地址填 master 的 IP。
 
 `python scripts/preflight.py` 会把这些连同第 2、3 节的 secret 与 runner 依赖一起检查，缺什么直接列出来。集群建好、runner 注册完之后先跑一遍。
 
@@ -367,7 +383,7 @@ Harbor 的 externalURL 为 `https://harbor.hanxux.local`，持久化走 `sc-nfs`
 
 ### 5. 准备 NFS
 
-按 [nfs-subdir-external-provisioner 笔记](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/helm/helm%E9%83%A8%E7%BD%B2nfs-subdir-external-provisioner.md) 装好 NFS 服务并 export 目录。provisioner 本身由流水线安装，它会创建默认 StorageClass `sc-nfs`（Harbor、Grafana、Loki、Tempo、Kafka 都依赖它）。
+按 [nfs-subdir-external-provisioner 笔记](https://github.com/hangx969/learning-notes/blob/main/Docker-Kubernetes/helm/helm%E9%83%A8%E7%BD%B2nfs-subdir-external-provisioner.md) 装好 NFS 服务并 export 目录；用 `bootstrap/` 搭的集群这一步已经做完，只需把 `base/external/nfs-subdir-external-provisioner/values.yaml` 里的 `server` 指向 master。provisioner 本身由流水线安装，它会创建默认 StorageClass `sc-nfs`（Harbor、Grafana、Loki、Tempo、Kafka 都依赖它）。
 
 ### 6. 推送 chart 到 Harbor
 
