@@ -9,10 +9,10 @@ spec:
   chart:
     spec:
       chart: tempo
-      version: 1.24.4
+      version: 3.2.2
       sourceRef:
         kind: HelmRepository
-        name: grafana
+        name: grafana-community
   releaseName: tempo
   targetNamespace: monitoring
   dependsOn:
@@ -25,5 +25,9 @@ spec:
       valuesKey: values.yaml
   install:
     crds: Create
+    strategy:
+      name: RetryOnFailure
   upgrade:
     crds: CreateReplace
+    strategy:
+      name: RetryOnFailure

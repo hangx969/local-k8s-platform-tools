@@ -8,7 +8,7 @@ spec:
     - name: loki-prometheus
       rules:
         - alert: LokiStorageHigh
-          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"storage-loki-*"} / 1024 / 1024 / 1024 < 5
+          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"storage-loki-.*"} / kubelet_volume_stats_capacity_bytes < 0.2
           labels:
             severity: warning
             namespace: monitoring
@@ -17,7 +17,7 @@ spec:
             description: "Loki storage is high. Please review retention defaults"
             runbook: ""
         - alert: LokiStorageVeryHigh
-          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"storage-loki-*"} / 1024 / 1024 / 1024 < 1
+          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"storage-loki-.*"} / kubelet_volume_stats_capacity_bytes < 0.1
           labels:
             severity: warning
             namespace: monitoring
@@ -26,7 +26,7 @@ spec:
             description: "Loki storage is very high and is about to auto-expand. Please consider changing retention/storage/alert defaults"
             runbook: ""
         - alert: PrometheusStorageHigh
-          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"prometheus-kube-prometheus-stack-prometheus-db.*"} / 1024 / 1024 / 1024 < 5
+          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"prometheus-kube-prometheus-stack-prometheus-db.*"} / kubelet_volume_stats_capacity_bytes < 0.2
           labels:
             severity: warning
             namespace: monitoring
@@ -35,7 +35,7 @@ spec:
             description: "Prometheus storage is high. Please consider adding more storage"
             runbook: ""
         - alert: PrometheusStorageVeryHigh
-          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"prometheus-kube-prometheus-stack-prometheus-db.*"} / 1024 / 1024 / 1024 < 1
+          expr: kubelet_volume_stats_available_bytes{namespace="monitoring", persistentvolumeclaim=~"prometheus-kube-prometheus-stack-prometheus-db.*"} / kubelet_volume_stats_capacity_bytes < 0.1
           labels:
             severity: critical
             namespace: monitoring

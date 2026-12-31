@@ -82,6 +82,15 @@ spec:
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
+  name: grafana-community
+  namespace: flux-apps
+spec:
+  interval: 30m
+  url: https://grafana-community.github.io/helm-charts
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
   name: prometheus-community
   namespace: flux-apps
 spec:

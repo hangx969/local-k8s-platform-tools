@@ -7,7 +7,6 @@ tempo:
       cpu: 1000m
       memory: 2Gi
 
-  memBallastSizeMbs: 256
   multitenancyEnabled: false
   # -- If true, Tempo will report anonymous usage data about the shape of a deployment to Grafana Labs
   reportingEnabled: false

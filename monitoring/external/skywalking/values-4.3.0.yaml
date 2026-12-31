@@ -120,7 +120,7 @@ elasticsearch:
   transportPort: 9300
   updateStrategy: RollingUpdate
   volumeClaimTemplate:
-    storageClassName: sc-nfs
+    storageClassName: sc-cfs
     accessModes:
     - ReadWriteOnce
     resources:

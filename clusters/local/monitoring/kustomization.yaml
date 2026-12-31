@@ -6,6 +6,5 @@ resources:
   - ../../../monitoring/external/grafana-dashboards
   - ../../../monitoring/external/alloy
   - ../../../monitoring/external/loki
-  - ../../../monitoring/external/promtail
   - ../../../monitoring/external/tempo
   - ../../../monitoring/external/eck-operator

@@ -24,5 +24,9 @@ spec:
       valuesKey: values.yaml
   install:
     crds: Create
+    strategy:
+      name: RetryOnFailure
   upgrade:
     crds: CreateReplace
+    strategy:
+      name: RetryOnFailure

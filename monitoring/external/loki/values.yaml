@@ -1,13 +1,5 @@
-# -- Deployment mode lets you specify how to deploy Loki.
-# There are 3 options:
-# - SingleBinary: Loki is deployed as a single binary, useful for small installs typically without HA, up to a few tens of GB/day.
-# - SimpleScalable: Loki is deployed as 3 targets: read, write, and backend. Useful for medium installs easier to manage than distributed, up to a about 1TB/day.
-# - Distributed: Loki is deployed as individual microservices. The most complicated but most capable, useful for large installs, typically over 1TB/day.
-# There are also 2 additional modes used for migrating between deployment modes:
-# - SingleBinary<->SimpleScalable: Migrate from SingleBinary to SimpleScalable (or vice versa)
-# - SimpleScalable<->Distributed: Migrate from SimpleScalable to Distributed (or vice versa)
-# Note: SimpleScalable and Distributed REQUIRE the use of object storage.
-deploymentMode: SingleBinary
+# Loki runs as a single binary. The other modes need object storage, which this cluster does not have.
+deploymentMode: Monolithic
 
 loki:
   # Should authentication be enabled
@@ -42,21 +34,14 @@ loki:
     max_outstanding_requests_per_tenant: 10000
   # --  Optional compactor configuration
   compactor:
-    retention_enabled: false
+    # retention_period above only takes effect when the compactor enforces it
+    retention_enabled: true
+    delete_request_store: filesystem
   # -- Check https://grafana.com/docs/loki/latest/configuration/#schema_config for more info on how to configure schemas
   useTestSchema: true
 
 gateway:
   enabled: false
-
-monitoring:
-  selfMonitoring:
-    enabled: false
-    grafanaAgent:
-      # -- Controls whether to install the Grafana Agent Operator and its CRDs.
-      # Note that helm will not install CRDs if this flag is enabled during an upgrade.
-      # In that case install the CRDs manually from https://github.com/grafana/agent/tree/main/production/operator/crds
-      installOperator: false
 
 # disable loki canary because it is causing more load to loki than everything else combined
 lokiCanary:
@@ -69,17 +54,10 @@ resultsCache:
 
 singleBinary:
   replicas: 1
+  # Each replica would keep its own chunks on its own volume, so filesystem
+  # storage cannot be scaled out.
   autoscaling:
-    # -- Enable autoscaling
-    enabled: true
-    # -- Minimum autoscaling replicas for the single binary
-    minReplicas: 1
-    # -- Maximum autoscaling replicas for the single binary
-    maxReplicas: 3
-    # -- Target CPU utilisation percentage for the single binary
-    targetCPUUtilizationPercentage: 70
-    # -- Target memory utilisation percentage for the single binary
-    targetMemoryUtilizationPercentage: 70
+    enabled: false
 
   extraVolumeMounts:
   - name: loki-rules

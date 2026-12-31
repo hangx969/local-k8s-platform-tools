@@ -21,7 +21,7 @@ spec:
         resources:
           requests:
             storage: 1Gi
-        storageClassName: sc-nfs
+        storageClassName: sc-cfs
     podTemplate:
       spec:
         initContainers:
