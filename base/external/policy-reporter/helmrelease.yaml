@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: policy-reporter
+spec:
+  interval: 10m
+  maxHistory: 5
+  chart:
+    spec:
+      chart: policy-reporter
+      version: 3.11.2
+      sourceRef:
+        kind: HelmRepository
+        name: policy-reporter
+  releaseName: policy-reporter
+  targetNamespace: policy-reporter
+  dependsOn:
+    - name: base-ns
+  valuesFrom:
+    - kind: ConfigMap
+      name: policy-reporter-values
+      valuesKey: values.yaml
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace

@@ -102,7 +102,7 @@ singleBinary:
     enableStatefulSetAutoDeletePVC: false
     enabled: true
     size: 1Gi
-    storageClass: sc-nfs
+    storageClass: sc-cfs
 
 ingress:
   enabled: false

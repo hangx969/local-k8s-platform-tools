@@ -1,0 +1,17 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: base-ns
+spec:
+  interval: 10m
+  maxHistory: 5
+  chart:
+    spec:
+      chart: base/helm-charts/base-ns
+      reconcileStrategy: Revision
+      sourceRef:
+        kind: GitRepository
+        name: platform-tools
+  releaseName: commoninfra
+  targetNamespace: kube-system
+  storageNamespace: kube-system

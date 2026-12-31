@@ -1,17 +1,8 @@
 expose:
-  type: ingress
+  type: nodePort
 
   tls:
-    enabled: true
-    certSource: secret
-    secret:
-      secretName: "harbor-tls-cert-secret"
-
-  ingress:
-    hosts:
-      core: harbor.hanxux.local
-    controller: default
-    className: "nginx-default"
+    enabled: false
 
   nodePort:
     # The name of NodePort service
@@ -28,7 +19,7 @@ expose:
         # The node port Harbor listens on when serving HTTPS
         nodePort: 32003
 
-externalURL: "https://harbor.hanxux.local"
+externalURL: "http://192.168.40.180:32002"
 
 persistence:
   enabled: true
@@ -40,25 +31,25 @@ persistence:
   persistentVolumeClaim:
 
     registry:
-      storageClass: "sc-nfs"
+      storageClass: "sc-cfs"
       accessMode: ReadWriteMany
       size: 1.5Gi
 
     jobservice:
       jobLog:
-        storageClass: "sc-nfs"
+        storageClass: "sc-cfs"
         accessMode: ReadWriteMany
         size: 1Gi
 
     # If external database is used, the following settings for database will be ignored
     database:
-      storageClass: "sc-nfs"
+      storageClass: "sc-cfs"
       accessMode: ReadWriteMany
       size: 1Gi
 
     # If external Redis is used, the following settings for Redis will be ignored
     redis:
-      storageClass: "sc-nfs"
+      storageClass: "sc-cfs"
       accessMode: ReadWriteMany
       size: 1Gi
       annotations: {}

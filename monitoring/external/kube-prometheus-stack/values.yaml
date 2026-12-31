@@ -10,19 +10,6 @@ crds:
   upgradeJob:
     enabled: false
     forceConflicts: true
-    image:
-      busybox:
-        registry: docker.io
-        repository: busybox
-        tag: "1.28"
-        sha: ""
-        pullPolicy: IfNotPresent
-      kubectl:
-        registry: docker.io
-        repository: bitnami/kubectl # this image repo does not exist AT ALL!!!
-        tag: ""  # defaults to the Kubernetes version
-        sha: ""
-        pullPolicy: IfNotPresent
 
 defaultRules:
   ## Prefix for runbook URLs. Use this to override the first part of the runbookURLs that is common to all rules.
@@ -71,7 +58,7 @@ alertmanager:
       - group_by: ['alertname']
         matchers:
           - alertname = "CriticalVulnerability"
-          - namespace =~ "apicurio-schema-registry|cert-manager|external-dns|external-secrets|gatekeeper-system|ingress-nginx|kafka|kafka-ui|kube-system|monitoring|oauth2-proxy|olm|operators|trivy-system|kyverno|log-reader"
+          - namespace =~ "cert-manager|gatekeeper-system|kube-system|monitoring|olm|operators|trivy-system|kyverno|log-reader"
         receiver: platform-slack-info
         group_wait: 30s
         # if new alert is added to the group, we wait this long before re-firing the grouped alert again
@@ -111,7 +98,7 @@ alertmanager:
           - alertname
           matchers:
           # 'monitoring' namespace is handled separately
-          - namespace =~ "apicurio-schema-registry|cert-manager|external-dns|external-secrets|gatekeeper-system|ingress-nginx|kafka|kafka-ui|kube-system|oauth2-proxy|olm|operators|trivy-system|kyverno|log-reader|monitoring"
+          - namespace =~ "cert-manager|gatekeeper-system|kube-system|olm|operators|trivy-system|kyverno|log-reader|monitoring"
           continue: true
     receivers:
     - name: 'null'
@@ -148,27 +135,13 @@ alertmanager:
       {{ end }}
 
   ingress:
-    enabled: true
-    ingressClassName: nginx-default
-    annotations:
-      nginx.ingress.kubernetes.io/auth-url: "http://oauth2-proxy.oauth2-proxy.svc.cluster.local/oauth2/auth"
-      nginx.ingress.kubernetes.io/auth-signin: "https://oauth2proxy.hanxux.local/oauth2/start?rd=https%3A%2F%2Falertmanager.hanxux.local"
-    hosts:
-      - alertmanager.hanxux.local
-    ## Paths to use for ingress rules - one path should match the alertmanagerSpec.routePrefix
-    ##
-    pathType: Prefix
-    paths: ["/"]
-    tls:
-    - secretName: alertmanager-tls-cert-secret
-      hosts:
-      - alertmanager.hanxux.local
+    enabled: false
 
   alertmanagerSpec:
     storage:
       volumeClaimTemplate:
         spec:
-          storageClassName: sc-nfs
+          storageClassName: sc-cfs
           accessModes: ["ReadWriteOnce"]
           resources:
             requests:
@@ -185,22 +158,8 @@ grafana:
       memory: 100Mi
   image:
     repository: grafana/grafana
-  adminPassword: '' # should be overwritten in workflow
   ingress:
-    enabled: true
-    ingressClassName: nginx-default
-    annotations:
-      nginx.ingress.kubernetes.io/auth-url: "http://oauth2-proxy.oauth2-proxy.svc.cluster.local/oauth2/auth"
-      nginx.ingress.kubernetes.io/auth-signin: "https://oauth2proxy.hanxux.local/oauth2/start?rd=https%3A%2F%2Fgrafana.hanxux.local"
-    hosts:
-      - grafana.hanxux.local
-    pathType: Prefix
-    paths:
-      - /
-    tls:
-      - secretName: grafana-tls-cert-secret
-        hosts:
-        - grafana.hanxux.local
+    enabled: false
   sidecar:
     resources:
       requests:
@@ -233,7 +192,7 @@ grafana:
   persistence:
     enabled: true
     type: sts
-    storageClassName: "sc-nfs"
+    storageClassName: "sc-cfs"
     accessModes:
       - ReadWriteOnce
     size: 2Gi
@@ -350,12 +309,6 @@ prometheus-node-exporter:
     failurePolicy: Ignore
     patch:
       enabled: false
-      image:
-        registry: registry.cn-hangzhou.aliyuncs.com/google_containers
-        # repository: kube-webhook-certgen
-        # tag: v20221220-controller-v1.5.1-58-g787ea74b6
-        # sha: ""
-        pullPolicy: IfNotPresent
 
   prometheusConfigReloader:
     resources:
@@ -368,16 +321,7 @@ prometheus-node-exporter:
 
 prometheus:
   ingress:
-    enabled: true
-    ingressClassName: nginx-default
-    annotations: {}
-    labels: {}
-    hosts:
-      - prometheus.hanxux.local
-    pathType: Prefix
-    paths:
-      - /
-    tls: []
+    enabled: false
   prometheusSpec:
     enableRemoteWriteReceiver: true
     ## If true, a nil or {} value for prometheus.prometheusSpec.ruleSelector will cause the
@@ -406,16 +350,8 @@ prometheus:
     storageSpec:
       volumeClaimTemplate:
         spec:
-          storageClassName: sc-nfs
+          storageClassName: sc-cfs
           accessModes: ["ReadWriteOnce"]
           resources:
             requests:
               storage: 1Gi
-    ## Secrets is a list of Secrets in the same namespace as the Prometheus object, which shall be mounted into the Prometheus Pods.
-    ## The Secrets are mounted into /etc/prometheus/secrets/. Secrets changes after initial creation of a Prometheus object are not
-    ## reflected in the running Pods. To change the secrets mounted into the Prometheus Pods, the object must be deleted and recreated
-    ## with the new list of secrets.
-    ##
-    secrets:
-    - etcd-ssl # 挂载etcd的证书，用于获取etcd metrics数据
-    - controller-manager-ssl # 挂载controller-manager的证书，用于获取metrics数据

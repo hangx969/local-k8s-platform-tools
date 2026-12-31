@@ -4,7 +4,7 @@ metadata:
   name: pipeline-workspace-pvc
   namespace: jenkins
 spec:
-  storageClassName: cfs-sc
+  storageClassName: sc-cfs
   volumeMode: Filesystem
   accessModes:
   - ReadWriteMany

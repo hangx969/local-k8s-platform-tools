@@ -17,21 +17,4 @@ serviceMonitor:
 
 ingress:
   # -- Enables ingress for Alloy (Faro port)
-  enabled: true
-  # For Kubernetes >= 1.18 you should specify the ingress-controller via the field ingressClassName
-  # See https://kubernetes.io/blog/2020/04/02/improvements-to-the-ingress-api-in-kubernetes-1.18/#specifying-the-class-of-the-ingress
-  ingressClassName: nginx-default
-  annotations: {}
-  labels: {}
-  path: /
-  faroPort: 12347
-
-  # pathType is only for k8s >= 1.1=
-  pathType: Prefix
-
-  hosts:
-    # Kept as-is from the grafana-agent release so the existing DNS record keeps resolving.
-    - grafana-agent.hanxux.local
-  extraPaths: []
-
-  tls: []
+  enabled: false
