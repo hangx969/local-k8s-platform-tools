@@ -23,6 +23,25 @@ spec:
     - kind: ConfigMap
       name: trivy-operator-values
       valuesKey: values.yaml
+  # The chart hardcodes the trivy-server probes. The first start downloads the
+  # vulnerability database, which takes longer than the 100 s liveness window,
+  # so the pod is killed before it ever becomes ready.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: StatefulSet
+              name: trivy-server
+            patch: |-
+              - op: add
+                path: /spec/template/spec/containers/0/startupProbe
+                value:
+                  httpGet:
+                    path: /healthz
+                    port: trivy-http
+                    scheme: HTTP
+                  periodSeconds: 10
+                  failureThreshold: 60
   install:
     crds: Create
   upgrade:
