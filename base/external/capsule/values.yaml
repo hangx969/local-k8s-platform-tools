@@ -10,6 +10,16 @@ manager:
     logLevel: '4'
     forceTenantPrefix: false
 
+  # The hard pod anti-affinity below blocks a rolling update: the replacement pod
+  # cannot be scheduled while the old one still holds its node, so the rollout
+  # never finishes. Scaling down first keeps the anti-affinity and lets upgrades
+  # complete, at the cost of a short gap in the webhook.
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+
   # The chart default probes have no delay and a 1 s timeout, which kills the
   # controllers before their health server binds on this small cluster.
   livenessProbe:
