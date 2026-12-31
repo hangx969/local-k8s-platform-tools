@@ -35,7 +35,8 @@ containerd config default >/etc/containerd/config.toml.new
 
 sed -i 's#SystemdCgroup = false#SystemdCgroup = true#' /etc/containerd/config.toml.new
 sed -i "s#registry.k8s.io/pause#${PAUSE_IMAGE_REGISTRY}/pause#" /etc/containerd/config.toml.new
-sed -i 's#config_path = ""#config_path = "/etc/containerd/certs.d"#' /etc/containerd/config.toml.new
+# containerd 1.x writes config_path = "", 2.x writes config_path = ''
+sed -i -E "s#^([[:space:]]*config_path = )(\"\"|'')#\1\"/etc/containerd/certs.d\"#" /etc/containerd/config.toml.new
 
 grep -q 'SystemdCgroup = true' /etc/containerd/config.toml.new ||
   die "could not enable SystemdCgroup in the containerd configuration"
@@ -71,7 +72,7 @@ EOF
 write_file /etc/containerd/certs.d/registry.k8s.io/hosts.toml <<'EOF'
 server = "https://registry.k8s.io"
 
-[host."https://registry.cn-hangzhou.aliyuncs.com/google_containers"]
+[host."https://k8s.m.daocloud.io"]
   capabilities = ["pull", "resolve"]
 EOF
 

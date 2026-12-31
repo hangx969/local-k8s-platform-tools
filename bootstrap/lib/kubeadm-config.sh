@@ -46,12 +46,25 @@ EOF
     printf '%s\n' "$cert_sans"
   fi
 
+  # The control plane components serve their metrics on 127.0.0.1 by default,
+  # where the kube-prometheus-stack ServiceMonitors cannot reach them.
   cat <<EOF
 certificatesDir: /etc/kubernetes/pki
 clusterName: kubernetes
+controllerManager:
+  extraArgs:
+  - name: bind-address
+    value: 0.0.0.0
+scheduler:
+  extraArgs:
+  - name: bind-address
+    value: 0.0.0.0
 etcd:
   local:
     dataDir: /var/lib/etcd
+    extraArgs:
+    - name: listen-metrics-urls
+      value: http://0.0.0.0:2381
 imageRepository: ${IMAGE_REPO}
 kubernetesVersion: ${version}
 networking:
@@ -63,7 +76,8 @@ caCertificateValidityPeriod: ${CA_CERT_VALIDITY:-175200h}
 ---
 apiVersion: kubeproxy.config.k8s.io/v1alpha1
 kind: KubeProxyConfiguration
-mode: ipvs
+mode: nftables
+metricsBindAddress: 0.0.0.0:10249
 ---
 apiVersion: kubelet.config.k8s.io/v1beta1
 kind: KubeletConfiguration

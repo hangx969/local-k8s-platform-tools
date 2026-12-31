@@ -1,14 +1,14 @@
 # bootstrap：在三台虚拟机上搭出集群
 
-这套脚本把三台已经装好系统的虚拟机变成一个可用的 Kubernetes 集群，并完成本仓库流水线需要的前置配置：节点标签、`/data0` 数据目录、NFS export、metrics-server 和 helm。
+这套脚本把三台已经装好系统的虚拟机变成一个可用的 Kubernetes 集群，并完成本仓库的 Flux 部署需要的前置配置：节点标签和 `/data0` 数据目录，另外装好 NFS export、metrics-server 和 helm。
 
 虚拟机本身要手动创建（VMware 里装 Rocky Linux 9 或 10、配好固定 IP 和 ssh 免密），脚本只负责虚拟机里面的配置。
 
 当前版本的范围：
 
-- Rocky Linux 9 / 10，Kubernetes 1.35，单 master + 任意数量 worker。
+- Rocky Linux 9 / 10，Kubernetes 1.37（kube-proxy 用 nftables 模式），单 master + 任意数量 worker。
 - 镜像和软件源默认走阿里云与 daocloud 镜像，改 `cluster.env` 就能换成官方源。
-- 不做的事：创建虚拟机、改节点网络配置、装 Harbor、装 nfs-subdir provisioner、注册 runner、多 master 高可用。
+- 不做的事：创建虚拟机、改节点网络配置、装 Flux 和平台组件、多 master 高可用。
 
 ## 前置条件
 
@@ -45,10 +45,10 @@ bash bootstrap.sh all --config cluster.env --dry-run
 | 阶段 | 做什么 | 节点 |
 | --- | --- | --- |
 | `check` | 报告系统信息、swap、chrony、DNS、已安装组件版本；不支持的系统或解析不了镜像仓库会直接失败 | 全部 |
-| `os` | 换阿里云源、装基础包、改主机名和 `/etc/hosts`、关 swap、设 SELinux、关 firewalld、配 chrony、加载 ipvs 与 br_netfilter、写 sysctl 和 limits、建 `/data0` | 全部 |
+| `os` | 换阿里云源、装基础包、改主机名和 `/etc/hosts`、关 swap、设 SELinux、关 firewalld、配 chrony、加载 nf_tables 与 br_netfilter、写 sysctl 和 limits、建 `/data0` | 全部 |
 | `runtime` | 装 containerd，`SystemdCgroup=true`，配 `/etc/containerd/certs.d/*/hosts.toml` 镜像加速 | 全部 |
 | `k8s` | 写 `kubernetes.repo`，装 kubelet / kubeadm / kubectl / cri-tools，写 `/etc/crictl.yaml` | 全部 |
-| `nfs` | 装 nfs-utils 与 rpcbind；master 上起 nfs-server 并 export `/data/nfs_pro` | 全部 |
+| `nfs` | 装 nfs-utils 与 rpcbind；master 上起 nfs-server 并 export `/data/nfs_pro`（Flux 部署的组件不使用它，留给手动实验） | 全部 |
 | `init` | 渲染 kubeadm 配置、拉控制面镜像、`kubeadm init` | master |
 | `cni` | 下载 Calico，改 IP pool 为 `POD_SUBNET`，加 `IP_AUTODETECTION_METHOD=interface=<NODE_IFACE>`，等节点 Ready | master |
 | `join` | 用 master 生成的 join 命令把 worker 加进集群 | worker |
@@ -100,10 +100,7 @@ NODE_NAME=rm1 NODE_IP=192.168.164.100 NODE_ROLE=master bash master/60-cni.sh
 
 ## 集群建好之后
 
-`bootstrap/out/kubeconfig` 是集群管理员凭据，不要提交（已在 `.gitignore` 里）。接着做仓库 README 里的事，其中两处要按新集群调整：
-
-- `base/external/nfs-subdir-external-provisioner/values.yaml` 里的 `server` 改成 master 的 IP，因为 export 是 bootstrap 建在 master 上的。
-- `HP_LOCAL_KUBECONFIG` 用导出的 kubeconfig 重新生成一次。
+`bootstrap/out/kubeconfig` 是集群管理员凭据，不要提交（已在 `.gitignore` 里）。接着按[仓库 README 的「部署」一节](../README.md#部署)安装 Flux、创建 Secret、开始同步。
 
 ## 排错
 

@@ -96,10 +96,10 @@ if [[ "$failures" -eq 0 ]]; then
   info "all checks passed"
   echo
   echo "Next steps (see the repository README):"
-  echo "  1. install Harbor on the cluster"
-  echo "  2. push the charts with scripts/push-charts-to-harbor.py"
-  echo "  3. upload the secrets with scripts/set-github-secrets.py"
-  echo "  4. register the windows-local runner"
+  echo "  1. install Flux: kubectl apply --server-side -f flux/install/flux-system.yaml"
+  echo "  2. create the release secrets in the flux-apps namespace"
+  echo "  3. start the sync: kubectl apply -k clusters/local/flux-system"
+  echo "  4. check the result with scripts/preflight.py"
   exit 0
 fi
 
