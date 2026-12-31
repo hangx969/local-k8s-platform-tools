@@ -25,326 +25,109 @@
     "editable": true,
     "fiscalYearStartMonth": 0,
     "graphTooltip": 0,
-    "id": 52,
+    "id": 472,
     "links": [],
-    "liveNow": false,
     "panels": [
       {
-        "collapsed": false,
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
         "gridPos": {
-          "h": 1,
+          "h": 6,
           "w": 24,
           "x": 0,
           "y": 0
         },
-        "id": 12,
-        "panels": [],
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "refId": "A"
-          }
-        ],
-        "title": "Latest Status",
-        "type": "row"
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fieldConfig": {
-          "defaults": {
-            "color": {
-              "mode": "continuous-BlYlRd",
-              "seriesBy": "last"
-            },
-            "custom": {
-              "axisCenteredZero": false,
-              "axisColorMode": "text",
-              "axisLabel": "",
-              "axisPlacement": "auto",
-              "barAlignment": 0,
-              "drawStyle": "line",
-              "fillOpacity": 0,
-              "gradientMode": "none",
-              "hideFrom": {
-                "legend": false,
-                "tooltip": false,
-                "viz": false
-              },
-              "lineInterpolation": "linear",
-              "lineStyle": {
-                "fill": "solid"
-              },
-              "lineWidth": 1,
-              "pointSize": 5,
-              "scaleDistribution": {
-                "type": "linear"
-              },
-              "showPoints": "auto",
-              "spanNulls": false,
-              "stacking": {
-                "group": "A",
-                "mode": "none"
-              },
-              "thresholdsStyle": {
-                "mode": "off"
-              }
-            },
-            "mappings": [],
-            "thresholds": {
-              "mode": "absolute",
-              "steps": [
-                {
-                  "color": "green",
-                  "value": null
-                },
-                {
-                  "color": "red",
-                  "value": 80
-                }
-              ]
-            },
-            "unit": "none"
-          },
-          "overrides": [
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "ValidatingWebhookConfiguration"
-              },
-              "properties": [
-                {
-                  "id": "displayName",
-                  "value": "Validation"
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "MutatingWebhookConfiguration"
-              },
-              "properties": [
-                {
-                  "id": "displayName",
-                  "value": "Mutation"
-                }
-              ]
-            }
-          ]
-        },
-        "gridPos": {
-          "h": 6,
-          "w": 12,
-          "x": 0,
-          "y": 1
-        },
-        "id": 58,
+        "id": 42,
         "options": {
-          "legend": {
-            "calcs": [
-              "max",
-              "lastNotNull"
-            ],
-            "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
+          "code": {
+            "language": "plaintext",
+            "showLineNumbers": false,
+            "showMiniMap": false
           },
-          "tooltip": {
-            "mode": "single",
-            "sort": "none"
-          }
+          "content": "# Kyverno\nA Kubernetes-native policy management engine\n\n#### About this dashboard\n\nThis dashboard represents generic insights that can be extracted from a cluster with Kyverno running.\n\n- **Policies (policies.kyverno.io)** rows cover `ValidatingPolicy`, `ImageValidatingPolicy`, `MutatingPolicy`, `GeneratingPolicy`, `DeletingPolicy` and their namespaced variants.\n- **Legacy Policies (kyverno.io)** rows cover `ClusterPolicy` and `Policy`, and stay empty when no legacy policies are installed.\n\n#### For more details around the metrics\n\nCheckout the [official docs of Kyverno metrics](https://kyverno.io/docs/monitoring/)",
+          "mode": "markdown"
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "editorMode": "code",
-            "exemplar": false,
-            "expr": "sum(rate(kyverno_admission_requests_total{}[2m]))",
-            "format": "time_series",
-            "instant": false,
-            "interval": "",
-            "legendFormat": "{{label}}",
-            "range": true,
             "refId": "A"
           }
         ],
-        "title": "Incoming Admission Requests per seconds",
-        "type": "timeseries"
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fieldConfig": {
-          "defaults": {
-            "color": {
-              "mode": "continuous-BlYlRd",
-              "seriesBy": "last"
-            },
-            "custom": {
-              "axisCenteredZero": false,
-              "axisColorMode": "text",
-              "axisLabel": "",
-              "axisPlacement": "auto",
-              "barAlignment": 0,
-              "drawStyle": "line",
-              "fillOpacity": 0,
-              "gradientMode": "none",
-              "hideFrom": {
-                "legend": false,
-                "tooltip": false,
-                "viz": false
-              },
-              "lineInterpolation": "linear",
-              "lineWidth": 1,
-              "pointSize": 5,
-              "scaleDistribution": {
-                "type": "linear"
-              },
-              "showPoints": "auto",
-              "spanNulls": false,
-              "stacking": {
-                "group": "A",
-                "mode": "none"
-              },
-              "thresholdsStyle": {
-                "mode": "off"
-              }
-            },
-            "mappings": [],
-            "thresholds": {
-              "mode": "absolute",
-              "steps": [
-                {
-                  "color": "green",
-                  "value": null
-                },
-                {
-                  "color": "red",
-                  "value": 80
-                }
-              ]
-            }
-          },
-          "overrides": []
-        },
-        "gridPos": {
-          "h": 6,
-          "w": 12,
-          "x": 12,
-          "y": 1
-        },
-        "id": 56,
-        "options": {
-          "legend": {
-            "calcs": [
-              "last",
-              "max"
-            ],
-            "displayMode": "table",
-            "placement": "bottom",
-            "showLegend": true
-          },
-          "tooltip": {
-            "mode": "single",
-            "sort": "none"
-          }
-        },
-        "pluginVersion": "9.5.1",
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "sum(rate(kyverno_client_queries_total{operation=~\".*\"}[5m]))",
-            "interval": "",
-            "legendFormat": "request {{resource_request_operation}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "title": "Client Query to API-server (impersonate)",
-        "type": "timeseries"
+        "transparent": true,
+        "type": "text"
       },
       {
         "collapsed": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
+        "datasource": null,
         "gridPos": {
           "h": 1,
           "w": 24,
           "x": 0,
-          "y": 7
+          "y": 6
         },
-        "id": 26,
+        "id": 500,
         "panels": [],
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "refId": "A"
-          }
-        ],
-        "title": "Policy-Rule Results",
+        "targets": [],
+        "title": "Policies (policies.kyverno.io) - Overview",
         "type": "row"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "Percentage of fail results across ValidatingPolicy, ImageValidatingPolicy, MutatingPolicy and GeneratingPolicy evaluations (admission and background) in the last 24 hours. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
         "fieldConfig": {
           "defaults": {
             "color": {
               "mode": "thresholds"
             },
             "mappings": [],
-            "noValue": "0",
+            "max": 100,
+            "min": 0,
+            "noValue": "No results",
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "green",
+                  "color": "text",
                   "value": null
+                },
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "#eab839",
+                  "value": 25
+                },
+                {
+                  "color": "red",
+                  "value": 50
+                },
+                {
+                  "color": "red",
+                  "value": 100
                 }
               ]
-            }
+            },
+            "unit": "percent"
           },
           "overrides": []
         },
         "gridPos": {
-          "h": 4,
-          "w": 3,
+          "h": 8,
+          "w": 6,
           "x": 0,
-          "y": 8
+          "y": 7
         },
-        "id": 2,
+        "id": 510,
         "options": {
-          "colorMode": "background",
-          "graphMode": "none",
-          "justifyMode": "auto",
+          "minVizHeight": 75,
+          "minVizWidth": 75,
           "orientation": "auto",
           "reduceOptions": {
             "calcs": [
@@ -353,94 +136,35 @@
             "fields": "",
             "values": false
           },
-          "text": {},
-          "textMode": "auto"
+          "showThresholdLabels": false,
+          "showThresholdMarkers": true,
+          "sizing": "auto",
+          "text": {}
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "count(count(kyverno_policy_rule_info_total{policy_type=\"cluster\"}==1) by (policy_name))",
+            "exemplar": false,
+            "expr": "(sum (\n  label_replace(sum (increase(kyverno_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\nor vector(0)) * 100\n/\nsum (\n  label_replace(sum (increase(kyverno_validating_policy_results_total{cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_results_total{cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_results_total{cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_results_total{cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Cluster Policies",
-        "type": "stat"
+        "title": "Policy Failure Rate (Last 24 Hours)",
+        "transparent": true,
+        "type": "gauge"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
-        "fieldConfig": {
-          "defaults": {
-            "color": {
-              "mode": "thresholds"
-            },
-            "mappings": [],
-            "noValue": "0",
-            "thresholds": {
-              "mode": "absolute",
-              "steps": [
-                {
-                  "color": "green",
-                  "value": null
-                }
-              ]
-            }
-          },
-          "overrides": []
-        },
-        "gridPos": {
-          "h": 4,
-          "w": 3,
-          "x": 3,
-          "y": 8
-        },
-        "id": 3,
-        "options": {
-          "colorMode": "background",
-          "graphMode": "none",
-          "justifyMode": "auto",
-          "orientation": "auto",
-          "reduceOptions": {
-            "calcs": [
-              "lastNotNull"
-            ],
-            "fields": "",
-            "values": false
-          },
-          "text": {},
-          "textMode": "auto"
-        },
-        "pluginVersion": "9.5.1",
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "count(count(kyverno_policy_rule_info_total{policy_type=\"namespaced\"}==1) by (policy_name))",
-            "interval": "",
-            "legendFormat": "",
-            "refId": "A"
-          }
-        ],
-        "title": "Policies",
-        "type": "stat"
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
+        "description": "ValidatingPolicy and NamespacedValidatingPolicy resources evaluated in the selected time range. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -464,14 +188,15 @@
           "h": 4,
           "w": 3,
           "x": 6,
-          "y": 8
+          "y": 7
         },
-        "id": 6,
+        "id": 511,
         "options": {
           "colorMode": "background",
           "graphMode": "none",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -479,31 +204,34 @@
             "fields": "",
             "values": false
           },
+          "showPercentChange": false,
           "text": {},
-          "textMode": "auto"
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "count(kyverno_policy_rule_info_total{rule_type=\"generate\"}==1)",
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_validating_policy_results_total{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Generate Rules",
+        "title": "Validating Policies",
         "type": "stat"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "ImageValidatingPolicy and NamespacedImageValidatingPolicy resources evaluated in the selected time range. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -527,14 +255,15 @@
           "h": 4,
           "w": 3,
           "x": 9,
-          "y": 8
+          "y": 7
         },
-        "id": 4,
+        "id": 512,
         "options": {
           "colorMode": "background",
           "graphMode": "none",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -542,33 +271,34 @@
             "fields": "",
             "values": false
           },
+          "showPercentChange": false,
           "text": {},
-          "textMode": "auto"
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "count(kyverno_policy_rule_info_total{rule_type=\"validate\"}==1)/count(kube_pod_info{pod=~\"kyverno-.*\", pod!~\"kyverno-cleanup-.*\"})",
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_image_validating_policy_results_total{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
-            "range": true,
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Validate Rules",
+        "title": "Image Validating Policies",
         "type": "stat"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "MutatingPolicy and NamespacedMutatingPolicy resources evaluated in the selected time range. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -592,14 +322,15 @@
           "h": 4,
           "w": 3,
           "x": 12,
-          "y": 8
+          "y": 7
         },
-        "id": 23,
+        "id": 513,
         "options": {
           "colorMode": "background",
           "graphMode": "none",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -607,31 +338,101 @@
             "fields": "",
             "values": false
           },
+          "showPercentChange": false,
           "text": {},
-          "textMode": "auto"
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "count(kyverno_policy_rule_info_total{rule_type=\"mutate\"}==1)/count(kube_pod_info{pod=~\"kyverno-.*\", pod!~\"kyverno-cleanup-.*\"})",
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_mutating_policy_results_total{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Mutate Rules",
+        "title": "Mutating Policies",
         "type": "stat"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "GeneratingPolicy and NamespacedGeneratingPolicy resources evaluated in the selected time range. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 3,
+          "x": 15,
+          "y": 7
+        },
+        "id": 514,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_generating_policy_results_total{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Generating Policies",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Percentage of fail results produced by background scans (reports controller, and GeneratingPolicy evaluations in the background controller) in the last 24 hours. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
         "fieldConfig": {
           "defaults": {
             "color": {
@@ -640,23 +441,28 @@
             "mappings": [],
             "max": 100,
             "min": 0,
+            "noValue": "No results",
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "red",
+                  "color": "text",
                   "value": null
+                },
+                {
+                  "color": "green",
+                  "value": 0
+                },
+                {
+                  "color": "#eab839",
+                  "value": 25
                 },
                 {
                   "color": "red",
                   "value": 50
                 },
                 {
-                  "color": "#EAB839",
-                  "value": 75
-                },
-                {
-                  "color": "green",
+                  "color": "red",
                   "value": 100
                 }
               ]
@@ -666,16 +472,15 @@
           "overrides": []
         },
         "gridPos": {
-          "h": 4,
-          "w": 5,
-          "x": 15,
-          "y": 8
+          "h": 8,
+          "w": 6,
+          "x": 18,
+          "y": 7
         },
-        "id": 29,
+        "id": 515,
         "options": {
-          "colorMode": "value",
-          "graphMode": "area",
-          "justifyMode": "auto",
+          "minVizHeight": 75,
+          "minVizWidth": 75,
           "orientation": "auto",
           "reduceOptions": {
             "calcs": [
@@ -684,76 +489,67 @@
             "fields": "",
             "values": false
           },
-          "textMode": "auto"
+          "showThresholdLabels": false,
+          "showThresholdMarkers": true,
+          "sizing": "auto",
+          "text": {}
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "sum(increase(kyverno_policy_results_total{rule_result=\"fail\"}[24h]))*100/sum(increase(kyverno_policy_results_total{}[24h]))",
+            "exemplar": false,
+            "expr": "(sum (\n  label_replace(sum (increase(kyverno_validating_policy_results_total{execution_cause=\"background_scan\", result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_results_total{execution_cause=\"background_scan\", result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_results_total{execution_cause=\"background_scan\", result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_results_total{execution_cause=\"background_scan\", result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\nor vector(0)) * 100\n/\nsum (\n  label_replace(sum (increase(kyverno_validating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Rule Execution Failure ( 24 Hours)",
+        "title": "Background Scan Failure Rate (Last 24 Hours)",
         "transparent": true,
-        "type": "stat"
+        "type": "gauge"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "ValidatingPolicy and ImageValidatingPolicy resources with the Deny validation action. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
         "fieldConfig": {
           "defaults": {
             "color": {
               "mode": "thresholds"
             },
             "mappings": [],
-            "max": 100,
-            "min": 0,
+            "noValue": "0",
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "red",
-                  "value": null
-                },
-                {
-                  "color": "red",
-                  "value": 50
-                },
-                {
-                  "color": "#EAB839",
-                  "value": 75
-                },
-                {
                   "color": "green",
-                  "value": 100
+                  "value": null
                 }
               ]
-            },
-            "unit": "percent"
+            }
           },
           "overrides": []
         },
         "gridPos": {
           "h": 4,
           "w": 4,
-          "x": 20,
-          "y": 8
+          "x": 6,
+          "y": 11
         },
-        "id": 28,
+        "id": 516,
         "options": {
-          "colorMode": "value",
-          "graphMode": "area",
+          "colorMode": "background",
+          "graphMode": "none",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -761,1296 +557,1235 @@
             "fields": "",
             "values": false
           },
-          "textMode": "auto"
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "sum(increase(kyverno_policy_results_total{rule_result=\"fail\", policy_background_mode=\"true\"}[24h]))*100/sum(increase(kyverno_policy_results_total{policy_background_mode=\"true\"}[24h]))",
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_validating_policy_results_total{policy_validation_mode=\"Deny\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_image_validating_policy_results_total{policy_validation_mode=\"Deny\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Scans Failure ( 24 Hours)",
-        "transparent": true,
+        "title": "Enforcing (Deny) Validating Policies",
         "type": "stat"
       },
       {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 0,
-          "y": 12
-        },
-        "hiddenSeries": false,
-        "id": 15,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:2021",
-            "alias": "pass",
-            "color": "rgb(43, 219, 23)",
-            "dashes": true
-          },
-          {
-            "$$hashKey": "object:2029",
-            "alias": "fail",
-            "color": "#F2495C"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "count(rate(kyverno_policy_results_total{rule_execution_cause=\"admission_request\"}[5m]))by(rule_result)",
-            "interval": "",
-            "legendFormat": "{{rule_result}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Admission Review Results (per-rule)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 8,
-          "y": 12
-        },
-        "hiddenSeries": false,
-        "id": 17,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:2021",
-            "alias": "pass",
-            "color": "rgb(43, 219, 23)",
-            "dashes": true
-          },
-          {
-            "$$hashKey": "object:2029",
-            "alias": "fail",
-            "color": "#F2495C"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "count(rate(kyverno_policy_results_total{rule_execution_cause=\"background_scan\"}[5m])) by (rule_result)",
-            "interval": "",
-            "legendFormat": "{{rule_result}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Background Scan Results (per-rule)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 7,
-          "x": 16,
-          "y": 12
-        },
-        "hiddenSeries": false,
-        "id": 30,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:2021",
-            "alias": "cluster",
-            "color": "#5794F2",
-            "dashes": true
-          },
-          {
-            "$$hashKey": "object:2029",
-            "alias": "namespaced",
-            "color": "#F2495C",
-            "dashes": true
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "count(sum(increase(kyverno_policy_results_total{rule_result=\"fail\"}[5m]))by(policy_name, policy_type))by(policy_type)",
-            "interval": "",
-            "legendFormat": "{{policy_type}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Policy Failures",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 0,
-          "y": 20
-        },
-        "hiddenSeries": false,
-        "id": 31,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": false,
-          "min": false,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:2021",
-            "alias": "pass",
-            "color": "rgb(43, 219, 23)",
-            "dashes": true
-          },
-          {
-            "$$hashKey": "object:2029",
-            "alias": "fail",
-            "color": "#F2495C"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": false,
-            "expr": "count(rate(kyverno_policy_results_total{rule_execution_cause=\"admission_request\"}[5m])) by (policy_type, rule_result)",
-            "instant": false,
-            "interval": "",
-            "legendFormat": "{{policy_type}}-{{rule_result}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Admission Review Results (per-policy)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "transparent": true,
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 8,
-          "y": 20
-        },
-        "hiddenSeries": false,
-        "id": 32,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:2021",
-            "alias": "pass",
-            "color": "rgb(43, 219, 23)",
-            "dashes": true
-          },
-          {
-            "$$hashKey": "object:2029",
-            "alias": "fail",
-            "color": "#F2495C"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "sum(sum(increase(kyverno_policy_results_total{rule_execution_cause=\"background_scan\"}[5m])) by (policy_name, rule_result)) by (rule_result)",
-            "interval": "",
-            "legendFormat": "{{rule_result}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Background Scan Results (per-policy)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "collapsed": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "gridPos": {
-          "h": 1,
-          "w": 24,
-          "x": 0,
-          "y": 28
-        },
-        "id": 19,
-        "panels": [],
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "refId": "A"
-          }
-        ],
-        "title": "Policy-Rule Info",
-        "type": "row"
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 0,
-          "y": 29
-        },
-        "hiddenSeries": false,
-        "id": 16,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:3795",
-            "alias": "cluster",
-            "color": "#5794F2"
-          },
-          {
-            "$$hashKey": "object:3800",
-            "alias": "namespaced",
-            "color": "#FF7383"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "count(count(kyverno_policy_rule_info_total{}==1) by (policy_name, policy_type)) by (policy_type)",
-            "interval": "",
-            "legendFormat": "{{policy_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Active Policies (by policy type)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 8,
-          "y": 29
-        },
-        "hiddenSeries": false,
-        "id": 20,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:3319",
-            "alias": "audit",
-            "color": "#37872D"
-          },
-          {
-            "$$hashKey": "object:3335",
-            "alias": "enforce",
-            "color": "#FF9830"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "count(count(kyverno_policy_rule_info_total{}==1) by (policy_name, policy_validation_mode)) by (policy_validation_mode)",
-            "interval": "",
-            "legendFormat": "audit",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Active Policies (by policy validation action)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 16,
-          "y": 29
-        },
-        "hiddenSeries": false,
-        "id": 24,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:3934",
-            "alias": "cluster",
-            "color": "#B877D9"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "count(count(kyverno_policy_rule_info_total{policy_background_mode=\"true\"}==1) by (policy_name, policy_type)) by (policy_type)",
-            "interval": "",
-            "legendFormat": "{{policy_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Active Policies running in background mode",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 0,
-          "y": 37
-        },
-        "hiddenSeries": false,
-        "id": 21,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "count(count(kyverno_policy_rule_info_total{policy_namespace!=\"-\"}==1) by (policy_name, policy_namespace)) by (policy_namespace)",
-            "interval": "",
-            "legendFormat": "{{policy_namespace}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Active Namespaced Policies (by namespaces)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 8,
-          "x": 8,
-          "y": 37
-        },
-        "hiddenSeries": false,
-        "id": 14,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:3021",
-            "alias": "mutate",
-            "color": "rgb(169, 58, 227)"
-          },
-          {
-            "$$hashKey": "object:3029",
-            "alias": "validate",
-            "color": "rgb(255, 232, 0)"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "count(kyverno_policy_rule_info_total{}==1) by (rule_type)",
-            "interval": "",
-            "legendFormat": "{{rule_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Active Rules (by rule type)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "collapsed": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "gridPos": {
-          "h": 1,
-          "w": 24,
-          "x": 0,
-          "y": 45
-        },
-        "id": 34,
-        "panels": [],
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "refId": "A"
-          }
-        ],
-        "title": "Policy-Rule Execution Latency",
-        "type": "row"
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 9,
-          "x": 0,
-          "y": 46
-        },
-        "hiddenSeries": false,
-        "id": 36,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "sum(rate(kyverno_policy_execution_duration_seconds_sum{}[5m])) by (rule_type) / sum(rate(kyverno_policy_execution_duration_seconds_count{}[5m])) by (rule_type)",
-            "interval": "",
-            "legendFormat": "{{rule_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Average Rule Execution Latency Over Time",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:5548",
-            "format": "s",
-            "label": "",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:5549",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 9,
-          "x": 9,
-          "y": 46
-        },
-        "hiddenSeries": false,
-        "id": 37,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:5526",
-            "alias": "cluster",
-            "color": "#5794F2"
-          },
-          {
-            "$$hashKey": "object:5534",
-            "alias": "namespaced",
-            "color": "#F2495C"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "sum(rate(kyverno_policy_execution_duration_seconds_sum{}[5m])) by (policy_type) / sum(rate(kyverno_policy_execution_duration_seconds_count{}[5m])) by (policy_type)",
-            "interval": "",
-            "legendFormat": "{{policy_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Average Policy Execution Latency Over Time",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:5548",
-            "format": "clocks",
-            "label": "",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:5549",
-            "format": "s",
-            "logBase": 1,
-            "show": false
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
+        "description": "ValidatingPolicy and ImageValidatingPolicy resources without the Deny validation action. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
         "fieldConfig": {
           "defaults": {
             "color": {
               "mode": "thresholds"
             },
             "mappings": [],
+            "noValue": "0",
             "thresholds": {
               "mode": "absolute",
               "steps": [
                 {
-                  "color": "purple",
+                  "color": "green",
                   "value": null
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 4,
+          "x": 10,
+          "y": 11
+        },
+        "id": 517,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_validating_policy_results_total{policy_validation_mode=\"Audit\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_image_validating_policy_results_total{policy_validation_mode=\"Audit\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Audit-only Validating Policies",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "ValidatingPolicy, ImageValidatingPolicy and MutatingPolicy resources with background processing enabled. Counted from the result metrics: a policy is included when it produced at least one result in the selected time range (there is no inventory metric for policies.kyverno.io types).",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 4,
+          "x": 14,
+          "y": 11
+        },
+        "id": 518,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "count(\nsum by (cluster, policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_validating_policy_results_total{policy_background_mode=\"true\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_image_validating_policy_results_total{policy_background_mode=\"true\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (cluster, policy_namespace, policy_name) (increase(kyverno_mutating_policy_results_total{policy_background_mode=\"true\", cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Background-enabled Policies",
+        "type": "stat"
+      },
+      {
+        "collapsed": false,
+        "datasource": null,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 15
+        },
+        "id": 519,
+        "panels": [],
+        "targets": [],
+        "title": "Policies (policies.kyverno.io) - Results",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Results of ValidatingPolicy, ImageValidatingPolicy and MutatingPolicy evaluations during admission review, per 5 minutes. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "pass"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "rgb(43, 219, 23)",
+                    "mode": "fixed"
+                  }
+                },
+                {
+                  "id": "custom.lineStyle",
+                  "value": {
+                    "dash": [
+                      10,
+                      10
+                    ],
+                    "fill": "dash"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "fail"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#F2495C",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "error"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FF9830",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "warning"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FADE2A",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "skip"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#8AB8FF",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 0,
+          "y": 16
+        },
+        "id": 501,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "sum by (result) (\n  label_replace(sum by (result) (increase(kyverno_validating_policy_results_total{execution_cause=\"admission_request\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (result) (increase(kyverno_image_validating_policy_results_total{execution_cause=\"admission_request\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (result) (increase(kyverno_mutating_policy_results_total{execution_cause=\"admission_request\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n)",
+            "interval": "",
+            "legendFormat": "{{result}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Admission Review Results",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Results of policy evaluations during background processing (reports controller scans and GeneratingPolicy evaluations), per 5 minutes. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "pass"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "rgb(43, 219, 23)",
+                    "mode": "fixed"
+                  }
+                },
+                {
+                  "id": "custom.lineStyle",
+                  "value": {
+                    "dash": [
+                      10,
+                      10
+                    ],
+                    "fill": "dash"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "fail"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#F2495C",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "error"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FF9830",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "warning"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FADE2A",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "skip"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#8AB8FF",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 8,
+          "y": 16
+        },
+        "id": 502,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "sum by (result) (\n  label_replace(sum by (result) (increase(kyverno_validating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (result) (increase(kyverno_image_validating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (result) (increase(kyverno_mutating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum by (result) (increase(kyverno_generating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)",
+            "interval": "",
+            "legendFormat": "{{result}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Background Scan Results",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Fail results per 5 minutes, split by policy kind. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 8,
+          "x": 16,
+          "y": 16
+        },
+        "id": 503,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "sum by (policy_kind) (\n  label_replace(sum (increase(kyverno_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)",
+            "interval": "",
+            "legendFormat": "{{policy_kind}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Policy Failures (by policy kind)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Admission review results per policy, per 5 minutes. Cluster-scoped policies are shown with namespace '-'. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "pass"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "rgb(43, 219, 23)",
+                    "mode": "fixed"
+                  }
+                },
+                {
+                  "id": "custom.lineStyle",
+                  "value": {
+                    "dash": [
+                      10,
+                      10
+                    ],
+                    "fill": "dash"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "fail"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#F2495C",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "error"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FF9830",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "warning"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FADE2A",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "skip"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#8AB8FF",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 24
+        },
+        "id": 504,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_namespace, policy_name, result, policy_kind) (\n  label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_validating_policy_results_total{execution_cause=\"admission_request\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_image_validating_policy_results_total{execution_cause=\"admission_request\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_mutating_policy_results_total{execution_cause=\"admission_request\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "{{policy_kind}} {{policy_namespace}}/{{policy_name}} - {{result}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Admission Review Results (per-policy)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Background processing results per policy, per 5 minutes. Cluster-scoped policies are shown with namespace '-'. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "pass"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "rgb(43, 219, 23)",
+                    "mode": "fixed"
+                  }
+                },
+                {
+                  "id": "custom.lineStyle",
+                  "value": {
+                    "dash": [
+                      10,
+                      10
+                    ],
+                    "fill": "dash"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "fail"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#F2495C",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "error"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FF9830",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "warning"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#FADE2A",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "skip"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#8AB8FF",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 24
+        },
+        "id": 505,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_namespace, policy_name, result, policy_kind) (\n  label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_validating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_image_validating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_mutating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name, result) (increase(kyverno_generating_policy_results_total{execution_cause=\"background_scan\", cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "{{policy_kind}} {{policy_namespace}}/{{policy_name}} - {{result}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Background Scan Results (per-policy)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Policies with the most fail results in the last 24 hours. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "min": 0,
+            "noValue": "No failures",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#F2495C",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 32
+        },
+        "id": 520,
+        "options": {
+          "displayMode": "gradient",
+          "maxVizHeight": 300,
+          "minVizHeight": 16,
+          "minVizWidth": 8,
+          "namePlacement": "auto",
+          "orientation": "horizontal",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showUnfilled": true,
+          "sizing": "auto",
+          "valueMode": "color"
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\ntopk(10,\nsum by (policy_namespace, policy_name, policy_kind) (\n  label_replace(sum by (policy_namespace, policy_name) (increase(kyverno_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name) (increase(kyverno_image_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name) (increase(kyverno_mutating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum by (policy_namespace, policy_name) (increase(kyverno_generating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n> 0),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "{{policy_kind}} {{policy_namespace}}/{{policy_name}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Top 10 Failing Policies (Last 24 Hours)",
+        "type": "bargauge"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Resource kinds that received the most fail results in the last 24 hours, across all policy kinds.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "min": 0,
+            "noValue": "No failures",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "#F2495C",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 32
+        },
+        "id": 521,
+        "options": {
+          "displayMode": "gradient",
+          "maxVizHeight": 300,
+          "minVizHeight": 16,
+          "minVizWidth": 8,
+          "namePlacement": "auto",
+          "orientation": "horizontal",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showUnfilled": true,
+          "sizing": "auto",
+          "valueMode": "color"
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "topk(10,\nsum by (resource_kind) (\n  label_replace(sum by (resource_kind) (increase(kyverno_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (resource_kind) (increase(kyverno_image_validating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (resource_kind) (increase(kyverno_mutating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum by (resource_kind) (increase(kyverno_generating_policy_results_total{result=\"fail\", cluster=~\"$cluster\"}[24h])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n> 0)",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "{{resource_kind}}",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Top 10 Resource Kinds with Failures (Last 24 Hours)",
+        "type": "bargauge"
+      },
+      {
+        "collapsed": false,
+        "datasource": null,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 40
+        },
+        "id": 506,
+        "panels": [],
+        "targets": [],
+        "title": "Policies (policies.kyverno.io) - Execution Latency",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Average time spent evaluating a single policy against a resource, over 5 minute windows. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
                 }
               ]
             },
@@ -2059,55 +1794,157 @@
           "overrides": []
         },
         "gridPos": {
-          "h": 4,
-          "w": 6,
-          "x": 18,
-          "y": 46
+          "h": 8,
+          "w": 9,
+          "x": 0,
+          "y": 41
         },
-        "id": 39,
+        "id": 507,
         "options": {
-          "colorMode": "value",
-          "graphMode": "area",
-          "justifyMode": "auto",
-          "orientation": "auto",
-          "reduceOptions": {
+          "legend": {
             "calcs": [
-              "lastNotNull"
+              "lastNotNull",
+              "max",
+              "min"
             ],
-            "fields": "",
-            "values": false
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
           },
-          "text": {},
-          "textMode": "auto"
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "8.1.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "sum(kyverno_policy_execution_duration_seconds_sum{}) / sum(kyverno_policy_execution_duration_seconds_count{})",
+            "exemplar": false,
+            "expr": "sum by (policy_kind) (\n  label_replace(sum (rate(kyverno_validating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (rate(kyverno_image_validating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (rate(kyverno_mutating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (rate(kyverno_generating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n/\nsum by (policy_kind) (\n  label_replace(sum (rate(kyverno_validating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (rate(kyverno_image_validating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (rate(kyverno_mutating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (rate(kyverno_generating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)",
             "interval": "",
-            "legendFormat": "",
+            "legendFormat": "{{policy_kind}}",
             "refId": "A"
           }
         ],
-        "title": "Overall Average Rule Execution Latency",
-        "type": "stat"
+        "title": "Average Policy Execution Latency (by policy kind)",
+        "type": "timeseries"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "95th percentile time spent evaluating a single policy against a resource, over 5 minute windows. Accuracy depends on the configured histogram bucket boundaries. Namespaced variants (e.g. NamespacedValidatingPolicy) are reported under the same policy kind.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 9,
+          "x": 9,
+          "y": 41
+        },
+        "id": 522,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "histogram_quantile(0.95,\nsum by (le, policy_kind) (\n  label_replace(sum by (le) (rate(kyverno_validating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (le) (rate(kyverno_image_validating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (le) (rate(kyverno_mutating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum by (le) (rate(kyverno_generating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[5m])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n)",
+            "interval": "",
+            "legendFormat": "{{policy_kind}}",
+            "refId": "A"
+          }
+        ],
+        "title": "p95 Policy Execution Latency (by policy kind)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Average policy execution latency across all policies.kyverno.io kinds in the selected time range.",
         "fieldConfig": {
           "defaults": {
             "color": {
               "mode": "thresholds"
             },
             "mappings": [],
+            "noValue": "0",
             "thresholds": {
               "mode": "absolute",
               "steps": [
@@ -2125,14 +1962,15 @@
           "h": 4,
           "w": 6,
           "x": 18,
-          "y": 50
+          "y": 41
         },
-        "id": 40,
+        "id": 508,
         "options": {
           "colorMode": "value",
           "graphMode": "area",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -2140,46 +1978,599 @@
             "fields": "",
             "values": false
           },
+          "showPercentChange": false,
           "text": {},
-          "textMode": "auto"
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "exemplar": true,
-            "expr": "avg(sum(kyverno_policy_execution_duration_seconds_sum{}) by (policy_name, policy_type) / sum(kyverno_policy_execution_duration_seconds_count{}) by (policy_name, policy_type))",
+            "exemplar": false,
+            "expr": "sum (\n  label_replace(sum (increase(kyverno_validating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n/\nsum (\n  label_replace(sum (increase(kyverno_validating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_image_validating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_mutating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum (increase(kyverno_generating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)",
+            "instant": true,
             "interval": "",
             "legendFormat": "",
+            "range": false,
             "refId": "A"
           }
         ],
-        "title": "Overall Average Policy Execution Latency",
+        "title": "Average Policy Execution Latency",
         "type": "stat"
       },
       {
-        "collapsed": false,
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
+        "description": "95th percentile policy execution latency across all policies.kyverno.io kinds in the selected time range.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "blue",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 18,
+          "y": 45
+        },
+        "id": 523,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "histogram_quantile(0.95,\nsum by (le) (\n  label_replace(sum by (le) (increase(kyverno_validating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (le) (increase(kyverno_image_validating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"ImageValidatingPolicy\", \"\", \"\")\n  or label_replace(sum by (le) (increase(kyverno_mutating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"MutatingPolicy\", \"\", \"\")\n  or label_replace(sum by (le) (increase(kyverno_generating_policy_execution_duration_seconds_bucket{cluster=~\"$cluster\"}[$__range])), \"policy_kind\", \"GeneratingPolicy\", \"\", \"\")\n)\n)",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "p95 Policy Execution Latency",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Average execution latency per policy, over 5 minute windows.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 49
+        },
+        "id": 509,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_namespace, policy_name) (rate(kyverno_validating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m]))\n/\nsum by (policy_namespace, policy_name) (rate(kyverno_validating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "ValidatingPolicy {{policy_namespace}}/{{policy_name}}",
+            "refId": "A"
+          },
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_namespace, policy_name) (rate(kyverno_image_validating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m]))\n/\nsum by (policy_namespace, policy_name) (rate(kyverno_image_validating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "ImageValidatingPolicy {{policy_namespace}}/{{policy_name}}",
+            "refId": "B"
+          },
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_namespace, policy_name) (rate(kyverno_mutating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m]))\n/\nsum by (policy_namespace, policy_name) (rate(kyverno_mutating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "MutatingPolicy {{policy_namespace}}/{{policy_name}}",
+            "refId": "C"
+          },
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_namespace, policy_name) (rate(kyverno_generating_policy_execution_duration_seconds_sum{cluster=~\"$cluster\"}[5m]))\n/\nsum by (policy_namespace, policy_name) (rate(kyverno_generating_policy_execution_duration_seconds_count{cluster=~\"$cluster\"}[5m])),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "GeneratingPolicy {{policy_namespace}}/{{policy_name}}",
+            "refId": "D"
+          }
+        ],
+        "title": "Average Policy Execution Latency (per-policy)",
+        "type": "timeseries"
+      },
+      {
+        "collapsed": false,
+        "datasource": null,
         "gridPos": {
           "h": 1,
           "w": 24,
           "x": 0,
-          "y": 54
+          "y": 57
+        },
+        "id": 524,
+        "panels": [],
+        "targets": [],
+        "title": "Policies (policies.kyverno.io) - Deleting Policies",
+        "type": "row"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Objects deleted by DeletingPolicy and NamespacedDeletingPolicy resources, per 5 minutes.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 9,
+          "x": 0,
+          "y": 58
+        },
+        "id": 525,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_type, policy_namespace, policy_name) (increase(kyverno_deleting_controller_deletedobjects_total{cluster=~\"$cluster\"}[5m])),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "{{policy_type}} {{policy_namespace}}/{{policy_name}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Deleted Objects (per-policy)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Failed deletions attempted by DeletingPolicy and NamespacedDeletingPolicy resources, per 5 minutes.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 9,
+          "x": 9,
+          "y": 58
+        },
+        "id": 526,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "label_replace(\nsum by (policy_type, policy_namespace, policy_name) (increase(kyverno_deleting_controller_errors_total{cluster=~\"$cluster\"}[5m])),\n\"policy_namespace\", \"-\", \"policy_namespace\", \"\")",
+            "interval": "",
+            "legendFormat": "{{policy_type}} {{policy_namespace}}/{{policy_name}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Deletion Failures (per-policy)",
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Objects deleted by DeletingPolicy and NamespacedDeletingPolicy resources in the last 24 hours.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "blue",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 18,
+          "y": 58
+        },
+        "id": 527,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "sum(increase(kyverno_deleting_controller_deletedobjects_total{cluster=~\"$cluster\"}[24h]))",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Deleted Objects (Last 24 Hours)",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "description": "Failed deletions attempted by DeletingPolicy and NamespacedDeletingPolicy resources in the last 24 hours.",
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "noValue": "0",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 1
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 18,
+          "y": 62
+        },
+        "id": 528,
+        "options": {
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": false,
+            "expr": "sum(increase(kyverno_deleting_controller_errors_total{cluster=~\"$cluster\"}[24h]))",
+            "instant": true,
+            "interval": "",
+            "legendFormat": "",
+            "range": false,
+            "refId": "A"
+          }
+        ],
+        "title": "Deletion Failures (Last 24 Hours)",
+        "type": "stat"
+      },
+      {
+        "collapsed": false,
+        "datasource": null,
+        "gridPos": {
+          "h": 1,
+          "w": 24,
+          "x": 0,
+          "y": 66
         },
         "id": 52,
         "panels": [],
         "targets": [
           {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
+            "datasource": null,
             "refId": "A"
           }
         ],
@@ -2187,191 +2578,274 @@
         "type": "row"
       },
       {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
-        "fill": 1,
-        "fillGradient": 0,
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
         "gridPos": {
           "h": 8,
           "w": 9,
           "x": 0,
-          "y": 55
+          "y": 67
         },
-        "hiddenSeries": false,
         "id": 53,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
         "options": {
-          "alertThreshold": true
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
         },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
+        "pluginVersion": "8.1.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
             "exemplar": true,
-            "expr": "sum(rate(kyverno_admission_review_duration_seconds_sum{}[5m])) by (resource_request_operation) / sum(rate(kyverno_admission_review_duration_seconds_count{}[5m])) by (resource_request_operation)",
+            "expr": "sum(rate(kyverno_admission_review_duration_seconds_sum{cluster=~\"$cluster\"}[5m])) by (resource_request_operation) / sum(rate(kyverno_admission_review_duration_seconds_count{cluster=~\"$cluster\"}[5m])) by (resource_request_operation)",
             "interval": "",
             "legendFormat": "Resource Operation: {{resource_request_operation}}",
             "refId": "A"
           }
         ],
-        "thresholds": [],
-        "timeRegions": [],
         "title": "Avg - Admission Review Duration Over Time (by operation)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
         "transparent": true,
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "s",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
+        "type": "timeseries"
       },
       {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
-        "fill": 1,
-        "fillGradient": 0,
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "s"
+          },
+          "overrides": []
+        },
         "gridPos": {
           "h": 8,
           "w": 9,
           "x": 9,
-          "y": 55
+          "y": 67
         },
-        "hiddenSeries": false,
         "id": 54,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
         "options": {
-          "alertThreshold": true
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
         },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
+        "pluginVersion": "8.1.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
             "exemplar": true,
-            "expr": "sum(rate(kyverno_admission_review_duration_seconds_sum{}[5m])) by (resource_kind) / sum(rate(kyverno_admission_review_duration_seconds_count{}[5m])) by (resource_kind)",
+            "expr": "sum(rate(kyverno_admission_review_duration_seconds_sum{cluster=~\"$cluster\"}[5m])) by (resource_kind) / sum(rate(kyverno_admission_review_duration_seconds_count{cluster=~\"$cluster\"}[5m])) by (resource_kind)",
             "interval": "",
             "legendFormat": "Resource Kind: {{resource_kind}}",
             "refId": "A"
           }
         ],
-        "thresholds": [],
-        "timeRegions": [],
         "title": "Avg - Admission Review Duration Over Time (by resource kind)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
         "transparent": true,
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "s",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
+        "type": "timeseries"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "mappings": [],
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "blue",
+                  "value": null
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": []
+        },
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 18,
+          "y": 67
+        },
+        "id": 50,
+        "options": {
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "orientation": "auto",
+          "percentChangeColorMode": "standard",
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "showPercentChange": false,
+          "text": {},
+          "textMode": "auto",
+          "wideLayout": true
+        },
+        "pluginVersion": "11.2.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": true,
+            "expr": "sum(increase(kyverno_admission_requests_total{cluster=~\"$cluster\"}[5m]))",
+            "interval": "",
+            "legendFormat": "",
+            "refId": "A"
+          }
+        ],
+        "title": "Rate - Incoming Admission Requests (per 5m)",
+        "type": "stat"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
         "fieldConfig": {
           "defaults": {
@@ -2396,7 +2870,7 @@
           "h": 4,
           "w": 6,
           "x": 18,
-          "y": 55
+          "y": 71
         },
         "id": 55,
         "options": {
@@ -2404,6 +2878,7 @@
           "graphMode": "area",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -2411,18 +2886,19 @@
             "fields": "",
             "values": false
           },
+          "showPercentChange": false,
           "text": {},
-          "textMode": "auto"
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
             "exemplar": true,
-            "expr": "sum(kyverno_admission_review_duration_seconds_sum{})/sum(kyverno_admission_review_duration_seconds_count{})",
+            "expr": "sum(kyverno_admission_review_duration_seconds_sum{cluster=~\"$cluster\"})/sum(kyverno_admission_review_duration_seconds_count{cluster=~\"$cluster\"})",
             "interval": "",
             "legendFormat": "",
             "refId": "A"
@@ -2433,308 +2909,19 @@
       },
       {
         "collapsed": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
+        "datasource": null,
         "gridPos": {
           "h": 1,
           "w": 24,
           "x": 0,
-          "y": 63
-        },
-        "id": 8,
-        "panels": [],
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "refId": "A"
-          }
-        ],
-        "title": "Policy Changes",
-        "type": "row"
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 9,
-          "x": 0,
-          "y": 64
-        },
-        "hiddenSeries": false,
-        "id": 10,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:1487",
-            "alias": "Change type: created",
-            "color": "#5794F2"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "sum(increase(kyverno_policy_changes_total{}[5m])) by (policy_change_type)",
-            "interval": "",
-            "legendFormat": "Change type: {{policy_change_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Policy Changes Over Time (by change type)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "transparent": true,
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 9,
-          "x": 9,
-          "y": 64
-        },
-        "hiddenSeries": false,
-        "id": 13,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": false,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:1679",
-            "alias": "cluster",
-            "color": "#F2495C"
-          },
-          {
-            "$$hashKey": "object:1769"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "sum(increase(kyverno_policy_changes_total{}[5m])) by (policy_type)",
-            "interval": "",
-            "legendFormat": "{{policy_type}}",
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Policy Changes Over Time (by policy type)",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fieldConfig": {
-          "defaults": {
-            "color": {
-              "mode": "thresholds"
-            },
-            "mappings": [],
-            "thresholds": {
-              "mode": "absolute",
-              "steps": [
-                {
-                  "color": "orange",
-                  "value": null
-                }
-              ]
-            },
-            "unit": "short"
-          },
-          "overrides": []
-        },
-        "gridPos": {
-          "h": 4,
-          "w": 6,
-          "x": 18,
-          "y": 64
-        },
-        "id": 49,
-        "options": {
-          "colorMode": "value",
-          "graphMode": "none",
-          "justifyMode": "auto",
-          "orientation": "auto",
-          "reduceOptions": {
-            "calcs": [
-              "lastNotNull"
-            ],
-            "fields": "",
-            "values": false
-          },
-          "text": {},
-          "textMode": "auto"
-        },
-        "pluginVersion": "9.5.1",
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "exemplar": true,
-            "expr": "sum(increase(kyverno_policy_changes_total{}[24h]))",
-            "interval": "",
-            "legendFormat": "",
-            "refId": "A"
-          }
-        ],
-        "title": "Total Policy Changes (Last 24 Hours)",
-        "type": "stat"
-      },
-      {
-        "collapsed": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "gridPos": {
-          "h": 1,
-          "w": 24,
-          "x": 0,
-          "y": 72
+          "y": 75
         },
         "id": 44,
         "panels": [],
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
             "refId": "A"
           }
@@ -2744,38 +2931,37 @@
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
         "fieldConfig": {
           "defaults": {
             "color": {
-              "mode": "continuous-BlYlRd"
+              "mode": "palette-classic"
             },
             "custom": {
+              "axisBorderShow": false,
               "axisCenteredZero": false,
               "axisColorMode": "text",
               "axisLabel": "",
               "axisPlacement": "auto",
               "barAlignment": 0,
+              "barWidthFactor": 0.6,
               "drawStyle": "line",
-              "fillOpacity": 0,
+              "fillOpacity": 10,
               "gradientMode": "none",
               "hideFrom": {
                 "legend": false,
                 "tooltip": false,
                 "viz": false
               },
+              "insertNulls": false,
               "lineInterpolation": "linear",
-              "lineStyle": {
-                "fill": "solid"
-              },
               "lineWidth": 1,
               "pointSize": 5,
               "scaleDistribution": {
                 "type": "linear"
               },
-              "showPoints": "auto",
+              "showPoints": "never",
               "spanNulls": false,
               "stacking": {
                 "group": "A",
@@ -2786,6 +2972,7 @@
               }
             },
             "mappings": [],
+            "min": 0,
             "thresholds": {
               "mode": "absolute",
               "steps": [
@@ -2799,82 +2986,186 @@
                 }
               ]
             },
-            "unit": "none"
+            "unit": "short"
           },
           "overrides": [
             {
               "matcher": {
                 "id": "byName",
-                "options": "ValidatingWebhookConfiguration"
+                "options": "Change type: created"
               },
               "properties": [
                 {
-                  "id": "displayName",
-                  "value": "Validation"
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "MutatingWebhookConfiguration"
-              },
-              "properties": [
-                {
-                  "id": "displayName",
-                  "value": "Mutation"
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#5794F2",
+                    "mode": "fixed"
+                  }
                 }
               ]
             }
           ]
         },
         "gridPos": {
-          "h": 6,
-          "w": 18,
+          "h": 8,
+          "w": 9,
           "x": 0,
-          "y": 73
+          "y": 76
         },
-        "id": 50,
+        "id": 45,
         "options": {
           "legend": {
             "calcs": [
+              "lastNotNull",
               "max",
-              "lastNotNull"
+              "min"
             ],
             "displayMode": "table",
             "placement": "bottom",
             "showLegend": true
           },
           "tooltip": {
-            "mode": "single",
+            "mode": "multi",
             "sort": "none"
           }
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "8.1.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "editorMode": "code",
-            "exemplar": false,
-            "expr": "sum(rate(kyverno_admission_requests_total{}[2m]))",
-            "format": "time_series",
-            "instant": false,
+            "exemplar": true,
+            "expr": "sum(increase(kyverno_admission_requests_total{cluster=~\"$cluster\"}[5m])) by (resource_request_operation)",
             "interval": "",
-            "legendFormat": "{{label}}",
-            "range": true,
+            "legendFormat": "Resource Operation: {{resource_request_operation}}",
             "refId": "A"
           }
         ],
-        "title": "Incoming Admission Requests per seconds",
+        "title": "Admission Requests (by operation)",
+        "transparent": true,
         "type": "timeseries"
       },
       {
         "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "custom": {
+              "axisBorderShow": false,
+              "axisCenteredZero": false,
+              "axisColorMode": "text",
+              "axisLabel": "",
+              "axisPlacement": "auto",
+              "barAlignment": 0,
+              "barWidthFactor": 0.6,
+              "drawStyle": "line",
+              "fillOpacity": 10,
+              "gradientMode": "none",
+              "hideFrom": {
+                "legend": false,
+                "tooltip": false,
+                "viz": false
+              },
+              "insertNulls": false,
+              "lineInterpolation": "linear",
+              "lineWidth": 1,
+              "pointSize": 5,
+              "scaleDistribution": {
+                "type": "linear"
+              },
+              "showPoints": "never",
+              "spanNulls": false,
+              "stacking": {
+                "group": "A",
+                "mode": "none"
+              },
+              "thresholdsStyle": {
+                "mode": "off"
+              }
+            },
+            "mappings": [],
+            "min": 0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "color": "green",
+                  "value": null
+                },
+                {
+                  "color": "red",
+                  "value": 80
+                }
+              ]
+            },
+            "unit": "short"
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Change type: created"
+              },
+              "properties": [
+                {
+                  "id": "color",
+                  "value": {
+                    "fixedColor": "#5794F2",
+                    "mode": "fixed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 9,
+          "x": 9,
+          "y": 76
+        },
+        "id": 46,
+        "options": {
+          "legend": {
+            "calcs": [
+              "lastNotNull",
+              "max",
+              "min"
+            ],
+            "displayMode": "table",
+            "placement": "bottom",
+            "showLegend": true
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "none"
+          }
+        },
+        "pluginVersion": "8.1.0",
+        "targets": [
+          {
+            "datasource": {
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
+            },
+            "exemplar": true,
+            "expr": "sum(increase(kyverno_admission_requests_total{cluster=~\"$cluster\"}[5m])) by (resource_kind)",
+            "interval": "",
+            "legendFormat": "Resource Kind: {{resource_kind}}",
+            "refId": "A"
+          }
+        ],
+        "title": "Admission Requests (by resource kind)",
+        "transparent": true,
+        "type": "timeseries"
+      },
+      {
+        "datasource": {
+          "uid": "${DS_PROMETHEUS_KYVERNO}"
         },
         "fieldConfig": {
           "defaults": {
@@ -2893,38 +3184,13 @@
             },
             "unit": "short"
           },
-          "overrides": [
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "ValidatingWebhookConfiguration"
-              },
-              "properties": [
-                {
-                  "id": "displayName",
-                  "value": "Validation"
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "MutatingWebhookConfiguration"
-              },
-              "properties": [
-                {
-                  "id": "displayName",
-                  "value": "Mutation"
-                }
-              ]
-            }
-          ]
+          "overrides": []
         },
         "gridPos": {
-          "h": 6,
+          "h": 8,
           "w": 6,
           "x": 18,
-          "y": 73
+          "y": 76
         },
         "id": 47,
         "options": {
@@ -2932,6 +3198,7 @@
           "graphMode": "none",
           "justifyMode": "auto",
           "orientation": "auto",
+          "percentChangeColorMode": "standard",
           "reduceOptions": {
             "calcs": [
               "lastNotNull"
@@ -2939,313 +3206,35 @@
             "fields": "",
             "values": false
           },
+          "showPercentChange": false,
           "text": {},
-          "textMode": "auto"
+          "textMode": "auto",
+          "wideLayout": true
         },
-        "pluginVersion": "9.5.1",
+        "pluginVersion": "11.2.0",
         "targets": [
           {
             "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
+              "uid": "${DS_PROMETHEUS_KYVERNO}"
             },
-            "editorMode": "code",
             "exemplar": true,
-            "expr": "sum(increase(kyverno_admission_requests_total{}[24h]))",
+            "expr": "sum(increase(kyverno_admission_requests_total{cluster=~\"$cluster\"}[24h]))",
             "interval": "",
-            "legendFormat": "__auto",
-            "range": true,
+            "legendFormat": "",
             "refId": "A"
           }
         ],
-        "title": "Admission Requests (24 Hours)",
+        "title": "Total Admission Requests (Last 24 Hours)",
         "type": "stat"
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 8,
-          "w": 14,
-          "x": 0,
-          "y": 79
-        },
-        "hiddenSeries": false,
-        "id": 57,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": false,
-          "rightSide": true,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:1487",
-            "alias": "Change type: created",
-            "color": "#5794F2"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "sum(rate(kyverno_admission_requests_total{}[5m])) by (resource_kind)",
-            "interval": "",
-            "legendFormat": "Resource Kind: {{resource_kind}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Admission Requests (by resource kind)[per second]",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "transparent": true,
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
-      },
-      {
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fieldConfig": {
-          "defaults": {
-            "color": {
-              "mode": "palette-classic"
-            },
-            "custom": {
-              "hideFrom": {
-                "legend": false,
-                "tooltip": false,
-                "viz": false
-              }
-            },
-            "mappings": []
-          },
-          "overrides": []
-        },
-        "gridPos": {
-          "h": 8,
-          "w": 9,
-          "x": 15,
-          "y": 79
-        },
-        "id": 46,
-        "options": {
-          "displayLabels": [
-            "name",
-            "percent"
-          ],
-          "legend": {
-            "displayMode": "list",
-            "placement": "right",
-            "showLegend": true,
-            "values": [
-              "value"
-            ]
-          },
-          "pieType": "pie",
-          "reduceOptions": {
-            "calcs": [
-              "lastNotNull"
-            ],
-            "fields": "",
-            "values": false
-          },
-          "tooltip": {
-            "mode": "single",
-            "sort": "none"
-          }
-        },
-        "pluginVersion": "9.5.1",
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "sum(increase(kyverno_admission_requests_total{}[24h])) by (resource_kind)",
-            "interval": "",
-            "legendFormat": "{{resource_kind}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "title": "Admission Requests (by resource kind)[24h]",
-        "transparent": true,
-        "type": "piechart"
-      },
-      {
-        "aliasColors": {},
-        "bars": false,
-        "dashLength": 10,
-        "dashes": false,
-        "datasource": {
-          "type": "prometheus",
-          "uid": "prometheus"
-        },
-        "fill": 1,
-        "fillGradient": 0,
-        "gridPos": {
-          "h": 6,
-          "w": 24,
-          "x": 0,
-          "y": 87
-        },
-        "hiddenSeries": false,
-        "id": 45,
-        "legend": {
-          "alignAsTable": true,
-          "avg": false,
-          "current": true,
-          "max": true,
-          "min": true,
-          "rightSide": true,
-          "show": true,
-          "total": false,
-          "values": true
-        },
-        "lines": true,
-        "linewidth": 1,
-        "nullPointMode": "null",
-        "options": {
-          "alertThreshold": true
-        },
-        "percentage": false,
-        "pluginVersion": "9.5.1",
-        "pointradius": 2,
-        "points": false,
-        "renderer": "flot",
-        "seriesOverrides": [
-          {
-            "$$hashKey": "object:1487",
-            "alias": "Change type: created",
-            "color": "#5794F2"
-          }
-        ],
-        "spaceLength": 10,
-        "stack": false,
-        "steppedLine": false,
-        "targets": [
-          {
-            "datasource": {
-              "type": "prometheus",
-              "uid": "prometheus"
-            },
-            "editorMode": "code",
-            "exemplar": true,
-            "expr": "sum(rate(kyverno_admission_requests_total{}[2m]))by(resource_request_operation)",
-            "interval": "",
-            "legendFormat": "{{resource_request_operation}}",
-            "range": true,
-            "refId": "A"
-          }
-        ],
-        "thresholds": [],
-        "timeRegions": [],
-        "title": "Admission Requests (by operation)[per second]",
-        "tooltip": {
-          "shared": true,
-          "sort": 0,
-          "value_type": "individual"
-        },
-        "transparent": true,
-        "type": "graph",
-        "xaxis": {
-          "mode": "time",
-          "show": true,
-          "values": []
-        },
-        "yaxes": [
-          {
-            "$$hashKey": "object:218",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          },
-          {
-            "$$hashKey": "object:219",
-            "format": "short",
-            "logBase": 1,
-            "show": true
-          }
-        ],
-        "yaxis": {
-          "align": false
-        }
       }
     ],
-    "refresh": "",
-    "schemaVersion": 38,
-    "style": "dark",
+    "refresh": false,
+    "schemaVersion": 39,
     "tags": [],
     "templating": {
       "list": [
         {
-          "current": {
-            "selected": false,
-            "text": "Prometheus",
-            "value": "Prometheus"
-          },
+          "current": null,
           "hide": 0,
           "includeAll": false,
           "label": "datasource",
@@ -3257,17 +3246,45 @@
           "regex": "",
           "skipUrlSync": false,
           "type": "datasource"
+        },
+        {
+          "allValue": ".*",
+          "current": {
+            "selected": false,
+            "text": [
+              "All"
+            ],
+            "value": [
+              "$__all"
+            ]
+          },
+          "datasource": {
+            "uid": "${DS_PROMETHEUS_KYVERNO}"
+          },
+          "definition": "label_values(kyverno_info, cluster)",
+          "hide": 0,
+          "includeAll": true,
+          "label": "Cluster",
+          "multi": true,
+          "name": "cluster",
+          "options": [],
+          "query": "label_values(kyverno_info, cluster)",
+          "refresh": 2,
+          "regex": "",
+          "skipUrlSync": false,
+          "sort": 0,
+          "type": "query"
         }
       ]
     },
     "time": {
-      "from": "now-24h",
+      "from": "now-1h",
       "to": "now"
     },
     "timepicker": {},
     "timezone": "",
-    "title": "Kyverno",
+    "title": "Kyverno Metrics",
     "uid": "Rg8lWBG7k",
-    "version": 2,
+    "version": 3,
     "weekStart": ""
   }
