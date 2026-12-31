@@ -16,6 +16,9 @@ spec:
   targetNamespace: policy-reporter
   dependsOn:
     - name: base-ns
+    # Policy Reporter refuses to start without the wgpolicyk8s.io report API
+    # that the Kyverno chart installs
+    - name: kyverno
   valuesFrom:
     - kind: ConfigMap
       name: policy-reporter-values
