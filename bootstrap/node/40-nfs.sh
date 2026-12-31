@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # NFS client on every node; the master also runs the server and exports the
-# directory the nfs-subdir provisioner uses.
+# directory. The components Flux deploys do not use it.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -34,7 +34,7 @@ dnf makecache >/dev/null
 # --------------------------------------------------------------------------
 BASE_PACKAGES=(
   curl wget tar jq vim net-tools bash-completion
-  chrony nfs-utils ipvsadm ipset conntrack-tools sysstat libseccomp
+  chrony nfs-utils nftables ipset conntrack-tools sysstat libseccomp
   yum-utils device-mapper-persistent-data lvm2 bind-utils psmisc
 )
 # shellcheck disable=SC2086
@@ -107,36 +107,15 @@ info "chrony configured with: ${NTP_SERVERS:-default servers}"
 write_file /etc/modules-load.d/k8s.conf <<'EOF'
 overlay
 br_netfilter
-EOF
-
-write_file /etc/modules-load.d/ipvs.conf <<'EOF'
-br_netfilter
 nf_conntrack
-ip_vs
-ip_vs_lc
-ip_vs_wlc
-ip_vs_rr
-ip_vs_wrr
-ip_vs_lblc
-ip_vs_lblcr
-ip_vs_dh
-ip_vs_sh
-ip_vs_fo
-ip_vs_nq
-ip_vs_sed
-ip_vs_ftp
+nf_tables
 ip_tables
 ip_set
 xt_set
-ipt_set
-ipt_rpfilter
-ipt_REJECT
 ipip
 EOF
 
-for module in overlay br_netfilter nf_conntrack ip_vs ip_vs_rr ip_vs_wrr ip_vs_lc \
-  ip_vs_wlc ip_vs_lblc ip_vs_lblcr ip_vs_dh ip_vs_sh ip_vs_fo ip_vs_nq ip_vs_sed \
-  ip_vs_ftp ip_tables ip_set xt_set ipt_set ipt_rpfilter ipt_REJECT ipip; do
+for module in overlay br_netfilter nf_conntrack nf_tables ip_tables ip_set xt_set ipip; do
   modprobe "$module" 2>/dev/null || warn "kernel module $module is not available"
 done
 systemctl restart systemd-modules-load.service 2>/dev/null || true

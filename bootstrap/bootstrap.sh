@@ -77,18 +77,22 @@ if [[ -n "${SSH_KEY:-}" ]]; then
   SSH_OPTS+=(-i "$SSH_KEY")
 fi
 
-declare -A SYNCED=()
-mapfile -t WORKER_LIST < <(worker_nodes)
+# No associative arrays or mapfile: macOS ships bash 3.2, which has neither.
+SYNCED=" "
+WORKER_LIST=()
+while IFS= read -r entry; do
+  WORKER_LIST+=("$entry")
+done < <(worker_nodes)
 
 # --------------------------------------------------------------------------
 # Remote helpers
 # --------------------------------------------------------------------------
 sync_node() {
   local ip="$1"
-  if [[ -n "${SYNCED[$ip]:-}" ]]; then
+  if [[ "$SYNCED" == *" $ip "* ]]; then
     return 0
   fi
-  SYNCED[$ip]=1
+  SYNCED="${SYNCED}${ip} "
   local remote="mkdir -p ${REMOTE_DIR} && tar -xf - -C ${REMOTE_DIR}"
   local config_cmd="cat > ${REMOTE_DIR}/cluster.env"
   if $DRY_RUN; then
@@ -134,7 +138,7 @@ run_all() {
   shift
   run_on "$MASTER_NAME" "$MASTER_IP" master "$script" "$@"
   local entry name ip
-  for entry in "${WORKER_LIST[@]}"; do
+  for entry in ${WORKER_LIST[@]+"${WORKER_LIST[@]}"}; do
     name="${entry%%:*}"
     ip="${entry##*:}"
     [[ -n "$name" ]] || continue
@@ -179,7 +183,7 @@ stage_join() {
   join_cmd="$(fetch_join_command)"
   [[ -n "$join_cmd" ]] || die "could not get the join command from $MASTER_IP"
 
-  for entry in "${WORKER_LIST[@]}"; do
+  for entry in ${WORKER_LIST[@]+"${WORKER_LIST[@]}"}; do
     name="${entry%%:*}"
     ip="${entry##*:}"
     [[ -n "$name" ]] || continue
