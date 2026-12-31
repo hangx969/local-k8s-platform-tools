@@ -88,9 +88,9 @@ metanode:
       operator: "Equal"
       effect: "NoSchedule"
   log_level: error
-  # Total memory metanode can use, recommended to be configured
-  # as 80% of physical machine memory
-  total_mem: "7516192768"
+  # Metanode refuses to start when total_mem exceeds the node MemTotal minus 1 GiB,
+  # so it is capped at 6 GiB for the 7.4 GiB nodes in this cluster.
+  total_mem: "6442450944"
   port: 17210
   prof: 17220
   raft_heartbeat: 17230
