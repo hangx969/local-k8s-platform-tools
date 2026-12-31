@@ -9,10 +9,7 @@ spec:
   chart:
     spec:
       chart: kyverno
-      # The 3.10 chart (Kyverno v1.20) refuses to upgrade while a legacy ClusterPolicy
-      # is in the cluster. Bump it only after kyverno-policies has applied the CEL
-      # policies and pruned the old ones; both in one merge would block each other.
-      version: 3.9.2
+      version: 3.10.0
       sourceRef:
         kind: HelmRepository
         name: kyverno
