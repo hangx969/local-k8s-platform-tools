@@ -5,7 +5,9 @@ metadata:
 spec:
   interval: 10m
   maxHistory: 5
-  timeout: 15m
+  # A fresh install runs initdb on CubeFS and then the whole schema migration,
+  # which together take around ten minutes.
+  timeout: 30m
   chart:
     spec:
       chart: harbor
@@ -35,3 +37,26 @@ spec:
     crds: Create
   upgrade:
     crds: CreateReplace
+  # The chart probes the database by running /docker-healthcheck.sh, which opens a
+  # psql session. On CubeFS that script can hang while the database is busy with
+  # initdb, a checkpoint or crash recovery, and a probe that times out takes the
+  # postmaster down with it. A TCP probe cannot hang and cannot spawn anything.
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: StatefulSet
+              name: harbor-database
+            patch: |-
+              - op: add
+                path: /spec/template/spec/containers/0/livenessProbe/tcpSocket
+                value:
+                  port: 5432
+              - op: remove
+                path: /spec/template/spec/containers/0/livenessProbe/exec
+              - op: add
+                path: /spec/template/spec/containers/0/readinessProbe/tcpSocket
+                value:
+                  port: 5432
+              - op: remove
+                path: /spec/template/spec/containers/0/readinessProbe/exec
