@@ -16,6 +16,8 @@ spec:
   targetNamespace: cert-manager
   dependsOn:
     - name: base-ns
+    # ServiceMonitor needs the Prometheus Operator CRDs from kube-prometheus-stack
+    - name: kube-prometheus-stack
   valuesFrom:
     - kind: ConfigMap
       name: cert-manager-values
