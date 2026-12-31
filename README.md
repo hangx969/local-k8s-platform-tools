@@ -51,32 +51,32 @@ flowchart LR
 
 ## 组件清单
 
-共 22 个 HelmRelease，部署 21 个，Harbor 暂不部署。版本以各组件目录下的 `helmrelease.yaml` 为准。
+共 22 个 HelmRelease，部署 21 个，Harbor 暂不部署。版本见各组件目录下的 `helmrelease.yaml`，由 [Renovate](#日常操作) 提 PR 更新。
 
-| 组件 | chart 版本 | 命名空间 | 来源 |
-| --- | --- | --- | --- |
-| base-ns | 本仓库 | kube-system | `base/helm-charts/base-ns`，创建 18 个命名空间 |
-| cubefs | 本仓库（3.2.0，镜像 v3.5.0） | cubefs | `base/external/cubefs/chart`，提供默认 StorageClass `sc-cfs` |
-| cert-manager | v1.22.0 | cert-manager | charts.jetstack.io |
-| cert-manager-certificates | 本仓库 | cert-manager | 自签名 ClusterIssuer |
-| capsule | 0.16.1 | capsule-system | projectcapsule.github.io |
-| capsule-tenants | 本仓库 | capsule-system | 租户 `hangx`、`hangx-2` |
-| reloader | 2.2.21 | reloader | stakater.github.io |
-| policy-reporter | 3.11.2 | policy-reporter | kyverno.github.io |
-| trivy-operator | 0.39.0 | trivy-system | aquasecurity.github.io |
-| vpa | 5.2.3 | vpa | charts.fairwinds.com |
-| goldilocks | 11.3.3 | goldilocks | charts.fairwinds.com |
-| jenkins | 5.19.0 | jenkins | charts.jenkins.io |
-| harbor（暂不部署） | 1.20.0 | harbor | helm.goharbor.io |
-| kube-prometheus-stack | 97.0.0 | monitoring | prometheus-community.github.io |
-| prometheus-rules | 本仓库 | monitoring | 7 个告警规则模板 |
-| grafana-dashboards | 本仓库 | monitoring | 12 张仪表盘 |
-| alloy | 1.17.0 | monitoring | grafana.github.io |
-| loki | 22.8.3 | monitoring | grafana-community.github.io |
-| tempo | 3.2.2 | monitoring | grafana-community.github.io |
-| eck-operator | 3.6.0 | eck-system | helm.elastic.co |
-| argocd | 10.21.2 | argocd | argoproj.github.io |
-| kyverno | 3.10.0 | kyverno | kyverno.github.io |
+| 组件 | 命名空间 | 来源 |
+| --- | --- | --- |
+| base-ns | kube-system | `base/helm-charts/base-ns`，创建 18 个命名空间 |
+| cubefs | cubefs | `base/external/cubefs/chart`，提供默认 StorageClass `sc-cfs` |
+| cert-manager | cert-manager | charts.jetstack.io |
+| cert-manager-certificates | cert-manager | 本仓库，自签名 ClusterIssuer |
+| capsule | capsule-system | projectcapsule.github.io |
+| capsule-tenants | capsule-system | 本仓库，租户 `hangx`、`hangx-2` |
+| reloader | reloader | stakater.github.io |
+| policy-reporter | policy-reporter | kyverno.github.io |
+| trivy-operator | trivy-system | aquasecurity.github.io |
+| vpa | vpa | charts.fairwinds.com |
+| goldilocks | goldilocks | charts.fairwinds.com |
+| jenkins | jenkins | charts.jenkins.io |
+| harbor（暂不部署） | harbor | helm.goharbor.io |
+| kube-prometheus-stack | monitoring | prometheus-community.github.io |
+| prometheus-rules | monitoring | 本仓库，7 个告警规则模板 |
+| grafana-dashboards | monitoring | 本仓库，12 张仪表盘 |
+| alloy | monitoring | grafana.github.io |
+| loki | monitoring | grafana-community.github.io |
+| tempo | monitoring | grafana-community.github.io |
+| eck-operator | eck-system | helm.elastic.co |
+| argocd | argocd | argoproj.github.io |
+| kyverno | kyverno | kyverno.github.io |
 
 Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 chart 已经移交给 `grafana-community`。
 
@@ -154,9 +154,10 @@ kubectl get kustomizations,helmreleases -A
 
 ## 日常操作
 
-- **升级组件**：改 `helmrelease.yaml` 里的 `version`，提 PR，合并后 Flux 自动升级。
+- **升级组件**：[Renovate](.github/renovate.json5) 每周一提 PR，看过 release notes、CI 通过后手工合并，Flux 自动升级。也可以自己改 `helmrelease.yaml` 里的 `version`。fork 之后要先给仓库安装 [Renovate GitHub App](https://github.com/apps/renovate)。
+- **Renovate 不管的版本**：Flux 安装清单、CubeFS 镜像、Kubernetes 版本（`K8S_MINOR` 和 CI 里的 `-kubernetes-version`），以及 Argo CD values 里的镜像，都要手工升级。
 - **改配置**：改组件的 `values.yaml`。values ConfigMap 带 `reconcile.fluxcd.io/watch` 标签，变更会立即触发对应的 HelmRelease。
-- **新增组件**：建目录，放 `helmrelease.yaml`、`kustomization.yaml`、`values.yaml`；加进 `clusters/local/base` 或 `clusters/local/monitoring`；新的 chart 仓库加到 `helmrepositories.yaml`；新命名空间加到 `base-ns`。
+- **新增组件**：建目录，放 `helmrelease.yaml`（要写 `namespace: flux-apps`，Renovate 靠它找到 chart 仓库）、`kustomization.yaml`、`values.yaml`；加进 `clusters/local/base` 或 `clusters/local/monitoring`；新的 chart 仓库加到 `helmrepositories.yaml`；新命名空间加到 `base-ns`。
 - **移除组件**：从 `kustomization.yaml` 删掉引用。Flux 开了 `prune`，会卸载对应的 release。
 - **立即同步**：`kubectl -n flux-apps annotate gitrepository platform-tools reconcile.fluxcd.io/requestedAt="$(date +%s)" --overwrite`
 

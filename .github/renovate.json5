@@ -1,0 +1,59 @@
+// Renovate opens PRs for new versions. Nothing is merged automatically: a merge to main is a deployment.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', ':semanticCommits', ':semanticCommitScopeDisabled'],
+  timezone: 'Asia/Shanghai',
+  // All of Monday
+  schedule: ['* * * * 1'],
+
+  // Only the components Flux knows about; the other values files belong to charts nobody deploys.
+  ignorePaths: [
+    'base/external/gitlab/**',
+    'base/external/istio/**',
+    'monitoring/external/jaeger/**',
+    'monitoring/external/skywalking/**',
+    'monitoring/external/zookeeper/**',
+  ],
+
+  // HelmRelease versions, looked up in the HelmRepository of the same name and namespace.
+  flux: {
+    managerFilePatterns: ['clusters/local/flux-system/*.yaml', '**/helmrelease.yaml'],
+  },
+
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'CLI downloads in the workflows',
+      managerFilePatterns: ['.github/workflows/*.yml'],
+      matchStrings: ['https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+)/releases/download/(?<currentValue>v[\\d.]+)/\\S+'],
+      datasourceTemplate: 'github-releases',
+    },
+    {
+      customType: 'regex',
+      description: 'pip packages in the workflows',
+      managerFilePatterns: ['.github/workflows/*.yml'],
+      matchStrings: ['pip install (?<depName>[\\w.-]+)==(?<currentValue>[\\d.]+)'],
+      datasourceTemplate: 'pypi',
+    },
+    {
+      customType: 'regex',
+      description: 'Add-on versions of the bootstrap scripts',
+      managerFilePatterns: ['bootstrap/cluster.env.example'],
+      matchStrings: ['# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+_VERSION=(?<currentValue>\\S+)'],
+    },
+  ],
+
+  packageRules: [
+    {
+      description: 'The policy tests must run on the Kyverno version that is deployed',
+      matchDepNames: ['kyverno', 'kyverno/kyverno'],
+      groupName: 'kyverno',
+      separateMajorMinor: false,
+    },
+    {
+      description: 'dex, redis and the other images have to fit the Argo CD chart, so they are not bumped on their own',
+      matchFileNames: ['base/external/argocd/values.yaml'],
+      enabled: false,
+    },
+  ],
+}

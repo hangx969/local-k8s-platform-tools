@@ -51,32 +51,32 @@ flowchart LR
 
 ## Components
 
-There are 22 HelmReleases. 21 are deployed; Harbor is not for now. The `helmrelease.yaml` in each component directory is the source of truth for versions.
+There are 22 HelmReleases. 21 are deployed; Harbor is not for now. The `helmrelease.yaml` in each component directory holds the version; [Renovate](#day-to-day-work) opens PRs to update it.
 
-| Component | Chart version | Namespace | Source |
-| --- | --- | --- | --- |
-| base-ns | in-repo | kube-system | `base/helm-charts/base-ns`, creates 18 namespaces |
-| cubefs | in-repo (3.2.0, images v3.5.0) | cubefs | `base/external/cubefs/chart`, provides the default StorageClass `sc-cfs` |
-| cert-manager | v1.22.0 | cert-manager | charts.jetstack.io |
-| cert-manager-certificates | in-repo | cert-manager | self-signed ClusterIssuer |
-| capsule | 0.16.1 | capsule-system | projectcapsule.github.io |
-| capsule-tenants | in-repo | capsule-system | tenants `hangx` and `hangx-2` |
-| reloader | 2.2.21 | reloader | stakater.github.io |
-| policy-reporter | 3.11.2 | policy-reporter | kyverno.github.io |
-| trivy-operator | 0.39.0 | trivy-system | aquasecurity.github.io |
-| vpa | 5.2.3 | vpa | charts.fairwinds.com |
-| goldilocks | 11.3.3 | goldilocks | charts.fairwinds.com |
-| jenkins | 5.19.0 | jenkins | charts.jenkins.io |
-| harbor (not deployed) | 1.20.0 | harbor | helm.goharbor.io |
-| kube-prometheus-stack | 97.0.0 | monitoring | prometheus-community.github.io |
-| prometheus-rules | in-repo | monitoring | 7 alerting rule templates |
-| grafana-dashboards | in-repo | monitoring | 12 dashboards |
-| alloy | 1.17.0 | monitoring | grafana.github.io |
-| loki | 22.8.3 | monitoring | grafana-community.github.io |
-| tempo | 3.2.2 | monitoring | grafana-community.github.io |
-| eck-operator | 3.6.0 | eck-system | helm.elastic.co |
-| argocd | 10.21.2 | argocd | argoproj.github.io |
-| kyverno | 3.10.0 | kyverno | kyverno.github.io |
+| Component | Namespace | Source |
+| --- | --- | --- |
+| base-ns | kube-system | `base/helm-charts/base-ns`, creates 18 namespaces |
+| cubefs | cubefs | `base/external/cubefs/chart`, provides the default StorageClass `sc-cfs` |
+| cert-manager | cert-manager | charts.jetstack.io |
+| cert-manager-certificates | cert-manager | in-repo, self-signed ClusterIssuer |
+| capsule | capsule-system | projectcapsule.github.io |
+| capsule-tenants | capsule-system | in-repo, tenants `hangx` and `hangx-2` |
+| reloader | reloader | stakater.github.io |
+| policy-reporter | policy-reporter | kyverno.github.io |
+| trivy-operator | trivy-system | aquasecurity.github.io |
+| vpa | vpa | charts.fairwinds.com |
+| goldilocks | goldilocks | charts.fairwinds.com |
+| jenkins | jenkins | charts.jenkins.io |
+| harbor (not deployed) | harbor | helm.goharbor.io |
+| kube-prometheus-stack | monitoring | prometheus-community.github.io |
+| prometheus-rules | monitoring | in-repo, 7 alerting rule templates |
+| grafana-dashboards | monitoring | in-repo, 12 dashboards |
+| alloy | monitoring | grafana.github.io |
+| loki | monitoring | grafana-community.github.io |
+| tempo | monitoring | grafana-community.github.io |
+| eck-operator | eck-system | helm.elastic.co |
+| argocd | argocd | argoproj.github.io |
+| kyverno | kyverno | kyverno.github.io |
 
 Loki and Tempo use the community repository because the open-source charts moved there from the Grafana one.
 
@@ -154,9 +154,10 @@ The cluster has no ingress controller, so use port-forward:
 
 ## Day-to-day work
 
-- **Upgrade a component**: change `version` in its `helmrelease.yaml` and open a pull request. Flux upgrades it after the merge.
+- **Upgrade a component**: [Renovate](.github/renovate.json5) opens pull requests every Monday. Read the release notes, wait for CI and merge by hand; Flux then upgrades the component. Changing `version` in `helmrelease.yaml` yourself works too. In a fork, install the [Renovate GitHub App](https://github.com/apps/renovate) first.
+- **Versions Renovate leaves alone**: the Flux install manifest, the CubeFS images, the Kubernetes version (`K8S_MINOR` and `-kubernetes-version` in CI) and the images in the Argo CD values. Upgrade these by hand.
 - **Change configuration**: edit the component's `values.yaml`. The values ConfigMap carries the `reconcile.fluxcd.io/watch` label, so a change triggers its HelmRelease right away.
-- **Add a component**: create a directory with `helmrelease.yaml`, `kustomization.yaml` and `values.yaml`; add it to `clusters/local/base` or `clusters/local/monitoring`; add a new chart repository to `helmrepositories.yaml` and a new namespace to `base-ns`.
+- **Add a component**: create a directory with `helmrelease.yaml` (set `namespace: flux-apps`, Renovate needs it to find the chart repository), `kustomization.yaml` and `values.yaml`; add it to `clusters/local/base` or `clusters/local/monitoring`; add a new chart repository to `helmrepositories.yaml` and a new namespace to `base-ns`.
 - **Remove a component**: delete its entry from `kustomization.yaml`. Flux has `prune` on and uninstalls the release.
 - **Sync now**: `kubectl -n flux-apps annotate gitrepository platform-tools reconcile.fluxcd.io/requestedAt="$(date +%s)" --overwrite`
 
