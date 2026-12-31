@@ -7,4 +7,4 @@ spec:
   interval: 5m
   url: https://github.com/hangx969/local-k8s-platform-tools.git
   ref:
-    branch: feat/flux-gitops
+    branch: main
