@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: capsule
+spec:
+  interval: 10m
+  maxHistory: 5
+  chart:
+    spec:
+      chart: capsule
+      version: 0.16.1
+      sourceRef:
+        kind: HelmRepository
+        name: projectcapsule
+  releaseName: capsule
+  targetNamespace: capsule-system
+  dependsOn:
+    - name: base-ns
+  valuesFrom:
+    - kind: ConfigMap
+      name: capsule-values
+      valuesKey: values.yaml
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace

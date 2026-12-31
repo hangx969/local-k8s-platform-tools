@@ -1,0 +1,31 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kube-prometheus-stack
+spec:
+  interval: 10m
+  maxHistory: 5
+  timeout: 15m
+  chart:
+    spec:
+      chart: kube-prometheus-stack
+      version: 96.14.1
+      sourceRef:
+        kind: HelmRepository
+        name: prometheus-community
+  releaseName: kube-prometheus-stack
+  targetNamespace: monitoring
+  dependsOn:
+    - name: cubefs
+  valuesFrom:
+    - kind: ConfigMap
+      name: kube-prometheus-stack-values
+      valuesKey: values.yaml
+    - kind: Secret
+      name: grafana-secret
+      valuesKey: password
+      targetPath: grafana.adminPassword
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace

@@ -20,18 +20,7 @@ ui:
       memory: 50Mi
       cpu: 100m
   ingress:
-    enabled: true
-    ingressClassName: nginx-default
-    annotations:
-    hosts:
-      - host: kyverno.hanxux.local
-        paths:
-          - path: /
-            pathType: Prefix
-    tls:
-      - secretName: policy-reporter-tls-cert-secret
-        hosts:
-          - kyverno.hanxux.local
+    enabled: false
 
 kyvernoPlugin:
   enabled: true

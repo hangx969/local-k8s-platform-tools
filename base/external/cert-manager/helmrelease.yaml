@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cert-manager
+spec:
+  interval: 10m
+  maxHistory: 5
+  chart:
+    spec:
+      chart: cert-manager
+      version: v1.22.0
+      sourceRef:
+        kind: HelmRepository
+        name: jetstack
+  releaseName: cert-manager
+  targetNamespace: cert-manager
+  dependsOn:
+    - name: base-ns
+  valuesFrom:
+    - kind: ConfigMap
+      name: cert-manager-values
+      valuesKey: values.yaml
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace

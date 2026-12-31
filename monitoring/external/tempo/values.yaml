@@ -21,7 +21,7 @@ serviceMonitor:
 
 persistence:
   enabled: true
-  storageClassName: sc-nfs
+  storageClassName: sc-cfs
   accessModes:
     - ReadWriteOnce
   size: 1Gi

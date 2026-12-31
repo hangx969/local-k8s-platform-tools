@@ -1,7 +1,6 @@
 controller:
   admin:
     username: "admin"
-    password: "REPLACE_WITH_JENKINS_ADMIN_PASSWORD"
 
   containerSecurityContext:
     runAsUser: 0
@@ -12,10 +11,7 @@ controller:
   runAsGroup: 0
 
   ingress:
-    enabled: true
-    ingressClassName: nginx-default
-    path: /
-    hostName: jenkins.hanxux.local
+    enabled: false
 
   volumes:
   - name: local-time
@@ -80,5 +76,5 @@ agent:
 
 persistence:
   enabled: true
-  storageClass: "sc-nfs"
+  storageClass: "sc-cfs"
   size: "1Gi"
