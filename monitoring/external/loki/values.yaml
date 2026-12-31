@@ -152,8 +152,8 @@ extraObjects:
   metadata:
     name: loki-recording-rules
     namespace: monitoring
-  labels:
-    loki_rule: 'true'
+    labels:
+      loki_rule: 'true'
   data:
     loki-recording-rules.yaml: |-
       groups:
