@@ -1,5 +1,5 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: disable-automountserviceaccounttoken
   annotations:
@@ -12,21 +12,21 @@ metadata:
       Pods spawned in that Namespace, unless otherwise set, will be assigned this ServiceAccount.
       This policy mutates any new `default` ServiceAccounts to disable auto-mounting of the token
 spec:
-  background: false
-  validationFailureAction: Audit
   failurePolicy: Ignore
-  rules:
-  - name: disable-automountserviceaccounttoken
-    match:
-      any:
-      - resources:
-          kinds:
-          - ServiceAccount
-          names:
-          - default
-          namespaces:
-          # Only affect this namespace for test
-          - test-kyverno-policy
-    mutate:
-      patchStrategicMerge:
-        automountServiceAccountToken: false
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ['']
+      apiVersions: ['v1']
+      operations: [CREATE, UPDATE]
+      resources: [serviceaccounts]
+  matchConditions:
+  - name: default-service-account
+    expression: object.metadata.name == 'default'
+  # Only affect this namespace for test
+  - name: test-namespace
+    expression: object.metadata.namespace == 'test-kyverno-policy'
+  mutations:
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: >-
+        Object{automountServiceAccountToken: false}

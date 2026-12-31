@@ -1,5 +1,5 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: psa
   annotations:
@@ -8,37 +8,98 @@ metadata:
     policies.kyverno.io/severity: critical
     policies.kyverno.io/subject: Pod
     policies.kyverno.io/description: Monitor pods deployed in cluster for security best practices
-    pod-policies.kyverno.io/autogen-controllers: none
 spec:
-  background: false
-  validationFailureAction: Audit
+  validationActions:
+  - Audit
   failurePolicy: Ignore
-  rules:
-  - name: baseline
-    match:
-      any:
-      - resources:
-          kinds:
-          - Pod
-    validate:
-      podSecurity:
-        level: baseline
-        version: latest
-    preconditions:
-      any:
-      - key: "{{ request.object.metadata.name || '' }}"
-        operator: NotIn
-        value:
-        - 'kube-prometheus-stack-prometheus-node-exporter-*'
-        - 'loki-logs-*'
-        - 'alloy-*'
-      - key: "{{ request.object.metadata.namespace || '' }}"
-        operator: NotIn
-        value:
-        - 'monitoring'
-      all:
-      - key: "{{ request.object.metadata.namespace || '' }}"
-        operator: NotIn
-        value:
-        - 'trivy-system'
-        - 'dataprotection-microsoft'
+  evaluation:
+    background:
+      enabled: false
+  # An empty list keeps Kyverno from extending the policy to the Pod controllers
+  autogen:
+    podControllers:
+      controllers: []
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ['']
+      apiVersions: ['v1']
+      operations: [CREATE, UPDATE]
+      resources: [pods]
+  matchConditions:
+  - name: not-excluded-namespace
+    expression: >-
+      !(object.metadata.?namespace.orValue('') in ['trivy-system', 'dataprotection-microsoft'])
+  - name: not-node-agent
+    expression: >-
+      object.metadata.?namespace.orValue('') != 'monitoring' ||
+      !object.metadata.?name.orValue('').matches('^(kube-prometheus-stack-prometheus-node-exporter|loki-logs|alloy)-')
+  variables:
+  - name: containers
+    expression: >-
+      object.spec.?containers.orValue([]) +
+      object.spec.?initContainers.orValue([]) +
+      object.spec.?ephemeralContainers.orValue([])
+  - name: annotations
+    expression: object.metadata.?annotations.orValue({})
+  # Security contexts of the Pod and of every container that sets one
+  - name: securityContexts
+    expression: >-
+      (has(object.spec.securityContext) ? [object.spec.securityContext] : []) +
+      variables.containers.filter(c, has(c.securityContext)).map(c, c.securityContext)
+  - name: handlers
+    expression: >-
+      variables.containers.map(c, [
+        c.?livenessProbe, c.?readinessProbe, c.?startupProbe,
+        c.?lifecycle.?postStart, c.?lifecycle.?preStop
+      ]).flatten().filter(h, h.hasValue()).map(h, h.value())
+  - name: capabilities
+    expression: >-
+      ['AUDIT_WRITE', 'CHOWN', 'DAC_OVERRIDE', 'FOWNER', 'FSETID', 'KILL', 'MKNOD',
+      'NET_BIND_SERVICE', 'SETFCAP', 'SETGID', 'SETPCAP', 'SETUID', 'SYS_CHROOT']
+  - name: seLinuxTypes
+    expression: >-
+      ['', 'container_t', 'container_init_t', 'container_kvm_t', 'container_engine_t']
+  - name: sysctls
+    expression: >-
+      ['kernel.shm_rmid_forced', 'net.ipv4.ip_local_port_range', 'net.ipv4.ip_local_reserved_ports',
+      'net.ipv4.ip_unprivileged_port_start', 'net.ipv4.ping_group_range', 'net.ipv4.tcp_fin_timeout',
+      'net.ipv4.tcp_keepalive_intvl', 'net.ipv4.tcp_keepalive_probes', 'net.ipv4.tcp_keepalive_time',
+      'net.ipv4.tcp_notsent_lowat', 'net.ipv4.tcp_rmem', 'net.ipv4.tcp_slow_start_after_idle',
+      'net.ipv4.tcp_syncookies', 'net.ipv4.tcp_wmem']
+  # The controls of the Pod Security Standards baseline level that the Pod violates
+  - name: violations
+    expression: >-
+      (object.spec.?hostNetwork.orValue(false) || object.spec.?hostPID.orValue(false) ||
+        object.spec.?hostIPC.orValue(false) ? ['hostNamespaces'] : []) +
+      (variables.containers.exists(c, c.?securityContext.?privileged.orValue(false))
+        ? ['privileged'] : []) +
+      (variables.containers.exists(c, c.?securityContext.?capabilities.?add.orValue([])
+        .exists(v, !(v in variables.capabilities))) ? ['capabilities'] : []) +
+      (object.spec.?volumes.orValue([]).exists(v, has(v.hostPath)) ? ['hostPathVolumes'] : []) +
+      (variables.containers.exists(c, c.?ports.orValue([]).exists(p, p.?hostPort.orValue(0) != 0))
+        ? ['hostPorts'] : []) +
+      (variables.handlers.exists(h, h.?httpGet.?host.orValue('') != '' || h.?tcpSocket.?host.orValue('') != '')
+        ? ['hostProbesAndHostLifecycle'] : []) +
+      (variables.securityContexts.exists(s, s.?windowsOptions.?hostProcess.orValue(false))
+        ? ['windowsHostProcess'] : []) +
+      (variables.securityContexts.exists(s,
+        !(s.?appArmorProfile.?type.orValue('RuntimeDefault') in ['RuntimeDefault', 'Localhost'])) ||
+        variables.annotations.exists(k, k.startsWith('container.apparmor.security.beta.kubernetes.io/') &&
+          !variables.annotations[k].matches('^($|runtime/default$|localhost/)')) ? ['appArmorProfile'] : []) +
+      (variables.securityContexts.exists(s,
+        !(s.?seLinuxOptions.?type.orValue('') in variables.seLinuxTypes) ||
+        s.?seLinuxOptions.?user.orValue('') != '' || s.?seLinuxOptions.?role.orValue('') != '')
+        ? ['seLinuxOptions'] : []) +
+      (object.spec.?hostUsers.orValue(true) &&
+        variables.containers.exists(c, c.?securityContext.?procMount.orValue('Default') != 'Default')
+        ? ['procMount'] : []) +
+      (variables.securityContexts.exists(s,
+        !(s.?seccompProfile.?type.orValue('RuntimeDefault') in ['RuntimeDefault', 'Localhost']))
+        ? ['seccompProfile'] : []) +
+      (object.spec.?securityContext.?sysctls.orValue([]).exists(s, !(s.name in variables.sysctls))
+        ? ['sysctls'] : [])
+  validations:
+  - message: The Pod violates the baseline level of the Pod Security Standards.
+    messageExpression: >-
+      'The Pod violates the baseline level of the Pod Security Standards: ' + variables.violations.join(', ')
+    expression: size(variables.violations) == 0

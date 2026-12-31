@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kyverno-test-redirect
+  namespace: test-kyverno-policy
+spec:
+  initContainers:
+  - name: init
+    image: ghcr.io/org/init:1
+  containers:
+  - name: docker-short
+    image: nginx
+  - name: docker-org
+    image: bitnami/redis:7
+  - name: k8s
+    image: registry.k8s.io/pause:3.9
+  - name: quay-digest
+    image: quay.io/org/app@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  - name: other
+    image: example.com/app:1

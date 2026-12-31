@@ -691,6 +691,31 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
+  name: kyverno-test-host-probe
+spec:
+  containers:
+    - name: web
+      image: nginx:latest
+      livenessProbe:
+        httpGet:
+          host: 192.0.2.1
+          port: 80
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kyverno-test-windows-host-process
+spec:
+  containers:
+    - name: web
+      image: nginx:latest
+      securityContext:
+        windowsOptions:
+          hostProcess: true
+---
+apiVersion: v1
+kind: Pod
+metadata:
   name: alloy-abc
   namespace: monitoring
   annotations:

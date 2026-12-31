@@ -78,7 +78,7 @@ There are 22 HelmReleases. 21 are deployed; Harbor is not for now. The `helmrele
 | argocd | 10.21.2 | argocd | argoproj.github.io |
 | kyverno | 3.9.2 | kyverno | kyverno.github.io |
 
-Loki and Tempo use the community repository because the open-source charts moved there from the Grafana one. Kyverno stays on 3.9.x: 3.10 (Kyverno v1.20) removes the `ClusterPolicy` kind used here, so the 9 policy files have to move to CEL policies first.
+Loki and Tempo use the community repository because the open-source charts moved there from the Grafana one. Kyverno stays on 3.9.x for now: the 3.10 chart (Kyverno v1.20) refuses to upgrade while the cluster still has a legacy `ClusterPolicy`. Let Flux apply the CEL policies and prune the old ones first (`kubectl get clusterpolicy` returns nothing), then bump the chart in a separate change.
 
 ### Manifests that are kept but not deployed
 
@@ -162,7 +162,7 @@ The cluster has no ingress controller, so use port-forward:
 
 ## Kyverno policies
 
-`kyverno-policies` deploys the 9 policy files in [policies/](base/external/kyverno/policies). The validating ones run in `Audit` mode: they report and do not block. Policy Reporter shows the results.
+`kyverno-policies` deploys the 9 policy files in [policies/](base/external/kyverno/policies), written as CEL `ValidatingPolicy` and `MutatingPolicy` resources. The validating ones run in `Audit` mode: they report and do not block. Policy Reporter shows the results.
 
 [policy-tests/](base/external/kyverno/policy-tests) holds 6 CLI test suites that run in CI. Keep the CLI version there in step with the deployed Kyverno.
 

@@ -14,7 +14,6 @@ results:
 ## Pods
 ### Should pass
   - policy: require-secret-for-sensitive-data-pod
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-no-secrets
     #namespace: <name> (OPTIONAL)
@@ -23,7 +22,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should pass
   - policy: require-secret-for-sensitive-data-pod
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-no-sensitive-data
     #namespace: <name> (OPTIONAL)
@@ -32,7 +30,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data-pod
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-secrets
     #namespace: <name> (OPTIONAL)
@@ -41,7 +38,6 @@ results:
     result: fail #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data-pod
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-secrets-partial
     #namespace: <name> (OPTIONAL)
@@ -52,7 +48,6 @@ results:
 ## Deployments
 ### Should pass
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-deploy-no-secrets
     #namespace: <name> (OPTIONAL)
@@ -61,7 +56,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-deploy-secrets
     #namespace: <name> (OPTIONAL)
@@ -70,7 +64,6 @@ results:
     result: fail #<pass|fail|skip>
 ### Should pass
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-deploy-no-sensitive-data
     #namespace: <name> (OPTIONAL)
@@ -81,7 +74,6 @@ results:
 ## StatefulSet
 ### Should Pass
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-ss-no-secrets
     #namespace: <name> (OPTIONAL)
@@ -90,7 +82,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-ss-secrets
     #namespace: <name> (OPTIONAL)
@@ -101,7 +92,6 @@ results:
 
 ### Should Pass
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-ds-no-secrets
     #namespace: <name> (OPTIONAL)
@@ -110,7 +100,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data
-    rule: secret-for-sensitive-data
     resources:
     - kyverno-test-ds-secrets
     #namespace: <name> (OPTIONAL)

@@ -12,7 +12,6 @@ results:
 ## Resources
 ### Should pass
   - policy: container-request-limit
-    rule: check-container-resources
     resources:
     - kyverno-test-resources
     #namespace: <name> (OPTIONAL)
@@ -20,7 +19,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
   - policy: container-request-limit
-    rule: check-container-resources
     resources:
     - kyverno-test-no-cpu-limits
     #namespace: <name> (OPTIONAL)
@@ -29,7 +27,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: container-request-limit
-    rule: check-container-resources
     resources:
     - kyverno-test-no-resources
     #namespace: <name> (OPTIONAL)
@@ -37,7 +34,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: container-request-limit
-    rule: check-container-resources
     resources:
     - kyverno-test-no-requests
     #namespace: <name> (OPTIONAL)
@@ -45,7 +41,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: container-request-limit
-    rule: check-container-resources
     resources:
     - kyverno-test-no-memory-limits
     #namespace: <name> (OPTIONAL)

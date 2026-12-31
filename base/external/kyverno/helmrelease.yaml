@@ -9,8 +9,9 @@ spec:
   chart:
     spec:
       chart: kyverno
-      # Kyverno v1.20 refuses create and update of the legacy kyverno.io/v1 policies
-      # this repository ships; v1.19.2 is the newest release that still runs them.
+      # The 3.10 chart (Kyverno v1.20) refuses to upgrade while a legacy ClusterPolicy
+      # is in the cluster. Bump it only after kyverno-policies has applied the CEL
+      # policies and pruned the old ones; both in one merge would block each other.
       version: 3.9.2
       sourceRef:
         kind: HelmRepository
