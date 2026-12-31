@@ -18,6 +18,8 @@ spec:
     - name: base-ns
     # ServiceMonitor needs the Prometheus Operator CRDs from kube-prometheus-stack
     - name: kube-prometheus-stack
+    # The chart ships its own Issuer and Certificate for the webhook
+    - name: cert-manager
   valuesFrom:
     - kind: ConfigMap
       name: capsule-values
