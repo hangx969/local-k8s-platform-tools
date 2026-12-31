@@ -5,6 +5,12 @@ metadata:
 spec:
   interval: 10m
   maxHistory: 5
+  # Every commit rebuilds this chart, so each upgrade re-applies the cluster
+  # issuer through the cert-manager webhook. Retry before giving up, because a
+  # webhook restart would otherwise stall the release.
+  upgrade:
+    remediation:
+      retries: 3
   chart:
     spec:
       chart: base/helm-charts/cert-manager-certificates
