@@ -5,64 +5,60 @@ metadata:
 policies:
   - ../policies/common/image/disallow-latest-tag-external-images.yaml
   - ../policies/common/image/disallow-latest-tag-pod.yaml
+  - ../policies/common/image/redirect-registry.yaml
 resources:
   - test-resources/image/test_deployments.yaml
   - test-resources/image/test_pods.yaml
+  - test-resources/image/test_redirect.yaml
 
 results:
 # Deployments
 ## Require
 ### Should pass
-  - policy: disallow-latest-tag-external-images
-    rule: require-image-tag-d
+  - policy: require-image-tag-external-images
     resources:
-    - kyverno-test-versioned
+    - kyverno-test-deploy-versioned
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
-  - policy: disallow-latest-tag-external-images
-    rule: require-image-tag-d
+  - policy: require-image-tag-external-images
     resources:
-    - kyverno-test-versioned-external
+    - kyverno-test-deploy-versioned-external
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
-  - policy: disallow-latest-tag-external-images
-    rule: require-image-tag-d
+  - policy: require-image-tag-external-images
     resources:
-    - kyverno-test-latest
+    - kyverno-test-deploy-latest
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
-  - policy: disallow-latest-tag-external-images
-    rule: require-image-tag-d
+  - policy: require-image-tag-external-images
     resources:
-    - kyverno-test-multi-2
+    - kyverno-test-deploy-multi-2
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
 ### Should fail
-  - policy: disallow-latest-tag-external-images
-    rule: require-image-tag-d
+  - policy: require-image-tag-external-images
     resources:
-    - kyverno-test-no-tag
+    - kyverno-test-deploy-no-tag
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 
-  - policy: disallow-latest-tag-external-images
-    rule: require-image-tag-d
+  - policy: require-image-tag-external-images
     resources:
-    - kyverno-test-multi-1
+    - kyverno-test-deploy-multi-1
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
@@ -72,18 +68,16 @@ results:
 ### Should pass
 
   - policy: disallow-latest-tag-external-images
-    rule: validate-image-tag-d
     resources:
-    - kyverno-test-versioned
+    - kyverno-test-deploy-versioned
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
   - policy: disallow-latest-tag-external-images
-    rule: validate-image-tag-d
     resources:
-    - kyverno-test-versioned-external
+    - kyverno-test-deploy-versioned-external
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
@@ -91,36 +85,32 @@ results:
 
 ### Should fail
   - policy: disallow-latest-tag-external-images
-    rule: validate-image-tag-d
     resources:
-    - kyverno-test-latest
+    - kyverno-test-deploy-latest
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 
   - policy: disallow-latest-tag-external-images
-    rule: validate-image-tag-d
     resources:
-    - kyverno-test-latest-external
+    - kyverno-test-deploy-latest-external
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 
   - policy: disallow-latest-tag-external-images
-    rule: validate-image-tag-d
     resources:
-    - kyverno-test-multi-2
+    - kyverno-test-deploy-multi-2
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 
   - policy: disallow-latest-tag-external-images
-    rule: validate-image-tag-d
     resources:
-    - kyverno-test-multi-2
+    - kyverno-test-deploy-multi-2
     #namespace: <name> (OPTIONAL)
     kind: Deployment
     #patchedResources: <path/to/patched/resource.yaml>
@@ -130,8 +120,7 @@ results:
 ## Require
 ### Should pass
 
-  - policy: disallow-latest-tag-pod
-    rule: require-image-tag
+  - policy: require-image-tag-pod
     resources:
     - kyverno-test-versioned
     #namespace: <name> (OPTIONAL)
@@ -139,8 +128,7 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
-  - policy: disallow-latest-tag-pod
-    rule: require-image-tag
+  - policy: require-image-tag-pod
     resources:
     - kyverno-test-versioned-external
     #namespace: <name> (OPTIONAL)
@@ -148,8 +136,7 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
-  - policy: disallow-latest-tag-pod
-    rule: require-image-tag
+  - policy: require-image-tag-pod
     resources:
     - kyverno-test-latest
     #namespace: <name> (OPTIONAL)
@@ -158,8 +145,7 @@ results:
     result: pass #<pass|fail|skip>
 
 ### Should fail
-  - policy: disallow-latest-tag-pod
-    rule: require-image-tag
+  - policy: require-image-tag-pod
     resources:
     - kyverno-test-no-tag
     #namespace: <name> (OPTIONAL)
@@ -171,7 +157,6 @@ results:
 ### Should pass
 
   - policy: disallow-latest-tag-pod
-    rule: validate-image-tag
     resources:
     - kyverno-test-versioned
     #namespace: <name> (OPTIONAL)
@@ -180,7 +165,6 @@ results:
     result: pass #<pass|fail|skip>
 
   - policy: disallow-latest-tag-pod
-    rule: validate-image-tag
     resources:
     - kyverno-test-versioned-external
     #namespace: <name> (OPTIONAL)
@@ -190,7 +174,6 @@ results:
 
 ### Should fail
   - policy: disallow-latest-tag-pod
-    rule: validate-image-tag
     resources:
     - kyverno-test-latest-external
     #namespace: <name> (OPTIONAL)
@@ -199,10 +182,17 @@ results:
     result: fail #<pass|fail|skip>
 
   - policy: disallow-latest-tag-pod
-    rule: validate-image-tag
     resources:
     - kyverno-test-latest
     #namespace: <name> (OPTIONAL)
     kind: Pod
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
+
+# Registry redirect
+  - policy: replace-image-registry
+    resources:
+    - kyverno-test-redirect
+    kind: Pod
+    patchedResources: test-resources/image/patched_redirect.yaml
+    result: pass #<pass|fail|skip>

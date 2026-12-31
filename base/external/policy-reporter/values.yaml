@@ -43,5 +43,6 @@ target:
     minimumSeverity: "medium"
     # list of sources which should send to loki
     sources:
-    - kyverno
+    - KyvernoValidatingPolicy
+    - KyvernoMutatingPolicy
     - falco

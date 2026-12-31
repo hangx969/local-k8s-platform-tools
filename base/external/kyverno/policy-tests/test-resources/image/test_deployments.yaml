@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-latest-external
-  name: kyverno-test-latest-external
+  name: kyverno-test-deploy-latest-external
 spec:
   replicas: 1
   selector:
@@ -25,7 +25,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-latest
-  name: kyverno-test-latest
+  name: kyverno-test-deploy-latest
 spec:
   replicas: 1
   selector:
@@ -47,7 +47,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-versioned
-  name: kyverno-test-versioned
+  name: kyverno-test-deploy-versioned
 spec:
   replicas: 1
   selector:
@@ -69,7 +69,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-versioned-external
-  name: kyverno-test-versioned-external
+  name: kyverno-test-deploy-versioned-external
 spec:
   replicas: 1
   selector:
@@ -91,7 +91,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-no-tag
-  name: kyverno-test-no-tag
+  name: kyverno-test-deploy-no-tag
 spec:
   replicas: 1
   selector:
@@ -113,7 +113,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-multi-1
-  name: kyverno-test-multi-1
+  name: kyverno-test-deploy-multi-1
 spec:
   replicas: 1
   selector:
@@ -138,7 +138,7 @@ kind: Deployment
 metadata:
   labels:
     app: kyverno-test-multi-2
-  name: kyverno-test-multi-2
+  name: kyverno-test-deploy-multi-2
 spec:
   replicas: 1
   selector:

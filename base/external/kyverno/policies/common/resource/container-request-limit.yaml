@@ -1,5 +1,5 @@
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: container-request-limit
   annotations:
@@ -7,31 +7,31 @@ metadata:
     policies.kyverno.io/category: Resource and Reliability
     policies.kyverno.io/severity: medium
     policies.kyverno.io/subject: Pod
-    pod-policies.kyverno.io/autogen-controllers: none
     policies.kyverno.io/description: >-
       Applying resource quotas and limit ranges at the namespace level helps
       prevent individual pods from monopolizing CPU resources.
       It ensures fair distribution and prevents excessive usage by specific workloads
 spec:
-  validationFailureAction: Audit
-  background: false
+  validationActions:
+  - Audit
   failurePolicy: Ignore
-  rules:
-  - name: check-container-resources
-    match:
-      any:
-      - resources:
-          kinds:
-          - Pod
-    validate:
-      message: "All containers must have CPU request and memory resource requests and limits defined."
-      pattern:
-        spec:
-          containers:
-          - name: "*"
-            resources:
-              limits:
-                memory: "?*"
-              requests:
-                memory: "?*"
-                cpu: "?*"
+  evaluation:
+    background:
+      enabled: false
+  # An empty list keeps Kyverno from extending the policy to the Pod controllers
+  autogen:
+    podControllers:
+      controllers: []
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ['']
+      apiVersions: ['v1']
+      operations: [CREATE, UPDATE]
+      resources: [pods]
+  validations:
+  - message: All containers must have CPU request and memory resource requests and limits defined.
+    expression: >-
+      object.spec.containers.all(c,
+        string(c.?resources.?limits.?memory.orValue('')) != '' &&
+        string(c.?resources.?requests.?memory.orValue('')) != '' &&
+        string(c.?resources.?requests.?cpu.orValue('')) != '')

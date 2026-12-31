@@ -13,7 +13,6 @@ results:
 ## Pods
 ### Should pass
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-should-succeed
     #namespace: <name> (OPTIONAL)
@@ -22,7 +21,6 @@ results:
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-host-network
     #namespace: <name> (OPTIONAL)
@@ -30,7 +28,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-host-pid
     #namespace: <name> (OPTIONAL)
@@ -38,7 +35,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-host-ipc
     #namespace: <name> (OPTIONAL)
@@ -46,7 +42,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-container-privilege
     #namespace: <name> (OPTIONAL)
@@ -54,7 +49,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-init-container-privilege
     #namespace: <name> (OPTIONAL)
@@ -62,7 +56,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-ephemeral-container-privilege
     #namespace: <name> (OPTIONAL)
@@ -70,7 +63,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-container-cap-ptrace
     #namespace: <name> (OPTIONAL)
@@ -78,7 +70,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-init-container-cap-ptrace
     #namespace: <name> (OPTIONAL)
@@ -86,7 +77,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-ephemeral-container-cap-ptrace
     #namespace: <name> (OPTIONAL)
@@ -94,7 +84,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-hostpath
     #namespace: <name> (OPTIONAL)
@@ -102,7 +91,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-container-hostport
     #namespace: <name> (OPTIONAL)
@@ -110,7 +98,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-init-container-hostport
     #namespace: <name> (OPTIONAL)
@@ -118,7 +105,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-ephemeral-container-hostport
     #namespace: <name> (OPTIONAL)
@@ -126,7 +112,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-apparmor
     #namespace: <name> (OPTIONAL)
@@ -134,7 +119,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-base-type-change
     #namespace: <name> (OPTIONAL)
@@ -142,7 +126,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-base-user-change
     #namespace: <name> (OPTIONAL)
@@ -150,7 +133,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-base-role-change
     #namespace: <name> (OPTIONAL)
@@ -158,7 +140,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-container-type-change
     #namespace: <name> (OPTIONAL)
@@ -166,7 +147,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-container-user-change
     #namespace: <name> (OPTIONAL)
@@ -174,7 +154,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-container-role-change
     #namespace: <name> (OPTIONAL)
@@ -182,7 +161,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-init-container-type-change
     #namespace: <name> (OPTIONAL)
@@ -190,7 +168,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-init-container-user-change
     #namespace: <name> (OPTIONAL)
@@ -198,7 +175,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-init-container-role-change
     #namespace: <name> (OPTIONAL)
@@ -206,7 +182,6 @@ results:
     #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-ephemeral-container-type-change
     #namespace: <name> (OPTIONAL)
@@ -214,7 +189,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-ephemeral-container-user-change
     #namespace: <name> (OPTIONAL)
@@ -222,7 +196,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-selinux-ephemeral-container-role-change
     #namespace: <name> (OPTIONAL)
@@ -230,7 +203,6 @@ results:
     #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-proc-container
     #namespace: <name> (OPTIONAL)
@@ -238,7 +210,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-proc-init-container
     #namespace: <name> (OPTIONAL)
@@ -246,7 +217,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-proc-ephemeral-container
     #namespace: <name> (OPTIONAL)
@@ -254,7 +224,6 @@ results:
     #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-seccomp-base
     #namespace: <name> (OPTIONAL)
@@ -262,7 +231,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-seccomp-container
     #namespace: <name> (OPTIONAL)
@@ -270,7 +238,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-seccomp-init-container
     #namespace: <name> (OPTIONAL)
@@ -278,7 +245,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - kyverno-test-seccomp-ephemeral-container
     #namespace: <name> (OPTIONAL)
@@ -286,7 +252,20 @@ results:
     #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
-    rule: baseline
+    resources:
+    - kyverno-test-host-probe
+    #namespace: <name> (OPTIONAL)
+    kind: Pod
+    #patchedResources: <path/to/patched/resource.yaml>
+    result: fail #<pass|fail|skip>
+  - policy: psa
+    resources:
+    - kyverno-test-windows-host-process
+    #namespace: <name> (OPTIONAL)
+    kind: Pod
+    #patchedResources: <path/to/patched/resource.yaml>
+    result: fail #<pass|fail|skip>
+  - policy: psa
     resources:
     - kyverno-test-sysctls
     #namespace: <name> (OPTIONAL)
@@ -295,7 +274,6 @@ results:
     result: fail #<pass|fail|skip>
 # Test namespace excludes
   - policy: psa
-    rule: baseline
     resources:
     - alloy-abc
     #namespace: monitoring
@@ -303,7 +281,6 @@ results:
     #patchedResources: <path/to/patched/resource.yaml>
     result: skip #<pass|fail|skip>
   - policy: psa
-    rule: baseline
     resources:
     - trivy-pod
     #namespace: monitoring
@@ -312,7 +289,6 @@ results:
     result: skip #<pass|fail|skip>
 # do not skip other pods in monitoring namespace
   - policy: psa
-    rule: baseline
     resources:
     - custom-pod
     #namespace: monitoring

@@ -78,7 +78,7 @@ flowchart LR
 | argocd | 10.21.2 | argocd | argoproj.github.io |
 | kyverno | 3.9.2 | kyverno | kyverno.github.io |
 
-Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 chart 已经移交给 `grafana-community`。Kyverno 停在 3.9.x：3.10（Kyverno v1.20）移除了本仓库策略使用的 `ClusterPolicy`，升级前要先把 9 个策略文件迁移到 CEL 策略。
+Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 chart 已经移交给 `grafana-community`。Kyverno 暂时停在 3.9.x：集群里还有旧的 `ClusterPolicy` 时，3.10（Kyverno v1.20）的 chart 会拒绝升级。要先等 Flux 应用 CEL 策略并清理掉旧策略（`kubectl get clusterpolicy` 为空），再单独升级 chart。
 
 ### 只保留配置、未部署的清单
 
@@ -162,7 +162,7 @@ kubectl get kustomizations,helmreleases -A
 
 ## Kyverno 策略
 
-[policies/](base/external/kyverno/policies) 下的 9 个策略文件由 `kyverno-policies` 部署到集群，校验类策略都是 `Audit` 模式，只报告、不拦截。结果在 Policy Reporter 里看。
+[policies/](base/external/kyverno/policies) 下的 9 个策略文件由 `kyverno-policies` 部署到集群，类型是 CEL 的 `ValidatingPolicy` 和 `MutatingPolicy`。校验类策略都是 `Audit` 模式，只报告、不拦截。结果在 Policy Reporter 里看。
 
 [policy-tests/](base/external/kyverno/policy-tests) 下有 6 组 CLI 单测，CI 会跑。CI 里的 CLI 版本要和部署的 Kyverno 版本一致。
 

@@ -9,7 +9,6 @@ resources:
 #variables: <variable_file> (OPTIONAL)
 results:
   - policy: disable-automountserviceaccounttoken
-    rule: disable-automountserviceaccounttoken
     resources:
     - default
     #namespace: <name> (OPTIONAL)
