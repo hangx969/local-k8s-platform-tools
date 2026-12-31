@@ -12,5 +12,8 @@ resources:
   - ../../../base/external/trivy-operator
   - ../../../base/external/vpa
   - ../../../base/external/goldilocks
-  - ../../../base/external/harbor
+  # Harbor is not deployed for now: a new CubeFS volume was reported as provisioned
+  # but never appeared on the CubeFS master, so its database volume cannot be mounted.
+  # The manifests stay in base/external/harbor; add the line back to deploy it.
+  # - ../../../base/external/harbor
   - ../../../base/external/jenkins
