@@ -7,16 +7,19 @@ on:
     - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   yamllint:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -31,7 +34,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install kubeconform
         run: |
@@ -56,7 +59,36 @@ jobs:
           fi
 
           kubeconform -ignore-missing-schemas -summary \
-            -kubernetes-version 1.33.0 \
+            -kubernetes-version 1.37.0 \
             -schema-location default \
             -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
             "${files[@]}"
+
+  # Builds every path a Flux Kustomization points at, so a broken reference fails
+  # here and not in the cluster.
+  flux-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL -o kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          tar xf kubeconform.tar.gz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Build and validate the Flux paths
+        run: |
+          set -euo pipefail
+          mapfile -t paths < <(sed -n 's/^  path: //p' clusters/local/flux-system/kustomizations.yaml)
+          [ ${#paths[@]} -gt 0 ] || { echo "No Flux paths found"; exit 1; }
+
+          for path in "${paths[@]}"; do
+            echo "==> $path"
+            kubectl kustomize "$path" | kubeconform -ignore-missing-schemas -summary \
+              -kubernetes-version 1.37.0 \
+              -schema-location default \
+              -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+          done
