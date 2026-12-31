@@ -25,3 +25,9 @@ spec:
     - kind: ConfigMap
       name: kyverno-values
       valuesKey: values.yaml
+  install:
+    strategy:
+      name: RetryOnFailure
+  upgrade:
+    strategy:
+      name: RetryOnFailure

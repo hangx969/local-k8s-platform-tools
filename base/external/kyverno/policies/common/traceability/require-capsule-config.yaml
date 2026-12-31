@@ -60,30 +60,36 @@ spec:
     - key: "{{ request.object.metadata.name }}"
       operator: NotIn
       value:
-      - ambassador
-      - apicurio-schema-registry
+      - argocd
       - capsule-system
       - cert-manager
+      - cubefs
       - default
-      - external-dns
-      - external-secrets
+      - eck-system
+      - flux-apps
+      - flux-system
       - gatekeeper-system
-      - helm-release
-      - ingress-nginx
+      - goldilocks
+      - guestbook
+      - harbor
+      - jenkins
       - kafka
-      - kafka-ui
       - kube-node-lease
       - kube-public
       - kube-system
       - kyverno
+      - logging
       - monitoring
-      - oauth2-proxy
       - policy-reporter
+      - portainer
       - reloader
+      - sonarqube
+      - test-kyverno-policy
       - tigera-operator
       - trivy-system
+      - vpa
     validate:
-      message: "A tennant label is required."
+      message: "A tenant label is required."
       pattern:
         metadata:
           labels:

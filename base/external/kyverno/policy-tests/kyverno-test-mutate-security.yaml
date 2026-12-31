@@ -1,5 +1,7 @@
-
-name: test_mutate_security_policies
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-mutate-security-policies
 policies:
   - ../policies/common/security/disable-default-servicetoken-automount.yaml
 resources:
@@ -8,8 +10,9 @@ resources:
 results:
   - policy: disable-automountserviceaccounttoken
     rule: disable-automountserviceaccounttoken
-    resource: default
+    resources:
+    - default
     #namespace: <name> (OPTIONAL)
     kind: ServiceAccount
-    patchedResource: test-resources/security/patched_serviceaccounts.yaml
+    patchedResources: test-resources/security/patched_serviceaccounts.yaml
     result: pass # <pass|fail|skip>

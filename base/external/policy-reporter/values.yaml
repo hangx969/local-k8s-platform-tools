@@ -9,9 +9,6 @@ resources:
 # Settings for the Policy Reporter UI subchart (see subchart's values.yaml)
 ui:
   enabled: true
-  create: true
-  plugins:
-    kyverno: true
   resources:
     limits:
       memory: 256Mi
@@ -22,22 +19,17 @@ ui:
   ingress:
     enabled: false
 
-kyvernoPlugin:
-  enabled: true
-  replicaCount: 1
-  resources:
-    limits:
-      memory: 256Mi
-      cpu: 300m
-    requests:
-      memory: 50Mi
-      cpu: 100m
-
-global:
-  # available plugins
-  plugins:
-    # enable kyverno for Policy Reporter UI and monitoring
-    kyverno: true
+plugin:
+  kyverno:
+    enabled: true
+    replicaCount: 1
+    resources:
+      limits:
+        memory: 256Mi
+        cpu: 300m
+      requests:
+        memory: 50Mi
+        cpu: 100m
 
 # Supported targets for new PolicyReport Results
 target:
@@ -47,8 +39,8 @@ target:
 
     # loki api path, defaults to "/api/prom/push" (deprecated)
     path: "/loki/api/v1/push"
-    # minimum priority "" < info < warning < critical < error
-    minimumPriority: "warning"
+    # minimum severity "" < info < low < medium < high < critical
+    minimumSeverity: "medium"
     # list of sources which should send to loki
     sources:
     - kyverno

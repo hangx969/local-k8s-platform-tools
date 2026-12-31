@@ -29,5 +29,9 @@ spec:
       targetPath: controller.admin.password
   install:
     crds: Create
+    strategy:
+      name: RetryOnFailure
   upgrade:
     crds: CreateReplace
+    strategy:
+      name: RetryOnFailure

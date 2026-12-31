@@ -1,5 +1,7 @@
-
-name: test_resource_policies
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-resource-policies
 policies:
   - ../policies/common/resource/container-request-limit.yaml
 resources:
@@ -11,37 +13,42 @@ results:
 ### Should pass
   - policy: container-request-limit
     rule: check-container-resources
-    resource: kyverno-test-resources
+    resources:
+    - kyverno-test-resources
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
   - policy: container-request-limit
     rule: check-container-resources
-    resource: kyverno-test-no-cpu-limits
+    resources:
+    - kyverno-test-no-cpu-limits
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: container-request-limit
     rule: check-container-resources
-    resource: kyverno-test-no-resources
+    resources:
+    - kyverno-test-no-resources
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: container-request-limit
     rule: check-container-resources
-    resource: kyverno-test-no-requests
+    resources:
+    - kyverno-test-no-requests
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: container-request-limit
     rule: check-container-resources
-    resource: kyverno-test-no-memory-limits
+    resources:
+    - kyverno-test-no-memory-limits
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>

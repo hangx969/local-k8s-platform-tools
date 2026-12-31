@@ -31,7 +31,7 @@ spec:
         value:
         - 'kube-prometheus-stack-prometheus-node-exporter-*'
         - 'loki-logs-*'
-        - 'promtail-*'
+        - 'alloy-*'
       - key: "{{ request.object.metadata.namespace || '' }}"
         operator: NotIn
         value:

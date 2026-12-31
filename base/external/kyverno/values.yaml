@@ -53,7 +53,7 @@ config:
     # exclude known resources with extra permissions
     - '[*,monitoring,kube-prometheus-stack-prometheus-node-exporter-*]'
     - '[*,monitoring,loki-logs-*]'
-    - '[*,monitoring,promtail-*]'
+    - '[*,monitoring,alloy-*]'
     - '[Pod,sonarqube,sonarqube-sonarqube-0]'
     - '[StatefulSet,sonarqube,sonarqube-sonarqube]'
   # -- Defines the `namespaceSelector` in the webhook configurations.

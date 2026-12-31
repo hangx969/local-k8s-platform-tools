@@ -7,10 +7,13 @@ spec:
   maxHistory: 5
   # Every commit rebuilds this chart, so each upgrade re-applies all namespaces
   # through the Capsule webhook. A webhook that is restarting should not stall
-  # everything that depends on these namespaces, so retry before giving up.
+  # everything that depends on these namespaces, so keep retrying.
+  install:
+    strategy:
+      name: RetryOnFailure
   upgrade:
-    remediation:
-      retries: 3
+    strategy:
+      name: RetryOnFailure
   chart:
     spec:
       chart: base/helm-charts/base-ns

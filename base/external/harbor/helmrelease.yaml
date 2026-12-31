@@ -35,8 +35,12 @@ spec:
       targetPath: secretKey
   install:
     crds: Create
+    strategy:
+      name: RetryOnFailure
   upgrade:
     crds: CreateReplace
+    strategy:
+      name: RetryOnFailure
   # The chart probes the database by running /docker-healthcheck.sh, which opens a
   # psql session. On CubeFS that script can hang while the database is busy with
   # initdb, a checkpoint or crash recovery, and a probe that times out takes the
