@@ -17,6 +17,8 @@ spec:
   targetNamespace: trivy-system
   dependsOn:
     - name: cubefs
+    # ServiceMonitor needs the Prometheus Operator CRDs from kube-prometheus-stack
+    - name: kube-prometheus-stack
   valuesFrom:
     - kind: ConfigMap
       name: trivy-operator-values
