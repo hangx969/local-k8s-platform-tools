@@ -42,12 +42,12 @@ spec:
       # 覆盖 values 参数
       parameters:
         - name: image.tag
-          value: "1.0.0"
+          value: "v5"
       # 直接指定 values（会覆盖 values 文件）
       values: |
         replicaCount: 2
         image:
-          tag: "1.0.0"
+          tag: "v5"
       # Release 名称
       releaseName: my-release
       # 跳过 CRD 安装

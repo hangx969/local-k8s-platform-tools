@@ -1,5 +1,8 @@
 # As this is a very complex policy, it gets its own files
-name: test_validate_security_baseline_policies
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-validate-security-baseline-policies
 policies:
   - ../policies/common/security/psa.yaml
 resources:
@@ -11,270 +14,308 @@ results:
 ### Should pass
   - policy: psa
     rule: baseline
-    resource: kyverno-should-succeed
+    resources:
+    - kyverno-should-succeed
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: psa
     rule: baseline
-    resource: kyverno-test-host-network
+    resources:
+    - kyverno-test-host-network
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-host-pid
+    resources:
+    - kyverno-test-host-pid
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-host-ipc
+    resources:
+    - kyverno-test-host-ipc
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-container-privilege
+    resources:
+    - kyverno-test-container-privilege
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-init-container-privilege
+    resources:
+    - kyverno-test-init-container-privilege
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-ephemeral-container-privilege
+    resources:
+    - kyverno-test-ephemeral-container-privilege
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-container-cap-ptrace
+    resources:
+    - kyverno-test-container-cap-ptrace
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-init-container-cap-ptrace
+    resources:
+    - kyverno-test-init-container-cap-ptrace
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-ephemeral-container-cap-ptrace
+    resources:
+    - kyverno-test-ephemeral-container-cap-ptrace
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-hostpath
+    resources:
+    - kyverno-test-hostpath
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-container-hostport
+    resources:
+    - kyverno-test-container-hostport
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-init-container-hostport
+    resources:
+    - kyverno-test-init-container-hostport
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-ephemeral-container-hostport
+    resources:
+    - kyverno-test-ephemeral-container-hostport
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-apparmor
+    resources:
+    - kyverno-test-apparmor
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-base-type-change
+    resources:
+    - kyverno-test-selinux-base-type-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-base-user-change
+    resources:
+    - kyverno-test-selinux-base-user-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-base-role-change
+    resources:
+    - kyverno-test-selinux-base-role-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-container-type-change
+    resources:
+    - kyverno-test-selinux-container-type-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-container-user-change
+    resources:
+    - kyverno-test-selinux-container-user-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-container-role-change
+    resources:
+    - kyverno-test-selinux-container-role-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-init-container-type-change
+    resources:
+    - kyverno-test-selinux-init-container-type-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-init-container-user-change
+    resources:
+    - kyverno-test-selinux-init-container-user-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-init-container-role-change
+    resources:
+    - kyverno-test-selinux-init-container-role-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resourc
+    #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-ephemeral-container-type-change
+    resources:
+    - kyverno-test-selinux-ephemeral-container-type-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-ephemeral-container-user-change
+    resources:
+    - kyverno-test-selinux-ephemeral-container-user-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-selinux-ephemeral-container-role-change
+    resources:
+    - kyverno-test-selinux-ephemeral-container-role-change
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resourc
+    #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-proc-container
+    resources:
+    - kyverno-test-proc-container
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-proc-init-container
+    resources:
+    - kyverno-test-proc-init-container
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-proc-ephemeral-container
+    resources:
+    - kyverno-test-proc-ephemeral-container
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resourc
+    #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-seccomp-base
+    resources:
+    - kyverno-test-seccomp-base
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-seccomp-container
+    resources:
+    - kyverno-test-seccomp-container
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-seccomp-init-container
+    resources:
+    - kyverno-test-seccomp-init-container
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-seccomp-ephemeral-container
+    resources:
+    - kyverno-test-seccomp-ephemeral-container
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resourc
+    #patchedResources: <path/to/patched/resourc
     result: fail #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: kyverno-test-sysctls
+    resources:
+    - kyverno-test-sysctls
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 # Test namespace excludes
   - policy: psa
     rule: baseline
-    resource: promtail-abc
+    resources:
+    - alloy-abc
     #namespace: monitoring
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: skip #<pass|fail|skip>
   - policy: psa
     rule: baseline
-    resource: trivy-pod
+    resources:
+    - trivy-pod
     #namespace: monitoring
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: skip #<pass|fail|skip>
 # do not skip other pods in monitoring namespace
   - policy: psa
     rule: baseline
-    resource: custom-pod
+    resources:
+    - custom-pod
     #namespace: monitoring
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>

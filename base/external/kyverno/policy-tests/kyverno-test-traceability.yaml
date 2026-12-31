@@ -1,5 +1,7 @@
-
-name: test_traceability_policies
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-traceability-policies
 policies:
   - ../policies/common/traceability/require-capsule-config.yaml
 resources:
@@ -10,64 +12,72 @@ results:
 ## Should pass
   - policy: require-capsule-labels
     rule: namespace-capsule-label
-    resource: kyverno-test-labels
+    resources:
+    - kyverno-test-labels
     #namespace: <name> (OPTIONAL)
     kind: Namespace
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
   - policy: require-capsule-labels
     rule: namespace-capsule-label
-    resource: kafka
+    resources:
+    - kafka
     #namespace: <name> (OPTIONAL)
     kind: Namespace
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: skip #<pass|fail|skip>
   - policy: require-capsule-labels
     rule: namespace-capsule-label
-    resource: kube-system
+    resources:
+    - kube-system
     #namespace: <name> (OPTIONAL)
     kind: Namespace
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: skip #<pass|fail|skip>
 ## Should fail
   - policy: require-capsule-labels
     rule: namespace-capsule-label
-    resource: kyverno-test-no-labels
+    resources:
+    - kyverno-test-no-labels
     #namespace: <name> (OPTIONAL)
     kind: Namespace
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 # KafkaUsers
 ## Should pass
   - policy: require-team-labels
     rule: kafka-team-label
-    resource: kafkauser-label
+    resources:
+    - kafkauser-label
     #namespace: kafka
     kind: KafkaUser
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ## Should fail
   - policy: require-team-labels
     rule: kafka-team-label
-    resource: kafkauser-no-label
+    resources:
+    - kafkauser-no-label
     #namespace: kafka
     kind: KafkaUser
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 # KafkaTopics
 ## Should pass
   - policy: require-team-labels
     rule: kafka-team-label
-    resource: kafkatopic-label
+    resources:
+    - kafkatopic-label
     #namespace: kafka
     kind: KafkaTopic
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ## Should fail
   - policy: require-team-labels
     rule: kafka-team-label
-    resource: kafkatopic-no-label
+    resources:
+    - kafkatopic-no-label
     #namespace: kafka
     kind: KafkaTopic
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>

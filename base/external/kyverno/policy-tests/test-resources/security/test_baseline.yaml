@@ -691,7 +691,7 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: promtail-abc
+  name: alloy-abc
   namespace: monitoring
   annotations:
     test-name: kyverno-test-selinux-base-type-change

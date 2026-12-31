@@ -8,18 +8,9 @@ controller:
     readOnlyRootFilesystem: false
     allowPrivilegeEscalation: true
   runAsUser: 0
-  runAsGroup: 0
 
   ingress:
     enabled: false
-
-  volumes:
-  - name: local-time
-    hostPath:
-      path: /etc/localtime
-  mounts:
-  - mountPath: /etc/localtime
-    name: local-time
 
   prometheus:
     enabled: true
@@ -78,3 +69,10 @@ persistence:
   enabled: true
   storageClass: "sc-cfs"
   size: "1Gi"
+  volumes:
+  - name: local-time
+    hostPath:
+      path: /etc/localtime
+  mounts:
+  - mountPath: /etc/localtime
+    name: local-time

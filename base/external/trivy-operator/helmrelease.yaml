@@ -44,5 +44,9 @@ spec:
                   failureThreshold: 60
   install:
     crds: Create
+    strategy:
+      name: RetryOnFailure
   upgrade:
     crds: CreateReplace
+    strategy:
+      name: RetryOnFailure

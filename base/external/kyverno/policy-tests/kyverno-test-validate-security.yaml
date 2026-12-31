@@ -1,5 +1,7 @@
-
-name: test_validate_security_policies
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: test-validate-security-policies
 policies:
   - ../policies/common/security/require-secret-for-sensitive-data-pod.yaml
   - ../policies/common/security/require-secret-for-sensitive-data.yaml
@@ -13,94 +15,105 @@ results:
 ### Should pass
   - policy: require-secret-for-sensitive-data-pod
     rule: secret-for-sensitive-data
-    resource: kyverno-test-no-secrets
+    resources:
+    - kyverno-test-no-secrets
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should pass
   - policy: require-secret-for-sensitive-data-pod
     rule: secret-for-sensitive-data
-    resource: kyverno-test-no-sensitive-data
+    resources:
+    - kyverno-test-no-sensitive-data
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data-pod
     rule: secret-for-sensitive-data
-    resource: kyverno-test-secrets
+    resources:
+    - kyverno-test-secrets
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data-pod
     rule: secret-for-sensitive-data
-    resource: kyverno-test-secrets-partial
+    resources:
+    - kyverno-test-secrets-partial
     #namespace: <name> (OPTIONAL)
     kind: Pod
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 
 ## Deployments
 ### Should pass
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-deploy-no-secrets
+    resources:
+    - kyverno-test-deploy-no-secrets
     #namespace: <name> (OPTIONAL)
     kind: Deployment
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-deploy-secrets
+    resources:
+    - kyverno-test-deploy-secrets
     #namespace: <name> (OPTIONAL)
     kind: Deployment
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 ### Should pass
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-deploy-no-sensitive-data
+    resources:
+    - kyverno-test-deploy-no-sensitive-data
     #namespace: <name> (OPTIONAL)
     kind: Deployment
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 
 ## StatefulSet
 ### Should Pass
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-ss-no-secrets
+    resources:
+    - kyverno-test-ss-no-secrets
     #namespace: <name> (OPTIONAL)
     kind: StatefulSet
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-ss-secrets
+    resources:
+    - kyverno-test-ss-secrets
     #namespace: <name> (OPTIONAL)
     kind: StatefulSet
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>
 ## DaemonSet
 
 ### Should Pass
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-ds-no-secrets
+    resources:
+    - kyverno-test-ds-no-secrets
     #namespace: <name> (OPTIONAL)
     kind: DaemonSet
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: pass #<pass|fail|skip>
 ### Should fail
   - policy: require-secret-for-sensitive-data
     rule: secret-for-sensitive-data
-    resource: kyverno-test-ds-secrets
+    resources:
+    - kyverno-test-ds-secrets
     #namespace: <name> (OPTIONAL)
     kind: DaemonSet
-    #patchedResource: <path/to/patched/resource.yaml>
+    #patchedResources: <path/to/patched/resource.yaml>
     result: fail #<pass|fail|skip>

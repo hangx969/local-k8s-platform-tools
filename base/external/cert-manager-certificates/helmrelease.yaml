@@ -6,11 +6,14 @@ spec:
   interval: 10m
   maxHistory: 5
   # Every commit rebuilds this chart, so each upgrade re-applies the cluster
-  # issuer through the cert-manager webhook. Retry before giving up, because a
+  # issuer through the cert-manager webhook. Keep retrying, because a
   # webhook restart would otherwise stall the release.
+  install:
+    strategy:
+      name: RetryOnFailure
   upgrade:
-    remediation:
-      retries: 3
+    strategy:
+      name: RetryOnFailure
   chart:
     spec:
       chart: base/helm-charts/cert-manager-certificates
