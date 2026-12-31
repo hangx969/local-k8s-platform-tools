@@ -76,9 +76,9 @@ There are 22 HelmReleases. 21 are deployed; Harbor is not for now. The `helmrele
 | tempo | 3.2.2 | monitoring | grafana-community.github.io |
 | eck-operator | 3.6.0 | eck-system | helm.elastic.co |
 | argocd | 10.21.2 | argocd | argoproj.github.io |
-| kyverno | 3.9.2 | kyverno | kyverno.github.io |
+| kyverno | 3.10.0 | kyverno | kyverno.github.io |
 
-Loki and Tempo use the community repository because the open-source charts moved there from the Grafana one. Kyverno stays on 3.9.x for now: the 3.10 chart (Kyverno v1.20) refuses to upgrade while the cluster still has a legacy `ClusterPolicy`. Let Flux apply the CEL policies and prune the old ones first (`kubectl get clusterpolicy` returns nothing), then bump the chart in a separate change.
+Loki and Tempo use the community repository because the open-source charts moved there from the Grafana one.
 
 ### Manifests that are kept but not deployed
 

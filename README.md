@@ -76,9 +76,9 @@ flowchart LR
 | tempo | 3.2.2 | monitoring | grafana-community.github.io |
 | eck-operator | 3.6.0 | eck-system | helm.elastic.co |
 | argocd | 10.21.2 | argocd | argoproj.github.io |
-| kyverno | 3.9.2 | kyverno | kyverno.github.io |
+| kyverno | 3.10.0 | kyverno | kyverno.github.io |
 
-Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 chart 已经移交给 `grafana-community`。Kyverno 暂时停在 3.9.x：集群里还有旧的 `ClusterPolicy` 时，3.10（Kyverno v1.20）的 chart 会拒绝升级。要先等 Flux 应用 CEL 策略并清理掉旧策略（`kubectl get clusterpolicy` 为空），再单独升级 chart。
+Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 chart 已经移交给 `grafana-community`。
 
 ### 只保留配置、未部署的清单
 
