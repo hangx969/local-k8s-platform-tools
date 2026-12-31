@@ -172,7 +172,7 @@ grafana:
     - name: Tempo
       type: tempo
       uid: tempo
-      url: http://tempo.monitoring.svc:3100
+      url: http://tempo.monitoring.svc:3200
       access: proxy
       version: 1
       jsonData:
@@ -180,12 +180,14 @@ grafana:
         serviceMap:
           datasourceUid: 'prometheus'
         tracesToLogsV2: # https://grafana.com/docs/grafana/next/datasources/tempo/#trace-to-logs
-          datasourceUid: 'Loki'
+          datasourceUid: P8E80F9AEF21F6940
           spanStartTimeShift: '-5m'
           spanEndTimeShift: '5m'
           tags: [{ key: 'service.name', value: 'app' }, { key: 'host.name', value: 'pod' }]
     - name: Loki
       type: loki
+      # The uid Grafana derives from the name. The bundled dashboards refer to it.
+      uid: P8E80F9AEF21F6940
       url: http://loki.monitoring.svc:3100
       access: proxy
 
@@ -202,8 +204,6 @@ grafana:
 ## Component scraping the kube controller manager
 kubeControllerManager:
   enabled: true
-  endpoints:
-  - 192.168.40.180
   service:
     enabled: true
     port: 10257
@@ -221,8 +221,6 @@ kubeControllerManager:
 
 kubeScheduler:
   enabled: true
-  endpoints:
-  - 192.168.40.180
   service:
     enabled: true
     port: 10259
@@ -240,8 +238,6 @@ kubeScheduler:
 
 kubeEtcd:
   enabled: true
-  endpoints:
-  - 192.168.40.180
   service:
     enabled: true
     port: 2381
@@ -301,24 +297,6 @@ prometheus-node-exporter:
         replacement: $1
         action: replace
 
-  ## Admission webhook support for PrometheusRules resources added in Prometheus Operator 0.30 can be enabled to prevent incorrectly formatted
-  ## rules from making their way into prometheus and potentially preventing the container from starting
-  admissionWebhooks:
-    ## Valid values: Fail, Ignore, IgnoreOnInstallOnly
-    ## IgnoreOnInstallOnly - If Release.IsInstall returns "true", set "Ignore" otherwise "Fail"
-    failurePolicy: Ignore
-    patch:
-      enabled: false
-
-  prometheusConfigReloader:
-    resources:
-      requests:
-        cpu: 200m
-        memory: 50Mi
-      limits:
-        cpu: 200m
-        memory: 50Mi
-
 prometheus:
   ingress:
     enabled: false
@@ -343,6 +321,8 @@ prometheus:
     podMonitorSelectorNilUsesHelmValues: false
 
     retention: 7d
+    # The volume is 1Gi, so drop old blocks before it fills up
+    retentionSize: 750MB
 
     ## Enable compression of the write-ahead log using Snappy.
     ##

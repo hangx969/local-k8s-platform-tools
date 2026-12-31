@@ -37,8 +37,8 @@ spec:
             hosts => [ "https://es-cluster-es-http:9200" ]
             index => "k8spodlogs-%{+YYYY.MM.dd}"
             ssl_enabled => true
-            user => "elastic"
-            password => "7JxHfm0659LLMPF6519aO5nu"
+            user => "${ES_CLUSTER_ES_USER}"
+            password => "${ES_CLUSTER_ES_PASSWORD}"
             ssl_certificate_authorities => "${ES_CLUSTER_ES_SSL_CERTIFICATE_AUTHORITY}"
           }
         }

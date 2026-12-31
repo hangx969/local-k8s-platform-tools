@@ -901,7 +901,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "sum by(source_namesapce, source_pod)(label_replace(label_replace(rate(promtail_file_bytes_total{}[2m]), \"source_pod\", \"$3\", \"path\", \"(.*)/(.*).*_(.*)_.*\"), \"source_namesapce\", \"$2\", \"path\", \"(.*)/(.*).*_.*_.*\"))",
+          "expr": "sum by(source_namesapce, source_pod)(label_replace(label_replace(rate(loki_source_file_file_bytes_total{}[2m]), \"source_pod\", \"$3\", \"path\", \"(.*)/(.*).*_(.*)_.*\"), \"source_namesapce\", \"$2\", \"path\", \"(.*)/(.*).*_.*_.*\"))",
           "format": "heatmap",
           "instant": false,
           "legendFormat": "pod: {{source_pod}} - namespace: {{source_namesapce}}",

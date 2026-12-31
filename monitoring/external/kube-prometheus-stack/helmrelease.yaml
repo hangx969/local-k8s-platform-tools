@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: kube-prometheus-stack
-      version: 96.14.1
+      version: 97.0.0
       sourceRef:
         kind: HelmRepository
         name: prometheus-community
@@ -27,5 +27,9 @@ spec:
       targetPath: grafana.adminPassword
   install:
     crds: Create
+    strategy:
+      name: RetryOnFailure
   upgrade:
     crds: CreateReplace
+    strategy:
+      name: RetryOnFailure
