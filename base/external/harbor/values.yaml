@@ -105,7 +105,8 @@ database:
   internal:
     # Postgres initialises and recovers slowly on CubeFS. The chart default
     # (1 s probe timeout, 300 s initial delay) kills the database before
-    # initdb finishes, so it never comes up.
+    # initdb finishes, so it never comes up. The probe handler itself is
+    # replaced in helmrelease.yaml.
     livenessProbe:
       initialDelaySeconds: 600
       periodSeconds: 30
