@@ -103,6 +103,19 @@ database:
   type: internal
   # Fix issue: https://github.com/goharbor/harbor-helm/issues/1811
   internal:
+    # Postgres initialises and recovers slowly on CubeFS. The chart default
+    # (1 s probe timeout, 300 s initial delay) kills the database before
+    # initdb finishes, so it never comes up.
+    livenessProbe:
+      initialDelaySeconds: 600
+      periodSeconds: 30
+      timeoutSeconds: 30
+      failureThreshold: 6
+    readinessProbe:
+      initialDelaySeconds: 10
+      periodSeconds: 30
+      timeoutSeconds: 30
+      failureThreshold: 6
     extrInitContainers:
       - name: db-permission-fix
         securityContext:
