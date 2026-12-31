@@ -10,6 +10,26 @@ manager:
     logLevel: '4'
     forceTenantPrefix: false
 
+  # The chart default probes have no delay and a 1 s timeout, which kills the
+  # controllers before their health server binds on this small cluster.
+  livenessProbe:
+    httpGet:
+      path: /healthz
+      port: 10080
+    initialDelaySeconds: 60
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 6
+
+  readinessProbe:
+    httpGet:
+      path: /readyz
+      port: 10080
+    initialDelaySeconds: 30
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 6
+
   resources:
     limits:
       cpu: 100m
