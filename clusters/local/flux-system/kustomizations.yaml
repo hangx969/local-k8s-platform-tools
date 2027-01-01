@@ -74,6 +74,8 @@ metadata:
   name: kyverno-policies
   namespace: flux-system
 spec:
+  # The CEL policies stay in the repository but are not deployed.
+  suspend: true
   interval: 10m
   path: ./base/external/kyverno/policies
   prune: true
