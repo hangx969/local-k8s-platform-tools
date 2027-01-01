@@ -16,7 +16,7 @@ spec:
       name: RetryOnFailure
   chart:
     spec:
-      chart: apps/charts/base-ns
+      chart: apps/base-ns/chart
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository

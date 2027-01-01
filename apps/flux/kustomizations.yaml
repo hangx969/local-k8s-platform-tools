@@ -15,49 +15,15 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: base
+  name: apps
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./apps/base
+  path: ./apps
   prune: true
   targetNamespace: flux-apps
   dependsOn:
     - name: flux-system
-  sourceRef:
-    kind: GitRepository
-    name: platform-tools
-    namespace: flux-apps
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: monitoring
-  namespace: flux-system
-spec:
-  interval: 10m
-  path: ./apps/observability
-  prune: true
-  targetNamespace: flux-apps
-  dependsOn:
-    - name: base
-  sourceRef:
-    kind: GitRepository
-    name: platform-tools
-    namespace: flux-apps
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: kyverno
-  namespace: flux-system
-spec:
-  interval: 10m
-  path: ./apps/security/kyverno
-  prune: true
-  targetNamespace: flux-apps
-  dependsOn:
-    - name: base
   sourceRef:
     kind: GitRepository
     name: platform-tools
@@ -77,10 +43,10 @@ spec:
   # The CEL policies stay in the repository but are not deployed.
   suspend: true
   interval: 10m
-  path: ./apps/security/kyverno/policies
+  path: ./apps/kyverno/policies
   prune: true
   dependsOn:
-    - name: kyverno
+    - name: apps
   sourceRef:
     kind: GitRepository
     name: platform-tools
