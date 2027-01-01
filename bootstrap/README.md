@@ -44,7 +44,7 @@ bash bootstrap.sh all --config cluster.env --dry-run
 
 | 阶段 | 做什么 | 节点 |
 | --- | --- | --- |
-| `check` | 报告系统信息、swap、chrony、DNS、已安装组件版本；不支持的系统或解析不了镜像仓库会直接失败 | 全部 |
+| `check` | 报告系统信息、swap、chrony、DNS、网卡、已安装组件版本；系统不支持、镜像仓库域名解析不了或 `NODE_IFACE` 不存在会直接失败 | 全部 |
 | `os` | 换阿里云源、装基础包、改主机名和 `/etc/hosts`、关 swap、设 SELinux、关 firewalld、配 chrony、加载 nf_tables 与 br_netfilter、写 sysctl 和 limits、建 `/data0` | 全部 |
 | `runtime` | 装 containerd，`SystemdCgroup=true`，配 `/etc/containerd/certs.d/*/hosts.toml` 镜像加速 | 全部 |
 | `k8s` | 写 `kubernetes.repo`，装 kubelet / kubeadm / kubectl / cri-tools，写 `/etc/crictl.yaml` | 全部 |
