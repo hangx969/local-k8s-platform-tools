@@ -51,6 +51,22 @@ if [[ "$first_ns" =~ ^(192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.) ]]; then
   warn "the first nameserver is a private address; containerd stops at the first nameserver, so put a public DNS first"
 fi
 
+# Calico picks its BGP source address from this interface, so a wrong name only
+# shows up much later as broken cross-node traffic.
+if [[ -z "${NODE_IFACE:-}" ]]; then
+  err "NODE_IFACE is not set; the cni stage needs it"
+  failures=$((failures + 1))
+elif ip link show "$NODE_IFACE" >/dev/null 2>&1; then
+  iface_addrs="$(ip -4 -o addr show dev "$NODE_IFACE" | awk '{print $4}' | tr '\n' ' ')"
+  echo "iface     : $NODE_IFACE ${iface_addrs:-(no IPv4 address)}"
+  if [[ -n "${NODE_IP:-}" && -n "$iface_addrs" ]] && ! printf '%s' "$iface_addrs" | grep -qF "${NODE_IP}/"; then
+    warn "$NODE_IP is not assigned to $NODE_IFACE; Calico may bind to the wrong interface"
+  fi
+else
+  err "interface $NODE_IFACE does not exist; check NODE_IFACE with 'ip addr'"
+  failures=$((failures + 1))
+fi
+
 version_of() {
   case "$1" in
     containerd) containerd --version 2>/dev/null | head -1 ;;
