@@ -8,11 +8,11 @@
 
   // Only the components Flux knows about; the other values files belong to charts nobody deploys.
   ignorePaths: [
-    'apps/cicd/gitlab/**',
-    'apps/core/istio/**',
-    'apps/observability/jaeger/**',
-    'apps/observability/skywalking/**',
-    'apps/observability/zookeeper/**',
+    'apps/gitlab/**',
+    'apps/istio/**',
+    'apps/jaeger/**',
+    'apps/skywalking/**',
+    'apps/zookeeper/**',
   ],
 
   // HelmRelease versions, looked up in the HelmRepository of the same name and namespace.

@@ -17,7 +17,7 @@ RELEASE_NAMESPACE = "flux-apps"
 FLUX_NAMESPACE = "flux-system"
 FLUX_CONTROLLERS = ["source-controller", "kustomize-controller", "helm-controller"]
 # Secrets the HelmReleases read through valuesFrom. Harbor is not deployed, so
-# harbor-secret is only needed once its entry in apps/base is enabled.
+# harbor-secret is only needed once its entry in apps/kustomization.yaml is enabled.
 RELEASE_SECRETS = {"grafana-secret": ["password"], "jenkins-secret": ["password"]}
 
 results = []

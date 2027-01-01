@@ -30,9 +30,8 @@ flowchart LR
   subgraph CLUSTER["Kubernetes 集群"]
     FLUX["Flux<br/>source / kustomize / helm controller"]
     FLUX --> FS["flux-system<br/>HelmRepository 与各 Kustomization"]
-    FS --> BASE["base<br/>命名空间、CubeFS、cert-manager、Capsule 等"]
-    BASE --> MON["monitoring"]
-    BASE --> KYV["kyverno"] --> POL["kyverno-policies"]
+    FS --> COMP["apps<br/>全部已部署组件"]
+    COMP --> POL["kyverno-policies（suspend）"]
   end
 ```
 
@@ -54,8 +53,8 @@ flowchart LR
 
 | 组件 | 命名空间 | 来源 |
 | --- | --- | --- |
-| base-ns | kube-system | `apps/charts/base-ns`，创建 18 个命名空间 |
-| cubefs | cubefs | `apps/core/cubefs/chart`，提供默认 StorageClass `sc-cfs` |
+| base-ns | kube-system | `apps/base-ns/chart`，创建 18 个命名空间 |
+| cubefs | cubefs | `apps/cubefs/chart`，提供默认 StorageClass `sc-cfs` |
 | cert-manager | cert-manager | charts.jetstack.io |
 | cert-manager-certificates | cert-manager | 本仓库，自签名 ClusterIssuer |
 | capsule | capsule-system | projectcapsule.github.io |
@@ -84,12 +83,12 @@ Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 char
 
 | 目录 | 缺少的依赖 |
 | --- | --- |
-| `apps/observability/elasticsearch`、`kibana` | ECK operator 已部署；Kibana 的 Ingress 需要 IngressClass `nginx-default` |
-| `apps/observability/filebeat`、`logstash` | Kafka（`kafka.logging.svc.cluster.local:9092`）和上面的 Elasticsearch |
-| `apps/observability/jaeger`、`skywalking`、`zookeeper` | 没有对应的 HelmRelease |
-| `apps/charts/grafana-datasources` | PostgreSQL 数据源的连接信息 |
-| `apps/cicd/gitlab` | IngressClass `nginx-default`；初始 root 密码是占位符，apply 前要替换 |
-| `apps/core/istio` | 没有对应的 HelmRelease |
+| `apps/elasticsearch`、`apps/kibana` | ECK operator 已部署；Kibana 的 Ingress 需要 IngressClass `nginx-default` |
+| `apps/filebeat`、`apps/logstash` | Kafka（`kafka.logging.svc.cluster.local:9092`）和上面的 Elasticsearch |
+| `apps/jaeger`、`apps/skywalking`、`apps/zookeeper` | 没有对应的 HelmRelease |
+| `apps/grafana-datasources` | PostgreSQL 数据源的连接信息 |
+| `apps/gitlab` | IngressClass `nginx-default`；初始 root 密码是占位符，apply 前要替换 |
+| `apps/istio` | 没有对应的 HelmRelease |
 
 ## 部署
 
@@ -153,15 +152,15 @@ kubectl get kustomizations,helmreleases -A
 - **升级组件**：[Renovate](.github/renovate.json5) 每周一提 PR，看过 release notes、CI 通过后手工合并，Flux 自动升级。也可以自己改 `helmrelease.yaml` 里的 `version`。fork 之后要先给仓库安装 [Renovate GitHub App](https://github.com/apps/renovate)。
 - **Renovate 不管的版本**：Flux 安装清单、CubeFS 镜像、Kubernetes 版本（`K8S_MINOR` 和 CI 里的 `-kubernetes-version`），都要手工升级。
 - **改配置**：改组件的 `values.yaml`。values ConfigMap 带 `reconcile.fluxcd.io/watch` 标签，变更会立即触发对应的 HelmRelease。
-- **新增组件**：在 `apps/` 下对应的功能目录里建组件目录，放 `helmrelease.yaml`（要写 `namespace: flux-apps`，Renovate 靠它找到 chart 仓库）、`kustomization.yaml`、`values.yaml`；加进 `apps/base/kustomization.yaml` 或 `apps/observability/kustomization.yaml`；新的 chart 仓库加到 `helmrepositories.yaml`；新命名空间加到 `base-ns`。
+- **新增组件**：在 `apps/` 下建组件目录，放 `helmrelease.yaml`（要写 `namespace: flux-apps`，Renovate 靠它找到 chart 仓库）、`kustomization.yaml`、`values.yaml`；加进 `apps/kustomization.yaml`；新的 chart 仓库加到 `helmrepositories.yaml`；新命名空间加到 `base-ns`。
 - **移除组件**：从 `kustomization.yaml` 删掉引用。Flux 开了 `prune`，会卸载对应的 release。
 - **立即同步**：`kubectl -n flux-apps annotate gitrepository platform-tools reconcile.fluxcd.io/requestedAt="$(date +%s)" --overwrite`
 
 ## Kyverno 策略
 
-[policies/](apps/security/kyverno/policies) 下的 9 个策略文件由 `kyverno-policies` 部署到集群，类型是 CEL 的 `ValidatingPolicy` 和 `MutatingPolicy`。校验类策略都是 `Audit` 模式，只报告、不拦截。结果在 Policy Reporter 里看。
+[policies/](apps/kyverno/policies) 下的 9 个策略文件由 `kyverno-policies` 部署到集群，类型是 CEL 的 `ValidatingPolicy` 和 `MutatingPolicy`。校验类策略都是 `Audit` 模式，只报告、不拦截。结果在 Policy Reporter 里看。
 
-[policy-tests/](apps/security/kyverno/policy-tests) 下有 6 组 CLI 单测，CI 会跑。CI 里的 CLI 版本要和部署的 Kyverno 版本一致。
+[policy-tests/](apps/kyverno/policy-tests) 下有 6 组 CLI 单测，CI 会跑。CI 里的 CLI 版本要和部署的 Kyverno 版本一致。
 
 ## CI
 
@@ -172,10 +171,10 @@ kubectl get kustomizations,helmreleases -A
 
 ## 已知限制
 
-- **Harbor 未部署**：CSI 报告新的 CubeFS 卷已创建，但 CubeFS master 上看不到，数据库卷挂不上。解决后在 `apps/base/kustomization.yaml` 取消注释。
+- **Harbor 未部署**：CSI 报告新的 CubeFS 卷已创建，但 CubeFS master 上看不到，数据库卷挂不上。解决后在 `apps/kustomization.yaml` 取消注释。
 - **Loki 只保留 31 天日志**，超过的由 compactor 删除。各组件的卷只有 1–2 GiB，只适合实验环境。
 - **Jenkins agent 挂载了 `/var/run/docker.sock`**，而 `bootstrap/` 搭出的节点用 containerd，没有这个文件，依赖 docker 的流水线要改用其他构建方式。
-- `apps/core/cubefs/values.yaml` 里 objectnode 的认证信息是示例值，对外使用前要替换。
+- `apps/cubefs/values.yaml` 里 objectnode 的认证信息是示例值，对外使用前要替换。
 - `scripts/kubeadm-k8s.yaml` 是早期手工建集群的参考，`bootstrap/` 不使用它。
 - 仓库里的 IP 和域名来自作者的环境，fork 后要替换。
 
@@ -183,16 +182,13 @@ kubectl get kustomizations,helmreleases -A
 
 ```
 ├── apps/
-│   ├── flux/            # Flux 入口：GitRepository、HelmRepository、Kustomization
-│   ├── base/            # base 聚合，只有一个 kustomization.yaml
-│   ├── core/            # 平台底座：命名空间、CubeFS、cert-manager、Capsule 等
-│   ├── security/        # kyverno（含 policies/、policy-tests/）、trivy-operator、policy-reporter
-│   ├── observability/   # 监控、日志、链路
-│   ├── cicd/            # jenkins
-│   └── charts/          # 自研 chart：base-ns、capsule-tenants、cert-manager-certificates、prometheus-rules、grafana-dashboards、grafana-datasources
-├── flux/install/        # Flux 安装清单
-├── bootstrap/           # 从裸虚拟机搭集群
-└── scripts/             # preflight.py 等辅助脚本
+│   ├── kustomization.yaml   # 根聚合，列出全部已部署组件
+│   ├── flux/                # Flux 入口：GitRepository、HelmRepository、Kustomization
+│   ├── <组件>/              # 一个组件一个目录：helmrelease.yaml、kustomization.yaml、values.yaml；自研 chart 在 chart/ 下
+│   └── kyverno/             # 组件目录，另含 policies/、policy-tests/
+├── flux/install/            # Flux 安装清单
+├── bootstrap/               # 从裸虚拟机搭集群
+└── scripts/                 # preflight.py 等辅助脚本
 ```
 
 ## 参考
