@@ -85,8 +85,7 @@ Loki 和 Tempo 用社区仓库，因为 Grafana 官方仓库里的开源版 char
 | --- | --- |
 | `apps/elasticsearch`、`apps/kibana` | ECK operator 已部署；Kibana 的 Ingress 需要 IngressClass `nginx-default` |
 | `apps/filebeat`、`apps/logstash` | Kafka（`kafka.logging.svc.cluster.local:9092`）和上面的 Elasticsearch |
-| `apps/jaeger`、`apps/skywalking`、`apps/zookeeper` | 没有对应的 HelmRelease |
-| `apps/grafana-datasources` | PostgreSQL 数据源的连接信息 |
+| `apps/skywalking`、`apps/zookeeper` | 没有对应的 HelmRelease |
 | `apps/gitlab` | IngressClass `nginx-default`；初始 root 密码是占位符，apply 前要替换 |
 | `apps/istio` | 没有对应的 HelmRelease |
 

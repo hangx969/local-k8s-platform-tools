@@ -20,7 +20,7 @@ jobs:
 
       - name: Lint in-repo charts
         run: |
-          for chart in apps/*/chart apps/grafana-datasources; do
+          for chart in apps/*/chart; do
             echo "==> $chart"
             helm lint "$chart" --values "$chart/values.yaml"
           done

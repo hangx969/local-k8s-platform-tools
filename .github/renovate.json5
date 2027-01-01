@@ -10,7 +10,6 @@
   ignorePaths: [
     'apps/gitlab/**',
     'apps/istio/**',
-    'apps/jaeger/**',
     'apps/skywalking/**',
     'apps/zookeeper/**',
   ],
