@@ -50,10 +50,5 @@
       groupName: 'kyverno',
       separateMajorMinor: false,
     },
-    {
-      description: 'dex, redis and the other images have to fit the Argo CD chart, so they are not bumped on their own',
-      matchFileNames: ['base/external/argocd/values.yaml'],
-      enabled: false,
-    },
   ],
 }
