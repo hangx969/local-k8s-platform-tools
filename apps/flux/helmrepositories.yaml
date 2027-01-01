@@ -109,15 +109,6 @@ spec:
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: HelmRepository
 metadata:
-  name: argoproj
-  namespace: flux-apps
-spec:
-  interval: 30m
-  url: https://argoproj.github.io/argo-helm
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
   name: kyverno
   namespace: flux-apps
 spec:
