@@ -16,7 +16,7 @@ spec:
       name: RetryOnFailure
   chart:
     spec:
-      chart: base/helm-charts/base-ns
+      chart: apps/charts/base-ns
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository

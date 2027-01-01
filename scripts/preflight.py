@@ -17,7 +17,7 @@ RELEASE_NAMESPACE = "flux-apps"
 FLUX_NAMESPACE = "flux-system"
 FLUX_CONTROLLERS = ["source-controller", "kustomize-controller", "helm-controller"]
 # Secrets the HelmReleases read through valuesFrom. Harbor is not deployed, so
-# harbor-secret is only needed once its entry in clusters/local/base is enabled.
+# harbor-secret is only needed once its entry in apps/base is enabled.
 RELEASE_SECRETS = {"grafana-secret": ["password"], "jenkins-secret": ["password"]}
 
 results = []
@@ -142,7 +142,7 @@ def check_flux():
         code, out = run(["kubectl", "-n", namespace, "get", kind, "--output=json"])
         items = json.loads(out)["items"] if code == 0 else []
         if not items:
-            report("WARN", "no %s yet (kubectl apply -k clusters/local/flux-system)" % short)
+            report("WARN", "no %s yet (kubectl apply -k apps/flux)" % short)
             continue
         pending = [i["metadata"]["name"] for i in items
                    if not any(c["type"] == "Ready" and c["status"] == "True"

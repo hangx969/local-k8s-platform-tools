@@ -1,21 +1,21 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: prometheus-rules
+  name: capsule-tenants
 spec:
   interval: 10m
   maxHistory: 5
   chart:
     spec:
-      chart: monitoring/helm-charts/prometheus-rules
+      chart: apps/charts/capsule-tenants
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: platform-tools
-  releaseName: prometheus-rules
-  targetNamespace: monitoring
+  releaseName: capsule-tenants
+  targetNamespace: capsule-system
   dependsOn:
-    - name: kube-prometheus-stack
+    - name: capsule
   install:
     strategy:
       name: RetryOnFailure

@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./clusters/local/flux-system
+  path: ./apps/flux
   prune: true
   sourceRef:
     kind: GitRepository
@@ -19,7 +19,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./clusters/local/base
+  path: ./apps/base
   prune: true
   targetNamespace: flux-apps
   dependsOn:
@@ -36,7 +36,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./clusters/local/monitoring
+  path: ./apps/observability
   prune: true
   targetNamespace: flux-apps
   dependsOn:
@@ -53,7 +53,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./base/external/kyverno
+  path: ./apps/security/kyverno
   prune: true
   targetNamespace: flux-apps
   dependsOn:
@@ -77,7 +77,7 @@ spec:
   # The CEL policies stay in the repository but are not deployed.
   suspend: true
   interval: 10m
-  path: ./base/external/kyverno/policies
+  path: ./apps/security/kyverno/policies
   prune: true
   dependsOn:
     - name: kyverno

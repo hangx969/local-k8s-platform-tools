@@ -98,7 +98,7 @@ if [[ "$failures" -eq 0 ]]; then
   echo "Next steps (see the repository README):"
   echo "  1. install Flux: kubectl apply --server-side -f flux/install/flux-system.yaml"
   echo "  2. create the release secrets in the flux-apps namespace"
-  echo "  3. start the sync: kubectl apply -k clusters/local/flux-system"
+  echo "  3. start the sync: kubectl apply -k apps/flux"
   echo "  4. check the result with scripts/preflight.py"
   exit 0
 fi
