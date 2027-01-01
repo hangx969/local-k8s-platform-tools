@@ -85,8 +85,7 @@ No Flux Kustomization references these files. To use one by hand, add what it is
 | --- | --- |
 | `apps/elasticsearch`, `apps/kibana` | The ECK operator is deployed; the Kibana Ingress needs the IngressClass `nginx-default` |
 | `apps/filebeat`, `apps/logstash` | Kafka (`kafka.logging.svc.cluster.local:9092`) and the Elasticsearch above |
-| `apps/jaeger`, `apps/skywalking`, `apps/zookeeper` | No HelmRelease |
-| `apps/grafana-datasources` | Connection settings for the PostgreSQL data sources |
+| `apps/skywalking`, `apps/zookeeper` | No HelmRelease |
 | `apps/gitlab` | The IngressClass `nginx-default`; the initial root password is a placeholder to replace before applying |
 | `apps/istio` | No HelmRelease |
 
