@@ -16,7 +16,7 @@ spec:
       name: RetryOnFailure
   chart:
     spec:
-      chart: base/helm-charts/cert-manager-certificates
+      chart: apps/charts/cert-manager-certificates
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository

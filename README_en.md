@@ -32,12 +32,11 @@ flowchart LR
     FLUX --> FS["flux-system<br/>HelmRepositories and Kustomizations"]
     FS --> BASE["base<br/>namespaces, CubeFS, cert-manager, Capsule, ..."]
     BASE --> MON["monitoring"]
-    BASE --> ARGO["argocd"] --> APPS["argocd-apps"]
     BASE --> KYV["kyverno"] --> POL["kyverno-policies"]
   end
 ```
 
-The arrows are the `dependsOn` order from [kustomizations.yaml](clusters/local/flux-system/kustomizations.yaml). All HelmReleases, values ConfigMaps and Secrets live in the `flux-apps` namespace; each component is installed into its own target namespace.
+The arrows are the `dependsOn` order from [kustomizations.yaml](apps/flux/kustomizations.yaml). All HelmReleases, values ConfigMaps and Secrets live in the `flux-apps` namespace; each component is installed into its own target namespace.
 
 Observability data flow:
 
@@ -51,12 +50,12 @@ flowchart LR
 
 ## Components
 
-There are 22 HelmReleases. 21 are deployed; Harbor is not for now. The `helmrelease.yaml` in each component directory holds the version; [Renovate](#day-to-day-work) opens PRs to update it.
+There are 21 HelmReleases. 20 are deployed; Harbor is not for now. The `helmrelease.yaml` in each component directory holds the version; [Renovate](#day-to-day-work) opens PRs to update it.
 
 | Component | Namespace | Source |
 | --- | --- | --- |
-| base-ns | kube-system | `base/helm-charts/base-ns`, creates 18 namespaces |
-| cubefs | cubefs | `base/external/cubefs/chart`, provides the default StorageClass `sc-cfs` |
+| base-ns | kube-system | `apps/charts/base-ns`, creates 18 namespaces |
+| cubefs | cubefs | `apps/core/cubefs/chart`, provides the default StorageClass `sc-cfs` |
 | cert-manager | cert-manager | charts.jetstack.io |
 | cert-manager-certificates | cert-manager | in-repo, self-signed ClusterIssuer |
 | capsule | capsule-system | projectcapsule.github.io |
@@ -75,7 +74,6 @@ There are 22 HelmReleases. 21 are deployed; Harbor is not for now. The `helmrele
 | loki | monitoring | grafana-community.github.io |
 | tempo | monitoring | grafana-community.github.io |
 | eck-operator | eck-system | helm.elastic.co |
-| argocd | argocd | argoproj.github.io |
 | kyverno | kyverno | kyverno.github.io |
 
 Loki and Tempo use the community repository because the open-source charts moved there from the Grafana one.
@@ -86,13 +84,12 @@ No Flux Kustomization references these files. To use one by hand, add what it is
 
 | Directory | Missing |
 | --- | --- |
-| `monitoring/external/elasticsearch`, `kibana` | The ECK operator is deployed; the Kibana Ingress needs the IngressClass `nginx-default` |
-| `monitoring/external/filebeat`, `logstash` | Kafka (`kafka.logging.svc.cluster.local:9092`) and the Elasticsearch above |
-| `monitoring/external/jaeger`, `skywalking`, `zookeeper` | No HelmRelease |
-| `monitoring/helm-charts/grafana-datasources` | Connection settings for the PostgreSQL data sources |
-| `base/external/gitlab` | The IngressClass `nginx-default`; the initial root password is a placeholder to replace before applying |
-| `base/external/istio`, `argocd/argo-gateway.yaml`, `argocd/argo-vs.yaml` | The last two need the Istio CRDs |
-| `base/external/argocd/appset-demo.yaml` | The dev and staging clusters are placeholder addresses |
+| `apps/observability/elasticsearch`, `kibana` | The ECK operator is deployed; the Kibana Ingress needs the IngressClass `nginx-default` |
+| `apps/observability/filebeat`, `logstash` | Kafka (`kafka.logging.svc.cluster.local:9092`) and the Elasticsearch above |
+| `apps/observability/jaeger`, `skywalking`, `zookeeper` | No HelmRelease |
+| `apps/charts/grafana-datasources` | Connection settings for the PostgreSQL data sources |
+| `apps/cicd/gitlab` | The IngressClass `nginx-default`; the initial root password is a placeholder to replace before applying |
+| `apps/core/istio` | No HelmRelease |
 
 ## Deployment
 
@@ -122,10 +119,10 @@ Harbor, once enabled, also needs `harbor-secret` with the keys `harborAdminPassw
 
 ### 4. Start the sync
 
-In a fork, first point [gitrepository.yaml](clusters/local/flux-system/gitrepository.yaml) at your own repository.
+In a fork, first point [gitrepository.yaml](apps/flux/gitrepository.yaml) at your own repository.
 
 ```sh
-kubectl apply -k clusters/local/flux-system
+kubectl apply -k apps/flux
 ```
 
 ### 5. Check the result
@@ -147,7 +144,6 @@ The cluster has no ingress controller, so use port-forward:
 | Prometheus | `kubectl -n monitoring port-forward svc/kube-prometheus-stack-prometheus 9090:9090` |
 | Alertmanager | `kubectl -n monitoring port-forward svc/kube-prometheus-stack-alertmanager 9093:9093` |
 | Alloy | `kubectl -n monitoring port-forward svc/alloy 12345:12345` |
-| Argo CD | `kubectl -n argocd port-forward svc/argocd-server 8443:443` |
 | Jenkins | `kubectl -n jenkins port-forward svc/jenkins 8080:8080` |
 | Policy Reporter | `kubectl -n policy-reporter port-forward svc/policy-reporter-ui 8081:8080` |
 | Goldilocks | `kubectl -n goldilocks port-forward svc/goldilocks-dashboard 8082:80` |
@@ -155,17 +151,17 @@ The cluster has no ingress controller, so use port-forward:
 ## Day-to-day work
 
 - **Upgrade a component**: [Renovate](.github/renovate.json5) opens pull requests every Monday. Read the release notes, wait for CI and merge by hand; Flux then upgrades the component. Changing `version` in `helmrelease.yaml` yourself works too. In a fork, install the [Renovate GitHub App](https://github.com/apps/renovate) first.
-- **Versions Renovate leaves alone**: the Flux install manifest, the CubeFS images, the Kubernetes version (`K8S_MINOR` and `-kubernetes-version` in CI) and the images in the Argo CD values. Upgrade these by hand.
+- **Versions Renovate leaves alone**: the Flux install manifest, the CubeFS images and the Kubernetes version (`K8S_MINOR` and `-kubernetes-version` in CI). Upgrade these by hand.
 - **Change configuration**: edit the component's `values.yaml`. The values ConfigMap carries the `reconcile.fluxcd.io/watch` label, so a change triggers its HelmRelease right away.
-- **Add a component**: create a directory with `helmrelease.yaml` (set `namespace: flux-apps`, Renovate needs it to find the chart repository), `kustomization.yaml` and `values.yaml`; add it to `clusters/local/base` or `clusters/local/monitoring`; add a new chart repository to `helmrepositories.yaml` and a new namespace to `base-ns`.
+- **Add a component**: create a component directory under the matching function directory in `apps/`, with `helmrelease.yaml` (set `namespace: flux-apps`, Renovate needs it to find the chart repository), `kustomization.yaml` and `values.yaml`; add it to `apps/base/kustomization.yaml` or `apps/observability/kustomization.yaml`; add a new chart repository to `helmrepositories.yaml` and a new namespace to `base-ns`.
 - **Remove a component**: delete its entry from `kustomization.yaml`. Flux has `prune` on and uninstalls the release.
 - **Sync now**: `kubectl -n flux-apps annotate gitrepository platform-tools reconcile.fluxcd.io/requestedAt="$(date +%s)" --overwrite`
 
 ## Kyverno policies
 
-`kyverno-policies` deploys the 9 policy files in [policies/](base/external/kyverno/policies), written as CEL `ValidatingPolicy` and `MutatingPolicy` resources. The validating ones run in `Audit` mode: they report and do not block. Policy Reporter shows the results.
+`kyverno-policies` deploys the 9 policy files in [policies/](apps/security/kyverno/policies), written as CEL `ValidatingPolicy` and `MutatingPolicy` resources. The validating ones run in `Audit` mode: they report and do not block. Policy Reporter shows the results.
 
-[policy-tests/](base/external/kyverno/policy-tests) holds 6 CLI test suites that run in CI. Keep the CLI version there in step with the deployed Kyverno.
+[policy-tests/](apps/security/kyverno/policy-tests) holds 6 CLI test suites that run in CI. Keep the CLI version there in step with the deployed Kyverno.
 
 ## CI
 
@@ -176,26 +172,27 @@ The cluster has no ingress controller, so use port-forward:
 
 ## Known limits
 
-- **Harbor is not deployed**: the CSI driver reports a new CubeFS volume as provisioned but it never appears on the CubeFS master, so the database volume cannot be mounted. Once that is solved, uncomment the entry in `clusters/local/base/kustomization.yaml`.
+- **Harbor is not deployed**: the CSI driver reports a new CubeFS volume as provisioned but it never appears on the CubeFS master, so the database volume cannot be mounted. Once that is solved, uncomment the entry in `apps/base/kustomization.yaml`.
 - **Loki keeps 31 days of logs**; the compactor deletes anything older. Component volumes are only 1–2 GiB, which suits a lab and nothing more.
 - **The Jenkins agents mount `/var/run/docker.sock`**, but nodes built by `bootstrap/` run containerd and have no such file. Pipelines that need docker have to build another way.
-- The objectnode credentials in `base/external/cubefs/values.yaml` are sample values. Replace them before exposing it.
+- The objectnode credentials in `apps/core/cubefs/values.yaml` are sample values. Replace them before exposing it.
 - `scripts/kubeadm-k8s.yaml` is a reference from an earlier manual install; `bootstrap/` does not use it.
 - IPs and domains in this repository come from the author's environment. Replace them in a fork.
 
 ## Layout
 
 ```
-├── clusters/local/     # Flux entry point: GitRepository, HelmRepositories, Kustomizations
-├── flux/install/       # Flux install manifest
-├── base/
-│   ├── external/       # one directory per component: HelmRelease + values
-│   └── helm-charts/    # in-repo charts: base-ns, capsule-tenants, cert-manager-certificates
-├── monitoring/
-│   ├── external/
-│   └── helm-charts/    # in-repo charts: prometheus-rules, grafana-dashboards, grafana-datasources
-├── bootstrap/          # builds a cluster from bare VMs
-└── scripts/            # preflight.py and other helpers
+├── apps/
+│   ├── flux/            # Flux entry point: GitRepository, HelmRepositories, Kustomizations
+│   ├── base/            # base aggregator, a single kustomization.yaml
+│   ├── core/            # platform base: namespaces, CubeFS, cert-manager, Capsule, ...
+│   ├── security/        # kyverno (with policies/ and policy-tests/), trivy-operator, policy-reporter
+│   ├── observability/   # metrics, logs, traces
+│   ├── cicd/            # jenkins
+│   └── charts/          # in-repo charts: base-ns, capsule-tenants, cert-manager-certificates, prometheus-rules, grafana-dashboards, grafana-datasources
+├── flux/install/        # Flux install manifest
+├── bootstrap/           # builds a cluster from bare VMs
+└── scripts/             # preflight.py and other helpers
 ```
 
 ## References

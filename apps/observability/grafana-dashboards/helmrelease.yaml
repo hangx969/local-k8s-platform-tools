@@ -1,21 +1,21 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: capsule-tenants
+  name: grafana-dashboards
 spec:
   interval: 10m
   maxHistory: 5
   chart:
     spec:
-      chart: base/helm-charts/capsule-tenants
+      chart: apps/charts/grafana-dashboards
       reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: platform-tools
-  releaseName: capsule-tenants
-  targetNamespace: capsule-system
+  releaseName: grafana-dashboards
+  targetNamespace: monitoring
   dependsOn:
-    - name: capsule
+    - name: kube-prometheus-stack
   install:
     strategy:
       name: RetryOnFailure
